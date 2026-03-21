@@ -1,0 +1,17 @@
+description = "High-contrast sunset with rich color separation."
+
+[params.lighting]
+intensity = 3.9
+temperature = 3400
+indirectIntensity = 1.35
+sourceAngle = 6.8
+
+[params.sky]
+style = "cinematic_sunset"
+intensity = 0.8
+cloudCoverage = 0.52
+
+[params.fog]
+enabled = true
+density = 0.02
+heightFalloff = 0.24

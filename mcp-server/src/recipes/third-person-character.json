@@ -1,0 +1,152 @@
+{
+  "name": "third_person_character",
+  "description": "Creates a third-person character Blueprint with SpringArm, Camera, movement variables, and input events configured for standard WASD + mouse controls.",
+  "inputs": [
+    { "name": "packagePath", "type": "string", "description": "Where to create the Blueprint", "default": "/Game/Characters" },
+    { "name": "blueprintName", "type": "string", "description": "Blueprint name", "default": "BP_ThirdPersonCharacter" },
+    { "name": "armLength", "type": "float", "description": "Spring arm target length", "default": 300.0 },
+    { "name": "cameraLagSpeed", "type": "float", "description": "Camera lag speed (0 = no lag)", "default": 10.0 },
+    { "name": "maxWalkSpeed", "type": "float", "description": "Character max walk speed", "default": 600.0 },
+    { "name": "jumpHeight", "type": "float", "description": "Jump Z velocity", "default": 500.0 }
+  ],
+  "steps": [
+    {
+      "label": "Create character Blueprint",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "create_blueprint",
+      "params": { "packagePath": "$input.packagePath", "name": "$input.blueprintName", "parentClass": "Character" },
+      "as": "bp"
+    },
+    {
+      "label": "Add SpringArm component",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_blueprint_component",
+      "params": { "blueprintPath": "$bp.assetPath", "componentClass": "SpringArmComponent", "componentName": "CameraBoom", "attachToComponent": "" },
+      "as": "springArm"
+    },
+    {
+      "label": "Add Camera component",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_blueprint_component",
+      "params": { "blueprintPath": "$bp.assetPath", "componentClass": "CameraComponent", "componentName": "FollowCamera", "attachToComponent": "CameraBoom" },
+      "as": "camera"
+    },
+    {
+      "label": "Add variable: MaxWalkSpeed",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "MaxWalkSpeed", "varType": "float" }
+    },
+    {
+      "label": "Add variable: JumpHeight",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "JumpHeight", "varType": "float" }
+    },
+    {
+      "label": "Add variable: bIsSprinting",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "bIsSprinting", "varType": "bool" }
+    },
+    {
+      "label": "Add variable: SprintMultiplier",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "SprintMultiplier", "varType": "float" }
+    },
+    {
+      "label": "Set default: MaxWalkSpeed",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "MaxWalkSpeed", "defaultValue": "$input.maxWalkSpeed" },
+      "optional": true
+    },
+    {
+      "label": "Set default: JumpHeight",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "JumpHeight", "defaultValue": "$input.jumpHeight" },
+      "optional": true
+    },
+    {
+      "label": "Set default: SprintMultiplier = 1.8",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "SprintMultiplier", "defaultValue": "1.8" },
+      "optional": true
+    },
+    {
+      "label": "Add BeginPlay event",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_event_node",
+      "params": { "blueprintPath": "$bp.assetPath", "eventName": "BeginPlay", "posX": -400, "posY": 0 },
+      "as": "beginPlay"
+    },
+    {
+      "label": "Add Tick event",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_event_node",
+      "params": { "blueprintPath": "$bp.assetPath", "eventName": "Tick", "posX": -400, "posY": 400 },
+      "as": "tick"
+    },
+    {
+      "label": "Add function: SetupInput",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_function_graph",
+      "params": { "blueprintPath": "$bp.assetPath", "functionName": "SetupInput" },
+      "as": "setupInput"
+    },
+    {
+      "label": "Add function: HandleMovement",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_function_graph",
+      "params": { "blueprintPath": "$bp.assetPath", "functionName": "HandleMovement" },
+      "as": "handleMove"
+    },
+    {
+      "label": "Categorize movement variables",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_category",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "MaxWalkSpeed", "category": "Movement" },
+      "optional": true
+    },
+    {
+      "label": "Expose MaxWalkSpeed on spawn",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_exposure",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "MaxWalkSpeed", "exposeOnSpawn": true, "readOnly": false },
+      "optional": true
+    },
+    {
+      "label": "Compile blueprint",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "compile_blueprint",
+      "params": { "blueprintPath": "$bp.assetPath" },
+      "as": "compile"
+    }
+  ],
+  "outputs": {
+    "blueprintPath": "$bp.assetPath",
+    "compilationResult": "$compile.returnValue",
+    "components": "CameraBoom (SpringArm), FollowCamera (Camera)",
+    "nextSteps": "1) Open the Blueprint and set CameraBoom TargetArmLength, bEnableCameraLag, bUsePawnControlRotation via Details panel or unreal_write_property on CDO path. 2) Wire BeginPlay → SetupInput. 3) Wire Tick → HandleMovement. 4) Implement HandleMovement to use GetForwardVector/GetRightVector with AddMovementInput. 5) Assign a SkeletalMesh and AnimBlueprint to the Mesh component."
+  }
+}

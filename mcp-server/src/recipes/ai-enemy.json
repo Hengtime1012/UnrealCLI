@@ -1,0 +1,95 @@
+{
+  "name": "ai_enemy",
+  "description": "Creates a complete AI enemy setup: Behavior Tree, Blackboard with standard keys (TargetActor, PatrolLocation, AlertLevel, bHasLineOfSight, bIsInCombat, HomeLocation), and links them together.",
+  "inputs": [
+    { "name": "packagePath", "type": "string", "description": "Where to create AI assets", "default": "/Game/AI" },
+    { "name": "enemyName", "type": "string", "description": "Base name (e.g. 'Grunt' creates BT_Grunt, BB_Grunt)", "default": "Enemy" }
+  ],
+  "steps": [
+    {
+      "label": "Create Blackboard",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "create_blackboard",
+      "params": { "packagePath": "$input.packagePath", "name": "BB_$input.enemyName" },
+      "as": "bb"
+    },
+    {
+      "label": "Add key: TargetActor (Object)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "TargetActor", "keyType": "Object" }
+    },
+    {
+      "label": "Add key: PatrolLocation (Vector)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "PatrolLocation", "keyType": "Vector" }
+    },
+    {
+      "label": "Add key: HomeLocation (Vector)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "HomeLocation", "keyType": "Vector" }
+    },
+    {
+      "label": "Add key: AlertLevel (Float)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "AlertLevel", "keyType": "Float" }
+    },
+    {
+      "label": "Add key: PatrolIndex (Int)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "PatrolIndex", "keyType": "Int" }
+    },
+    {
+      "label": "Add key: bHasLineOfSight (Bool)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "bHasLineOfSight", "keyType": "Bool" }
+    },
+    {
+      "label": "Add key: bIsInCombat (Bool)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "bIsInCombat", "keyType": "Bool" }
+    },
+    {
+      "label": "Add key: LastKnownLocation (Vector)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "LastKnownLocation", "keyType": "Vector" }
+    },
+    {
+      "label": "Create Behavior Tree",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "create_behavior_tree",
+      "params": { "packagePath": "$input.packagePath", "name": "BT_$input.enemyName" },
+      "as": "bt"
+    },
+    {
+      "label": "Link Behavior Tree to Blackboard",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "set_behavior_tree_blackboard",
+      "params": { "behaviorTreePath": "$bt.assetPath", "blackboardPath": "$bb.assetPath" }
+    }
+  ],
+  "outputs": {
+    "behaviorTreePath": "$bt.assetPath",
+    "blackboardPath": "$bb.assetPath",
+    "blackboardKeys": "TargetActor (Object), PatrolLocation (Vector), HomeLocation (Vector), AlertLevel (Float), PatrolIndex (Int), bHasLineOfSight (Bool), bIsInCombat (Bool), LastKnownLocation (Vector)",
+    "nextSteps": "1) Open BT in editor and build the tree structure. 2) Create an AIController Blueprint that runs this BT. 3) Create the enemy character BP with a SkeletalMesh and assign the AIController class. 4) Add BT Tasks for patrol, chase, attack, search behaviors."
+  }
+}

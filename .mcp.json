@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "unreal": {
+      "command": "npx",
+      "args": ["tsx", "mcp-server/src/index.ts"],
+      "env": {
+        "UE_HOST": "localhost",
+        "UE_PORT": "30010"
+      }
+    }
+  }
+}

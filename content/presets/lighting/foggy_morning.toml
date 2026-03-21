@@ -1,0 +1,17 @@
+description = "Soft morning light with heavier atmospheric haze."
+
+[params.lighting]
+intensity = 2.8
+temperature = 5100
+indirectIntensity = 1.1
+sourceAngle = 3.6
+
+[params.sky]
+style = "morning"
+intensity = 0.58
+cloudCoverage = 0.48
+
+[params.fog]
+enabled = true
+density = 0.026
+heightFalloff = 0.16

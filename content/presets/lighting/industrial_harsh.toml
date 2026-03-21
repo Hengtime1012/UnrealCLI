@@ -1,0 +1,17 @@
+description = "Cold industrial lighting with high contrast and hard edges."
+
+[params.lighting]
+intensity = 6.75
+temperature = 7200
+indirectIntensity = 0.8
+sourceAngle = 0.5
+
+[params.sky]
+style = "industrial"
+intensity = 0.55
+cloudCoverage = 0.15
+
+[params.fog]
+enabled = false
+density = 0.0
+heightFalloff = 0.0

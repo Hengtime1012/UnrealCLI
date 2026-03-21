@@ -1,0 +1,17 @@
+description = "Late afternoon golden-hour warmth with long shadows."
+
+[params.lighting]
+intensity = 4.8
+temperature = 3800
+indirectIntensity = 1.2
+sourceAngle = 5.6
+
+[params.sky]
+style = "golden"
+intensity = 0.85
+cloudCoverage = 0.22
+
+[params.fog]
+enabled = false
+density = 0.0
+heightFalloff = 0.0

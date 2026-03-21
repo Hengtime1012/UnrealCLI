@@ -1,0 +1,3174 @@
+{
+  "health.list_functions_on_object": {
+    "library": "UCLIBridgeLibrary",
+    "functionName": "ListFunctionsOnObject",
+    "returns": "queryResults",
+    "params": {
+      "objectPath": {
+        "remoteName": "ObjectPath",
+        "type": "string"
+      }
+    }
+  },
+  "health.is_plugin_loaded": {
+    "library": "UCLIBridgeLibrary",
+    "functionName": "IsPluginLoaded",
+    "returns": "bool",
+    "params": {}
+  },
+  "health.get_version": {
+    "library": "UCLIBridgeLibrary",
+    "functionName": "GetVersion",
+    "returns": "message",
+    "params": {}
+  },
+  "health.dump_all_callable_functions": {
+    "library": "UCLIBridgeLibrary",
+    "functionName": "DumpAllCallableFunctions",
+    "returns": "message",
+    "params": {}
+  },
+  "health.describe_object": {
+    "library": "UCLIBridgeLibrary",
+    "functionName": "DescribeObject",
+    "returns": "message",
+    "params": {
+      "objectPath": {
+        "remoteName": "ObjectPath",
+        "type": "string"
+      }
+    }
+  },
+  "health.audit_editor_capabilities": {
+    "library": "UCLIBridgeLibrary",
+    "functionName": "AuditEditorCapabilities",
+    "returns": "message",
+    "params": {}
+  },
+  "blueprint.set_variable_exposure": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "SetVariableExposure",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "variableName": {
+        "remoteName": "VariableName",
+        "type": "string"
+      },
+      "exposeOnSpawn": {
+        "remoteName": "bExposeOnSpawn",
+        "type": "bool"
+      },
+      "readOnly": {
+        "remoteName": "bReadOnly",
+        "type": "bool"
+      }
+    }
+  },
+  "blueprint.set_variable_default_value": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "SetVariableDefaultValue",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "variableName": {
+        "remoteName": "VariableName",
+        "type": "string"
+      },
+      "defaultValue": {
+        "remoteName": "DefaultValue",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.set_variable_category": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "SetVariableCategory",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "variableName": {
+        "remoteName": "VariableName",
+        "type": "string"
+      },
+      "category": {
+        "remoteName": "Category",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.set_node_comment": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "SetNodeComment",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "nodeGuid": {
+        "remoteName": "NodeGuid",
+        "type": "string"
+      },
+      "comment": {
+        "remoteName": "Comment",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.reparent_blueprint": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "ReparentBlueprint",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "newParentClass": {
+        "remoteName": "NewParentClass",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.remove_breakpoint": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "RemoveBreakpoint",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "nodeGuid": {
+        "remoteName": "NodeGuid",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.list_variables": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "ListVariables",
+    "returns": "queryResults",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.list_functions": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "ListFunctions",
+    "returns": "queryResults",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.delete_node": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "DeleteNode",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "nodeGuid": {
+        "remoteName": "NodeGuid",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.create_blueprint_interface": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "CreateBlueprintInterface",
+    "returns": "assetPath",
+    "params": {
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.create_blueprint": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "CreateBlueprint",
+    "returns": "assetPath",
+    "params": {
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      },
+      "parentClass": {
+        "remoteName": "ParentClass",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.connect_pins": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "ConnectPins",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "sourceNodeGuid": {
+        "remoteName": "SourceNodeGuid",
+        "type": "string"
+      },
+      "sourcePinName": {
+        "remoteName": "SourcePinName",
+        "type": "string"
+      },
+      "targetNodeGuid": {
+        "remoteName": "TargetNodeGuid",
+        "type": "string"
+      },
+      "targetPinName": {
+        "remoteName": "TargetPinName",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.compile_blueprint": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "CompileBlueprint",
+    "returns": "compilationResult",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.add_variable_set_node": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddVariableSetNode",
+    "returns": "nodeId",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "variableName": {
+        "remoteName": "VariableName",
+        "type": "string"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "blueprint.add_variable_get_node": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddVariableGetNode",
+    "returns": "nodeId",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "variableName": {
+        "remoteName": "VariableName",
+        "type": "string"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "blueprint.add_variable": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddVariable",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "varName": {
+        "remoteName": "VarName",
+        "type": "string"
+      },
+      "varType": {
+        "remoteName": "VarType",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.add_timeline": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddTimeline",
+    "returns": "nodeId",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "timelineName": {
+        "remoteName": "TimelineName",
+        "type": "string"
+      },
+      "length": {
+        "remoteName": "Length",
+        "type": "float"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "blueprint.add_macro_node": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddMacroNode",
+    "returns": "nodeId",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "macroName": {
+        "remoteName": "MacroName",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.add_local_variable": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddLocalVariable",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "functionName": {
+        "remoteName": "FunctionName",
+        "type": "string"
+      },
+      "varName": {
+        "remoteName": "VarName",
+        "type": "string"
+      },
+      "varType": {
+        "remoteName": "VarType",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.add_interface_to_blueprint": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddInterfaceToBlueprint",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "interfacePath": {
+        "remoteName": "InterfacePath",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.add_function_graph": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddFunctionGraph",
+    "returns": "nodeId",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "functionName": {
+        "remoteName": "FunctionName",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.add_event_node": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddEventNode",
+    "returns": "nodeId",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "eventName": {
+        "remoteName": "EventName",
+        "type": "string"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "blueprint.add_delegate": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddDelegate",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "delegateName": {
+        "remoteName": "DelegateName",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.add_custom_event": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddCustomEvent",
+    "returns": "nodeId",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "eventName": {
+        "remoteName": "EventName",
+        "type": "string"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "blueprint.add_collapse_node": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddCollapseNode",
+    "returns": "nodeId",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "functionName": {
+        "remoteName": "FunctionName",
+        "type": "string"
+      }
+    }
+  },
+  "blueprint.add_call_function_node": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddCallFunctionNode",
+    "returns": "nodeId",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "functionName": {
+        "remoteName": "FunctionName",
+        "type": "string"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "blueprint.add_breakpoint": {
+    "library": "UCLIBlueprintLibrary",
+    "functionName": "AddBreakpoint",
+    "returns": "bool",
+    "params": {
+      "blueprintPath": {
+        "remoteName": "BlueprintPath",
+        "type": "string"
+      },
+      "nodeGuid": {
+        "remoteName": "NodeGuid",
+        "type": "string"
+      }
+    }
+  },
+  "material.set_material_two_sided": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "SetMaterialTwoSided",
+    "returns": "bool",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "twoSided": {
+        "remoteName": "bTwoSided",
+        "type": "bool"
+      }
+    }
+  },
+  "material.set_material_shading_model": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "SetMaterialShadingModel",
+    "returns": "bool",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "shadingModel": {
+        "remoteName": "ShadingModel",
+        "type": "string"
+      }
+    }
+  },
+  "material.set_material_instance_vector_param": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "SetMaterialInstanceVectorParam",
+    "returns": "bool",
+    "params": {
+      "instancePath": {
+        "remoteName": "InstancePath",
+        "type": "string"
+      },
+      "parameterName": {
+        "remoteName": "ParameterName",
+        "type": "string"
+      },
+      "r": {
+        "remoteName": "R",
+        "type": "float"
+      },
+      "g": {
+        "remoteName": "G",
+        "type": "float"
+      },
+      "b": {
+        "remoteName": "B",
+        "type": "float"
+      },
+      "a": {
+        "remoteName": "A",
+        "type": "float"
+      }
+    }
+  },
+  "material.set_material_instance_texture_param": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "SetMaterialInstanceTextureParam",
+    "returns": "bool",
+    "params": {
+      "instancePath": {
+        "remoteName": "InstancePath",
+        "type": "string"
+      },
+      "parameterName": {
+        "remoteName": "ParameterName",
+        "type": "string"
+      },
+      "texturePath": {
+        "remoteName": "TexturePath",
+        "type": "string"
+      }
+    }
+  },
+  "material.set_material_instance_scalar_param": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "SetMaterialInstanceScalarParam",
+    "returns": "bool",
+    "params": {
+      "instancePath": {
+        "remoteName": "InstancePath",
+        "type": "string"
+      },
+      "parameterName": {
+        "remoteName": "ParameterName",
+        "type": "string"
+      },
+      "value": {
+        "remoteName": "Value",
+        "type": "float"
+      }
+    }
+  },
+  "material.set_material_blend_mode": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "SetMaterialBlendMode",
+    "returns": "bool",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "blendMode": {
+        "remoteName": "BlendMode",
+        "type": "string"
+      }
+    }
+  },
+  "material.set_expression_param": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "SetExpressionParam",
+    "returns": "bool",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "expressionName": {
+        "remoteName": "ExpressionName",
+        "type": "string"
+      },
+      "paramName": {
+        "remoteName": "ParamName",
+        "type": "string"
+      },
+      "value": {
+        "remoteName": "Value",
+        "type": "string"
+      }
+    }
+  },
+  "material.list_material_expressions": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "ListMaterialExpressions",
+    "returns": "queryResults",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      }
+    }
+  },
+  "material.delete_material_expression": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "DeleteMaterialExpression",
+    "returns": "bool",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "expressionName": {
+        "remoteName": "ExpressionName",
+        "type": "string"
+      }
+    }
+  },
+  "material.create_material_instance": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "CreateMaterialInstance",
+    "returns": "assetPath",
+    "params": {
+      "parentMaterialPath": {
+        "remoteName": "ParentMaterialPath",
+        "type": "string"
+      },
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "material.create_material_function": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "CreateMaterialFunction",
+    "returns": "assetPath",
+    "params": {
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "material.create_material": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "CreateMaterial",
+    "returns": "assetPath",
+    "params": {
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "material.connect_expression": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "ConnectExpression",
+    "returns": "bool",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "fromExpr": {
+        "remoteName": "FromExpr",
+        "type": "string"
+      },
+      "outputIndex": {
+        "remoteName": "OutputIndex",
+        "type": "int"
+      },
+      "toInput": {
+        "remoteName": "ToInput",
+        "type": "string"
+      },
+      "inputIndex": {
+        "remoteName": "InputIndex",
+        "type": "int"
+      }
+    }
+  },
+  "material.compile_material": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "CompileMaterial",
+    "returns": "compilationResult",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      }
+    }
+  },
+  "material.add_vector_parameter": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "AddVectorParameter",
+    "returns": "expressionId",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "parameterName": {
+        "remoteName": "ParameterName",
+        "type": "string"
+      },
+      "r": {
+        "remoteName": "R",
+        "type": "float"
+      },
+      "g": {
+        "remoteName": "G",
+        "type": "float"
+      },
+      "b": {
+        "remoteName": "B",
+        "type": "float"
+      },
+      "a": {
+        "remoteName": "A",
+        "type": "float"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "material.add_texture_parameter": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "AddTextureParameter",
+    "returns": "expressionId",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "parameterName": {
+        "remoteName": "ParameterName",
+        "type": "string"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "material.add_scalar_parameter": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "AddScalarParameter",
+    "returns": "expressionId",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "parameterName": {
+        "remoteName": "ParameterName",
+        "type": "string"
+      },
+      "defaultValue": {
+        "remoteName": "DefaultValue",
+        "type": "float"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "material.add_material_function_call": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "AddMaterialFunctionCall",
+    "returns": "nodeId",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "functionPath": {
+        "remoteName": "FunctionPath",
+        "type": "string"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "material.add_expression": {
+    "library": "UCLIMaterialLibrary",
+    "functionName": "AddExpression",
+    "returns": "expressionId",
+    "params": {
+      "materialPath": {
+        "remoteName": "MaterialPath",
+        "type": "string"
+      },
+      "expressionClass": {
+        "remoteName": "ExpressionClass",
+        "type": "string"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "sequencer.set_sequence_frame_rate": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "SetSequenceFrameRate",
+    "returns": "bool",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "numerator": {
+        "remoteName": "Numerator",
+        "type": "int"
+      },
+      "denominator": {
+        "remoteName": "Denominator",
+        "type": "int"
+      }
+    }
+  },
+  "sequencer.set_playback_range": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "SetPlaybackRange",
+    "returns": "bool",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "startSeconds": {
+        "remoteName": "StartSeconds",
+        "type": "float"
+      },
+      "endSeconds": {
+        "remoteName": "EndSeconds",
+        "type": "float"
+      }
+    }
+  },
+  "sequencer.remove_track": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "RemoveTrack",
+    "returns": "bool",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "trackGuid": {
+        "remoteName": "TrackGuid",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.list_bindings": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "ListBindings",
+    "returns": "queryResults",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.create_level_sequence": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "CreateLevelSequence",
+    "returns": "assetPath",
+    "params": {
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.add_visibility_track": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddVisibilityTrack",
+    "returns": "trackId",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "bindingGuid": {
+        "remoteName": "BindingGuid",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.add_transform_section": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddTransformSection",
+    "returns": "trackId",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "bindingGuid": {
+        "remoteName": "BindingGuid",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.add_sub_sequence": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddSubSequence",
+    "returns": "bool",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "subSequencePath": {
+        "remoteName": "SubSequencePath",
+        "type": "string"
+      },
+      "startSeconds": {
+        "remoteName": "StartSeconds",
+        "type": "float"
+      },
+      "endSeconds": {
+        "remoteName": "EndSeconds",
+        "type": "float"
+      }
+    }
+  },
+  "sequencer.add_property_track": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddPropertyTrack",
+    "returns": "trackId",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "bindingGuid": {
+        "remoteName": "BindingGuid",
+        "type": "string"
+      },
+      "propertyPath": {
+        "remoteName": "PropertyPath",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.add_keyframe": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddKeyframe",
+    "returns": "bool",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "trackGuid": {
+        "remoteName": "TrackGuid",
+        "type": "string"
+      },
+      "timeInSeconds": {
+        "remoteName": "TimeInSeconds",
+        "type": "float"
+      },
+      "valueJson": {
+        "remoteName": "ValueJson",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.add_fade_track": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddFadeTrack",
+    "returns": "trackId",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.add_event_track": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddEventTrack",
+    "returns": "nodeId",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "bindingGuid": {
+        "remoteName": "BindingGuid",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.add_camera_cut_track": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddCameraCutTrack",
+    "returns": "trackId",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.add_camera_cut_section": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddCameraCutSection",
+    "returns": "bool",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "cameraActorPath": {
+        "remoteName": "CameraActorPath",
+        "type": "string"
+      },
+      "startSeconds": {
+        "remoteName": "StartSeconds",
+        "type": "float"
+      },
+      "endSeconds": {
+        "remoteName": "EndSeconds",
+        "type": "float"
+      }
+    }
+  },
+  "sequencer.add_binding_track": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddBindingTrack",
+    "returns": "trackId",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "actorPath": {
+        "remoteName": "ActorPath",
+        "type": "string"
+      }
+    }
+  },
+  "sequencer.add_audio_track": {
+    "library": "UCLISequencerLibrary",
+    "functionName": "AddAudioTrack",
+    "returns": "trackId",
+    "params": {
+      "sequencePath": {
+        "remoteName": "SequencePath",
+        "type": "string"
+      },
+      "soundAssetPath": {
+        "remoteName": "SoundAssetPath",
+        "type": "string"
+      }
+    }
+  },
+  "animation.set_pose_search_schema_sample_rate": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetPoseSearchSchemaSampleRate",
+    "returns": "bool",
+    "params": {
+      "schemaPath": {
+        "remoteName": "SchemaPath",
+        "type": "string"
+      },
+      "sampleRate": {
+        "remoteName": "SampleRate",
+        "type": "int"
+      }
+    }
+  },
+  "animation.set_pose_search_schema_preprocessor": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetPoseSearchSchemaPreprocessor",
+    "returns": "bool",
+    "params": {
+      "schemaPath": {
+        "remoteName": "SchemaPath",
+        "type": "string"
+      },
+      "preprocessor": {
+        "remoteName": "Preprocessor",
+        "type": "string"
+      }
+    }
+  },
+  "animation.set_pose_search_schema_data_padding": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetPoseSearchSchemaDataPadding",
+    "returns": "bool",
+    "params": {
+      "schemaPath": {
+        "remoteName": "SchemaPath",
+        "type": "string"
+      },
+      "addDataPadding": {
+        "remoteName": "bAddDataPadding",
+        "type": "bool"
+      }
+    }
+  },
+  "animation.set_montage_slot": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetMontageSlot",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "slotName": {
+        "remoteName": "SlotName",
+        "type": "string"
+      }
+    }
+  },
+  "animation.set_montage_section_time": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetMontageSectionTime",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "sectionName": {
+        "remoteName": "SectionName",
+        "type": "string"
+      },
+      "newTime": {
+        "remoteName": "NewTime",
+        "type": "float"
+      }
+    }
+  },
+  "animation.set_montage_section": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetMontageSection",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "sectionName": {
+        "remoteName": "SectionName",
+        "type": "string"
+      },
+      "nextSectionName": {
+        "remoteName": "NextSectionName",
+        "type": "string"
+      }
+    }
+  },
+  "animation.set_montage_notify_time": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetMontageNotifyTime",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "notifyName": {
+        "remoteName": "NotifyName",
+        "type": "string"
+      },
+      "newTime": {
+        "remoteName": "NewTime",
+        "type": "float"
+      }
+    }
+  },
+  "animation.set_montage_notify_state_duration": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetMontageNotifyStateDuration",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "notifyName": {
+        "remoteName": "NotifyName",
+        "type": "string"
+      },
+      "duration": {
+        "remoteName": "Duration",
+        "type": "float"
+      }
+    }
+  },
+  "animation.set_blend_space_axis": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetBlendSpaceAxis",
+    "returns": "bool",
+    "params": {
+      "blendSpacePath": {
+        "remoteName": "BlendSpacePath",
+        "type": "string"
+      },
+      "axis": {
+        "remoteName": "Axis",
+        "type": "string"
+      },
+      "label": {
+        "remoteName": "Label",
+        "type": "string"
+      },
+      "min": {
+        "remoteName": "Min",
+        "type": "float"
+      },
+      "max": {
+        "remoteName": "Max",
+        "type": "float"
+      }
+    }
+  },
+  "animation.set_anim_property": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetAnimProperty",
+    "returns": "bool",
+    "params": {
+      "animAssetPath": {
+        "remoteName": "AnimAssetPath",
+        "type": "string"
+      },
+      "propertyName": {
+        "remoteName": "PropertyName",
+        "type": "string"
+      },
+      "valueJson": {
+        "remoteName": "ValueJson",
+        "type": "string"
+      }
+    }
+  },
+  "animation.set_anim_curve": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "SetAnimCurve",
+    "returns": "bool",
+    "params": {
+      "animAssetPath": {
+        "remoteName": "AnimAssetPath",
+        "type": "string"
+      },
+      "curveName": {
+        "remoteName": "CurveName",
+        "type": "string"
+      },
+      "curveType": {
+        "remoteName": "CurveType",
+        "type": "string"
+      }
+    }
+  },
+  "animation.replace_blend_space_sample": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "ReplaceBlendSpaceSample",
+    "returns": "bool",
+    "params": {
+      "blendSpacePath": {
+        "remoteName": "BlendSpacePath",
+        "type": "string"
+      },
+      "sampleIndex": {
+        "remoteName": "SampleIndex",
+        "type": "int"
+      },
+      "newAnimSequencePath": {
+        "remoteName": "NewAnimSequencePath",
+        "type": "string"
+      }
+    }
+  },
+  "animation.rename_anim_bp_state": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "RenameAnimBPState",
+    "returns": "bool",
+    "params": {
+      "animBPPath": {
+        "remoteName": "AnimBPPath",
+        "type": "string"
+      },
+      "stateGUID": {
+        "remoteName": "StateGUID",
+        "type": "string"
+      },
+      "newName": {
+        "remoteName": "NewName",
+        "type": "string"
+      }
+    }
+  },
+  "animation.remove_montage_slot": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "RemoveMontageSlot",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "slotName": {
+        "remoteName": "SlotName",
+        "type": "string"
+      }
+    }
+  },
+  "animation.remove_montage_section": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "RemoveMontageSection",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "sectionName": {
+        "remoteName": "SectionName",
+        "type": "string"
+      }
+    }
+  },
+  "animation.remove_blend_space_sample": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "RemoveBlendSpaceSample",
+    "returns": "bool",
+    "params": {
+      "blendSpacePath": {
+        "remoteName": "BlendSpacePath",
+        "type": "string"
+      },
+      "sampleIndex": {
+        "remoteName": "SampleIndex",
+        "type": "int"
+      }
+    }
+  },
+  "animation.remove_anim_notify": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "RemoveAnimNotify",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "notifyName": {
+        "remoteName": "NotifyName",
+        "type": "string"
+      }
+    }
+  },
+  "animation.remove_anim_curve_key": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "RemoveAnimCurveKey",
+    "returns": "bool",
+    "params": {
+      "animAssetPath": {
+        "remoteName": "AnimAssetPath",
+        "type": "string"
+      },
+      "curveName": {
+        "remoteName": "CurveName",
+        "type": "string"
+      },
+      "time": {
+        "remoteName": "Time",
+        "type": "float"
+      }
+    }
+  },
+  "animation.remove_anim_bp_transition": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "RemoveAnimBPTransition",
+    "returns": "bool",
+    "params": {
+      "animBPPath": {
+        "remoteName": "AnimBPPath",
+        "type": "string"
+      },
+      "transitionGUID": {
+        "remoteName": "TransitionGUID",
+        "type": "string"
+      }
+    }
+  },
+  "animation.remove_anim_bp_state": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "RemoveAnimBPState",
+    "returns": "bool",
+    "params": {
+      "animBPPath": {
+        "remoteName": "AnimBPPath",
+        "type": "string"
+      },
+      "stateGUID": {
+        "remoteName": "StateGUID",
+        "type": "string"
+      }
+    }
+  },
+  "animation.move_montage_section": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "MoveMontageSection",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "sectionName": {
+        "remoteName": "SectionName",
+        "type": "string"
+      },
+      "newStartTime": {
+        "remoteName": "NewStartTime",
+        "type": "float"
+      }
+    }
+  },
+  "animation.move_blend_space_sample": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "MoveBlendSpaceSample",
+    "returns": "bool",
+    "params": {
+      "blendSpacePath": {
+        "remoteName": "BlendSpacePath",
+        "type": "string"
+      },
+      "sampleIndex": {
+        "remoteName": "SampleIndex",
+        "type": "int"
+      },
+      "newX": {
+        "remoteName": "NewX",
+        "type": "float"
+      },
+      "newY": {
+        "remoteName": "NewY",
+        "type": "float"
+      }
+    }
+  },
+  "animation.move_anim_bp_state": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "MoveAnimBPState",
+    "returns": "bool",
+    "params": {
+      "animBPPath": {
+        "remoteName": "AnimBPPath",
+        "type": "string"
+      },
+      "stateGUID": {
+        "remoteName": "StateGUID",
+        "type": "string"
+      },
+      "newPosX": {
+        "remoteName": "NewPosX",
+        "type": "int"
+      },
+      "newPosY": {
+        "remoteName": "NewPosY",
+        "type": "int"
+      }
+    }
+  },
+  "animation.list_montage_slots": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "ListMontageSlots",
+    "returns": "queryResults",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      }
+    }
+  },
+  "animation.list_montage_sections": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "ListMontageSections",
+    "returns": "queryResults",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      }
+    }
+  },
+  "animation.get_montage_section_time": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "GetMontageSectionTime",
+    "returns": "void",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "sectionName": {
+        "remoteName": "SectionName",
+        "type": "string"
+      }
+    }
+  },
+  "animation.get_montage_notify_time": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "GetMontageNotifyTime",
+    "returns": "void",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "notifyName": {
+        "remoteName": "NotifyName",
+        "type": "string"
+      }
+    }
+  },
+  "animation.get_blend_space_sample_info": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "GetBlendSpaceSampleInfo",
+    "returns": "message",
+    "params": {
+      "blendSpacePath": {
+        "remoteName": "BlendSpacePath",
+        "type": "string"
+      },
+      "sampleIndex": {
+        "remoteName": "SampleIndex",
+        "type": "int"
+      }
+    }
+  },
+  "animation.get_blend_space_sample_count": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "GetBlendSpaceSampleCount",
+    "returns": "void",
+    "params": {
+      "blendSpacePath": {
+        "remoteName": "BlendSpacePath",
+        "type": "string"
+      }
+    }
+  },
+  "animation.create_pose_search_schema": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "CreatePoseSearchSchema",
+    "returns": "assetPath",
+    "params": {
+      "skeletonPath": {
+        "remoteName": "SkeletonPath",
+        "type": "string"
+      },
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "animation.create_pose_asset": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "CreatePoseAsset",
+    "returns": "assetPath",
+    "params": {
+      "animAssetPath": {
+        "remoteName": "AnimAssetPath",
+        "type": "string"
+      },
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "animation.create_montage_slot": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "CreateMontageSlot",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "slotName": {
+        "remoteName": "SlotName",
+        "type": "string"
+      }
+    }
+  },
+  "animation.create_blend_space1_d": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "CreateBlendSpace1D",
+    "returns": "assetPath",
+    "params": {
+      "skeletonPath": {
+        "remoteName": "SkeletonPath",
+        "type": "string"
+      },
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "animation.create_blend_space": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "CreateBlendSpace",
+    "returns": "assetPath",
+    "params": {
+      "skeletonPath": {
+        "remoteName": "SkeletonPath",
+        "type": "string"
+      },
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "animation.create_anim_montage": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "CreateAnimMontage",
+    "returns": "assetPath",
+    "params": {
+      "skeletonPath": {
+        "remoteName": "SkeletonPath",
+        "type": "string"
+      },
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "animation.create_anim_blueprint_asset": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "CreateAnimBlueprintAsset",
+    "returns": "assetPath",
+    "params": {
+      "skeletonPath": {
+        "remoteName": "SkeletonPath",
+        "type": "string"
+      },
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "animation.add_montage_section": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "AddMontageSection",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "sectionName": {
+        "remoteName": "SectionName",
+        "type": "string"
+      },
+      "startTime": {
+        "remoteName": "StartTime",
+        "type": "float"
+      }
+    }
+  },
+  "animation.add_montage_blend_out": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "AddMontageBlendOut",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "blendOutTime": {
+        "remoteName": "BlendOutTime",
+        "type": "float"
+      }
+    }
+  },
+  "animation.add_montage_blend_in": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "AddMontageBlendIn",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "blendInTime": {
+        "remoteName": "BlendInTime",
+        "type": "float"
+      }
+    }
+  },
+  "animation.add_blend_space_sample": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "AddBlendSpaceSample",
+    "returns": "bool",
+    "params": {
+      "blendSpacePath": {
+        "remoteName": "BlendSpacePath",
+        "type": "string"
+      },
+      "animSequencePath": {
+        "remoteName": "AnimSequencePath",
+        "type": "string"
+      },
+      "x": {
+        "remoteName": "X",
+        "type": "float"
+      },
+      "y": {
+        "remoteName": "Y",
+        "type": "float"
+      }
+    }
+  },
+  "animation.add_anim_notify_state": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "AddAnimNotifyState",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "notifyStateName": {
+        "remoteName": "NotifyStateName",
+        "type": "string"
+      },
+      "startTime": {
+        "remoteName": "StartTime",
+        "type": "float"
+      },
+      "endTime": {
+        "remoteName": "EndTime",
+        "type": "float"
+      }
+    }
+  },
+  "animation.add_anim_notify": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "AddAnimNotify",
+    "returns": "bool",
+    "params": {
+      "montagePath": {
+        "remoteName": "MontagePath",
+        "type": "string"
+      },
+      "notifyName": {
+        "remoteName": "NotifyName",
+        "type": "string"
+      },
+      "time": {
+        "remoteName": "Time",
+        "type": "float"
+      }
+    }
+  },
+  "animation.add_anim_curve_key": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "AddAnimCurveKey",
+    "returns": "bool",
+    "params": {
+      "animAssetPath": {
+        "remoteName": "AnimAssetPath",
+        "type": "string"
+      },
+      "curveName": {
+        "remoteName": "CurveName",
+        "type": "string"
+      },
+      "time": {
+        "remoteName": "Time",
+        "type": "float"
+      },
+      "value": {
+        "remoteName": "Value",
+        "type": "float"
+      }
+    }
+  },
+  "animation.add_anim_composite": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "AddAnimComposite",
+    "returns": "message",
+    "params": {
+      "skeletonPath": {
+        "remoteName": "SkeletonPath",
+        "type": "string"
+      },
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "animation.add_anim_bp_transition": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "AddAnimBPTransition",
+    "returns": "message",
+    "params": {
+      "animBPPath": {
+        "remoteName": "AnimBPPath",
+        "type": "string"
+      },
+      "fromState": {
+        "remoteName": "FromState",
+        "type": "string"
+      },
+      "toState": {
+        "remoteName": "ToState",
+        "type": "string"
+      }
+    }
+  },
+  "animation.add_anim_bp_state": {
+    "library": "UCLIAnimationLibrary",
+    "functionName": "AddAnimBPState",
+    "returns": "stateId",
+    "params": {
+      "animBPPath": {
+        "remoteName": "AnimBPPath",
+        "type": "string"
+      },
+      "stateName": {
+        "remoteName": "StateName",
+        "type": "string"
+      },
+      "animAssetPath": {
+        "remoteName": "AnimAssetPath",
+        "type": "string"
+      },
+      "posX": {
+        "remoteName": "PosX",
+        "type": "int"
+      },
+      "posY": {
+        "remoteName": "PosY",
+        "type": "int"
+      }
+    }
+  },
+  "niagara.set_system_warmup_time": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "SetSystemWarmupTime",
+    "returns": "bool",
+    "params": {
+      "systemPath": {
+        "remoteName": "SystemPath",
+        "type": "string"
+      },
+      "warmupTime": {
+        "remoteName": "WarmupTime",
+        "type": "float"
+      }
+    }
+  },
+  "niagara.set_system_property": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "SetSystemProperty",
+    "returns": "bool",
+    "params": {
+      "systemPath": {
+        "remoteName": "SystemPath",
+        "type": "string"
+      },
+      "propertyName": {
+        "remoteName": "PropertyName",
+        "type": "string"
+      },
+      "valueJson": {
+        "remoteName": "ValueJson",
+        "type": "string"
+      }
+    }
+  },
+  "niagara.set_system_fixed_bounds": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "SetSystemFixedBounds",
+    "returns": "bool",
+    "params": {
+      "systemPath": {
+        "remoteName": "SystemPath",
+        "type": "string"
+      },
+      "minX": {
+        "remoteName": "MinX",
+        "type": "float"
+      },
+      "minY": {
+        "remoteName": "MinY",
+        "type": "float"
+      },
+      "minZ": {
+        "remoteName": "MinZ",
+        "type": "float"
+      },
+      "maxX": {
+        "remoteName": "MaxX",
+        "type": "float"
+      },
+      "maxY": {
+        "remoteName": "MaxY",
+        "type": "float"
+      },
+      "maxZ": {
+        "remoteName": "MaxZ",
+        "type": "float"
+      }
+    }
+  },
+  "niagara.set_emitter_sim_target": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "SetEmitterSimTarget",
+    "returns": "bool",
+    "params": {
+      "systemPath": {
+        "remoteName": "SystemPath",
+        "type": "string"
+      },
+      "emitterName": {
+        "remoteName": "EmitterName",
+        "type": "string"
+      },
+      "simTarget": {
+        "remoteName": "SimTarget",
+        "type": "string"
+      }
+    }
+  },
+  "niagara.set_emitter_property": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "SetEmitterProperty",
+    "returns": "bool",
+    "params": {
+      "systemPath": {
+        "remoteName": "SystemPath",
+        "type": "string"
+      },
+      "emitterName": {
+        "remoteName": "EmitterName",
+        "type": "string"
+      },
+      "propertyName": {
+        "remoteName": "PropertyName",
+        "type": "string"
+      },
+      "valueJson": {
+        "remoteName": "ValueJson",
+        "type": "string"
+      }
+    }
+  },
+  "niagara.set_emitter_enabled": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "SetEmitterEnabled",
+    "returns": "bool",
+    "params": {
+      "systemPath": {
+        "remoteName": "SystemPath",
+        "type": "string"
+      },
+      "emitterName": {
+        "remoteName": "EmitterName",
+        "type": "string"
+      },
+      "enabled": {
+        "remoteName": "bEnabled",
+        "type": "bool"
+      }
+    }
+  },
+  "niagara.remove_emitter": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "RemoveEmitter",
+    "returns": "bool",
+    "params": {
+      "systemPath": {
+        "remoteName": "SystemPath",
+        "type": "string"
+      },
+      "emitterName": {
+        "remoteName": "EmitterName",
+        "type": "string"
+      }
+    }
+  },
+  "niagara.list_emitters": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "ListEmitters",
+    "returns": "queryResults",
+    "params": {
+      "systemPath": {
+        "remoteName": "SystemPath",
+        "type": "string"
+      }
+    }
+  },
+  "niagara.duplicate_emitter": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "DuplicateEmitter",
+    "returns": "assetPath",
+    "params": {
+      "systemPath": {
+        "remoteName": "SystemPath",
+        "type": "string"
+      },
+      "emitterName": {
+        "remoteName": "EmitterName",
+        "type": "string"
+      },
+      "newEmitterName": {
+        "remoteName": "NewEmitterName",
+        "type": "string"
+      }
+    }
+  },
+  "niagara.create_niagara_system": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "CreateNiagaraSystem",
+    "returns": "assetPath",
+    "params": {
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "niagara.add_emitter": {
+    "library": "UCLINiagaraLibrary",
+    "functionName": "AddEmitter",
+    "returns": "nodeId",
+    "params": {
+      "systemPath": {
+        "remoteName": "SystemPath",
+        "type": "string"
+      },
+      "emitterTemplatePath": {
+        "remoteName": "EmitterTemplatePath",
+        "type": "string"
+      }
+    }
+  },
+  "umg.set_widget_visibility": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "SetWidgetVisibility",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      },
+      "visibility": {
+        "remoteName": "Visibility",
+        "type": "string"
+      }
+    }
+  },
+  "umg.set_widget_size": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "SetWidgetSize",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      },
+      "width": {
+        "remoteName": "Width",
+        "type": "float"
+      },
+      "height": {
+        "remoteName": "Height",
+        "type": "float"
+      }
+    }
+  },
+  "umg.set_widget_property": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "SetWidgetProperty",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      },
+      "propertyName": {
+        "remoteName": "PropertyName",
+        "type": "string"
+      },
+      "valueJson": {
+        "remoteName": "ValueJson",
+        "type": "string"
+      }
+    }
+  },
+  "umg.set_widget_position": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "SetWidgetPosition",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      },
+      "x": {
+        "remoteName": "X",
+        "type": "float"
+      },
+      "y": {
+        "remoteName": "Y",
+        "type": "float"
+      }
+    }
+  },
+  "umg.set_widget_alignment": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "SetWidgetAlignment",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      },
+      "alignX": {
+        "remoteName": "AlignX",
+        "type": "float"
+      },
+      "alignY": {
+        "remoteName": "AlignY",
+        "type": "float"
+      }
+    }
+  },
+  "umg.set_text_block_text": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "SetTextBlockText",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      },
+      "text": {
+        "remoteName": "Text",
+        "type": "string"
+      }
+    }
+  },
+  "umg.set_text_block_font": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "SetTextBlockFont",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      },
+      "fontSize": {
+        "remoteName": "FontSize",
+        "type": "int"
+      }
+    }
+  },
+  "umg.set_image_brush": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "SetImageBrush",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      },
+      "texturePath": {
+        "remoteName": "TexturePath",
+        "type": "string"
+      }
+    }
+  },
+  "umg.set_button_style": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "SetButtonStyle",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      },
+      "normalR": {
+        "remoteName": "NormalR",
+        "type": "float"
+      },
+      "normalG": {
+        "remoteName": "NormalG",
+        "type": "float"
+      },
+      "normalB": {
+        "remoteName": "NormalB",
+        "type": "float"
+      },
+      "hoveredR": {
+        "remoteName": "HoveredR",
+        "type": "float"
+      },
+      "hoveredG": {
+        "remoteName": "HoveredG",
+        "type": "float"
+      },
+      "hoveredB": {
+        "remoteName": "HoveredB",
+        "type": "float"
+      }
+    }
+  },
+  "umg.remove_widget": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "RemoveWidget",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      }
+    }
+  },
+  "umg.move_widget_to_index": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "MoveWidgetToIndex",
+    "returns": "bool",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      },
+      "newIndex": {
+        "remoteName": "NewIndex",
+        "type": "int"
+      }
+    }
+  },
+  "umg.list_widgets": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "ListWidgets",
+    "returns": "queryResults",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      }
+    }
+  },
+  "umg.create_widget_blueprint": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "CreateWidgetBlueprint",
+    "returns": "assetPath",
+    "params": {
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "umg.add_widget_animation": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "AddWidgetAnimation",
+    "returns": "nodeId",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "animationName": {
+        "remoteName": "AnimationName",
+        "type": "string"
+      }
+    }
+  },
+  "umg.add_widget": {
+    "library": "UCLIWidgetLibrary",
+    "functionName": "AddWidget",
+    "returns": "nodeId",
+    "params": {
+      "widgetBPPath": {
+        "remoteName": "WidgetBPPath",
+        "type": "string"
+      },
+      "parentName": {
+        "remoteName": "ParentName",
+        "type": "string"
+      },
+      "widgetClassName": {
+        "remoteName": "WidgetClassName",
+        "type": "string"
+      },
+      "widgetName": {
+        "remoteName": "WidgetName",
+        "type": "string"
+      }
+    }
+  },
+  "level.set_world_gravity": {
+    "library": "UCLILevelLibrary",
+    "functionName": "SetWorldGravity",
+    "returns": "bool",
+    "params": {
+      "gravityZ": {
+        "remoteName": "GravityZ",
+        "type": "float"
+      }
+    }
+  },
+  "level.set_level_visibility": {
+    "library": "UCLILevelLibrary",
+    "functionName": "SetLevelVisibility",
+    "returns": "bool",
+    "params": {
+      "levelPath": {
+        "remoteName": "LevelPath",
+        "type": "string"
+      },
+      "visible": {
+        "remoteName": "bVisible",
+        "type": "bool"
+      }
+    }
+  },
+  "level.set_level_bounds": {
+    "library": "UCLILevelLibrary",
+    "functionName": "SetLevelBounds",
+    "returns": "bool",
+    "params": {
+      "minX": {
+        "remoteName": "MinX",
+        "type": "float"
+      },
+      "minY": {
+        "remoteName": "MinY",
+        "type": "float"
+      },
+      "minZ": {
+        "remoteName": "MinZ",
+        "type": "float"
+      },
+      "maxX": {
+        "remoteName": "MaxX",
+        "type": "float"
+      },
+      "maxY": {
+        "remoteName": "MaxY",
+        "type": "float"
+      },
+      "maxZ": {
+        "remoteName": "MaxZ",
+        "type": "float"
+      }
+    }
+  },
+  "level.set_actor_tag": {
+    "library": "UCLILevelLibrary",
+    "functionName": "SetActorTag",
+    "returns": "bool",
+    "params": {
+      "actorPath": {
+        "remoteName": "ActorPath",
+        "type": "string"
+      },
+      "tag": {
+        "remoteName": "Tag",
+        "type": "string"
+      }
+    }
+  },
+  "level.set_actor_scale": {
+    "library": "UCLILevelLibrary",
+    "functionName": "SetActorScale",
+    "returns": "bool",
+    "params": {
+      "actorPath": {
+        "remoteName": "ActorPath",
+        "type": "string"
+      },
+      "scaleX": {
+        "remoteName": "ScaleX",
+        "type": "float"
+      },
+      "scaleY": {
+        "remoteName": "ScaleY",
+        "type": "float"
+      },
+      "scaleZ": {
+        "remoteName": "ScaleZ",
+        "type": "float"
+      }
+    }
+  },
+  "level.set_actor_mobility": {
+    "library": "UCLILevelLibrary",
+    "functionName": "SetActorMobility",
+    "returns": "bool",
+    "params": {
+      "actorPath": {
+        "remoteName": "ActorPath",
+        "type": "string"
+      },
+      "mobility": {
+        "remoteName": "Mobility",
+        "type": "string"
+      }
+    }
+  },
+  "level.save_current_level": {
+    "library": "UCLILevelLibrary",
+    "functionName": "SaveCurrentLevel",
+    "returns": "bool",
+    "params": {}
+  },
+  "level.rename_actor": {
+    "library": "UCLILevelLibrary",
+    "functionName": "RenameActor",
+    "returns": "bool",
+    "params": {
+      "actorPath": {
+        "remoteName": "ActorPath",
+        "type": "string"
+      },
+      "newLabel": {
+        "remoteName": "NewLabel",
+        "type": "string"
+      }
+    }
+  },
+  "level.remove_level_from_world": {
+    "library": "UCLILevelLibrary",
+    "functionName": "RemoveLevelFromWorld",
+    "returns": "bool",
+    "params": {
+      "levelPath": {
+        "remoteName": "LevelPath",
+        "type": "string"
+      }
+    }
+  },
+  "level.remove_component": {
+    "library": "UCLILevelLibrary",
+    "functionName": "RemoveComponent",
+    "returns": "bool",
+    "params": {
+      "actorPath": {
+        "remoteName": "ActorPath",
+        "type": "string"
+      },
+      "componentName": {
+        "remoteName": "ComponentName",
+        "type": "string"
+      }
+    }
+  },
+  "level.open_level": {
+    "library": "UCLILevelLibrary",
+    "functionName": "OpenLevel",
+    "returns": "bool",
+    "params": {
+      "levelPath": {
+        "remoteName": "LevelPath",
+        "type": "string"
+      }
+    }
+  },
+  "level.group_actors": {
+    "library": "UCLILevelLibrary",
+    "functionName": "GroupActors",
+    "returns": "bool",
+    "params": {
+      "actorPaths": {
+        "remoteName": "ActorPaths",
+        "type": "string"
+      }
+    }
+  },
+  "level.get_current_level_name": {
+    "library": "UCLILevelLibrary",
+    "functionName": "GetCurrentLevelName",
+    "returns": "message",
+    "params": {}
+  },
+  "level.duplicate_actor": {
+    "library": "UCLILevelLibrary",
+    "functionName": "DuplicateActor",
+    "returns": "assetPath",
+    "params": {
+      "actorPath": {
+        "remoteName": "ActorPath",
+        "type": "string"
+      }
+    }
+  },
+  "level.detach_actor": {
+    "library": "UCLILevelLibrary",
+    "functionName": "DetachActor",
+    "returns": "bool",
+    "params": {
+      "actorPath": {
+        "remoteName": "ActorPath",
+        "type": "string"
+      }
+    }
+  },
+  "level.delete_actor": {
+    "library": "UCLILevelLibrary",
+    "functionName": "DeleteActor",
+    "returns": "bool",
+    "params": {
+      "actorPath": {
+        "remoteName": "ActorPath",
+        "type": "string"
+      }
+    }
+  },
+  "level.create_new_level": {
+    "library": "UCLILevelLibrary",
+    "functionName": "CreateNewLevel",
+    "returns": "assetPath",
+    "params": {
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "level.attach_actor_to_actor": {
+    "library": "UCLILevelLibrary",
+    "functionName": "AttachActorToActor",
+    "returns": "bool",
+    "params": {
+      "childPath": {
+        "remoteName": "ChildPath",
+        "type": "string"
+      },
+      "parentPath": {
+        "remoteName": "ParentPath",
+        "type": "string"
+      }
+    }
+  },
+  "level.add_level_to_world": {
+    "library": "UCLILevelLibrary",
+    "functionName": "AddLevelToWorld",
+    "returns": "bool",
+    "params": {
+      "levelPath": {
+        "remoteName": "LevelPath",
+        "type": "string"
+      }
+    }
+  },
+  "level.add_component": {
+    "library": "UCLILevelLibrary",
+    "functionName": "AddComponent",
+    "returns": "nodeId",
+    "params": {
+      "actorPath": {
+        "remoteName": "ActorPath",
+        "type": "string"
+      },
+      "componentClass": {
+        "remoteName": "ComponentClass",
+        "type": "string"
+      },
+      "componentName": {
+        "remoteName": "ComponentName",
+        "type": "string"
+      }
+    }
+  },
+  "asset.save_asset": {
+    "library": "UCLIAssetLibrary",
+    "functionName": "SaveAsset",
+    "returns": "bool",
+    "params": {
+      "assetPath": {
+        "remoteName": "AssetPath",
+        "type": "string"
+      }
+    }
+  },
+  "asset.rename_asset": {
+    "library": "UCLIAssetLibrary",
+    "functionName": "RenameAsset",
+    "returns": "bool",
+    "params": {
+      "assetPath": {
+        "remoteName": "AssetPath",
+        "type": "string"
+      },
+      "newPath": {
+        "remoteName": "NewPath",
+        "type": "string"
+      }
+    }
+  },
+  "asset.import_asset": {
+    "library": "UCLIAssetLibrary",
+    "functionName": "ImportAsset",
+    "returns": "assetPath",
+    "params": {
+      "filePath": {
+        "remoteName": "FilePath",
+        "type": "string"
+      },
+      "destinationPath": {
+        "remoteName": "DestinationPath",
+        "type": "string"
+      }
+    }
+  },
+  "asset.get_asset_class": {
+    "library": "UCLIAssetLibrary",
+    "functionName": "GetAssetClass",
+    "returns": "message",
+    "params": {
+      "assetPath": {
+        "remoteName": "AssetPath",
+        "type": "string"
+      }
+    }
+  },
+  "asset.fixup_redirectors": {
+    "library": "UCLIAssetLibrary",
+    "functionName": "FixupRedirectors",
+    "returns": "bool",
+    "params": {
+      "folderPath": {
+        "remoteName": "FolderPath",
+        "type": "string"
+      }
+    }
+  },
+  "asset.find_assets": {
+    "library": "UCLIAssetLibrary",
+    "functionName": "FindAssets",
+    "returns": "queryResults",
+    "params": {
+      "searchQuery": {
+        "remoteName": "SearchQuery",
+        "type": "string"
+      },
+      "classFilter": {
+        "remoteName": "ClassFilter",
+        "type": "string"
+      }
+    }
+  },
+  "asset.export_asset": {
+    "library": "UCLIAssetLibrary",
+    "functionName": "ExportAsset",
+    "returns": "bool",
+    "params": {
+      "assetPath": {
+        "remoteName": "AssetPath",
+        "type": "string"
+      },
+      "destinationFilePath": {
+        "remoteName": "DestinationFilePath",
+        "type": "string"
+      }
+    }
+  },
+  "asset.duplicate_asset": {
+    "library": "UCLIAssetLibrary",
+    "functionName": "DuplicateAsset",
+    "returns": "assetPath",
+    "params": {
+      "assetPath": {
+        "remoteName": "AssetPath",
+        "type": "string"
+      },
+      "newPackagePath": {
+        "remoteName": "NewPackagePath",
+        "type": "string"
+      },
+      "newName": {
+        "remoteName": "NewName",
+        "type": "string"
+      }
+    }
+  },
+  "asset.delete_asset": {
+    "library": "UCLIAssetLibrary",
+    "functionName": "DeleteAsset",
+    "returns": "bool",
+    "params": {
+      "assetPath": {
+        "remoteName": "AssetPath",
+        "type": "string"
+      }
+    }
+  },
+  "asset.create_folder": {
+    "library": "UCLIAssetLibrary",
+    "functionName": "CreateFolder",
+    "returns": "bool",
+    "params": {
+      "folderPath": {
+        "remoteName": "FolderPath",
+        "type": "string"
+      }
+    }
+  },
+  "physics.weld_bodies": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "WeldBodies",
+    "returns": "bool",
+    "params": {
+      "physicsAssetPath": {
+        "remoteName": "PhysicsAssetPath",
+        "type": "string"
+      },
+      "boneName1": {
+        "remoteName": "BoneName1",
+        "type": "string"
+      },
+      "boneName2": {
+        "remoteName": "BoneName2",
+        "type": "string"
+      }
+    }
+  },
+  "physics.unweld_bodies": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "UnweldBodies",
+    "returns": "bool",
+    "params": {
+      "physicsAssetPath": {
+        "remoteName": "PhysicsAssetPath",
+        "type": "string"
+      },
+      "boneName1": {
+        "remoteName": "BoneName1",
+        "type": "string"
+      },
+      "boneName2": {
+        "remoteName": "BoneName2",
+        "type": "string"
+      }
+    }
+  },
+  "physics.set_physics_body_shape": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "SetPhysicsBodyShape",
+    "returns": "bool",
+    "params": {
+      "physicsAssetPath": {
+        "remoteName": "PhysicsAssetPath",
+        "type": "string"
+      },
+      "boneName": {
+        "remoteName": "BoneName",
+        "type": "string"
+      },
+      "shapeType": {
+        "remoteName": "ShapeType",
+        "type": "string"
+      },
+      "scaleX": {
+        "remoteName": "ScaleX",
+        "type": "float"
+      },
+      "scaleY": {
+        "remoteName": "ScaleY",
+        "type": "float"
+      },
+      "scaleZ": {
+        "remoteName": "ScaleZ",
+        "type": "float"
+      }
+    }
+  },
+  "physics.set_physics_body_mass": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "SetPhysicsBodyMass",
+    "returns": "bool",
+    "params": {
+      "physicsAssetPath": {
+        "remoteName": "PhysicsAssetPath",
+        "type": "string"
+      },
+      "boneName": {
+        "remoteName": "BoneName",
+        "type": "string"
+      },
+      "mass": {
+        "remoteName": "Mass",
+        "type": "float"
+      }
+    }
+  },
+  "physics.set_physics_body_collision_profile": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "SetPhysicsBodyCollisionProfile",
+    "returns": "bool",
+    "params": {
+      "physicsAssetPath": {
+        "remoteName": "PhysicsAssetPath",
+        "type": "string"
+      },
+      "boneName": {
+        "remoteName": "BoneName",
+        "type": "string"
+      },
+      "profileName": {
+        "remoteName": "ProfileName",
+        "type": "string"
+      }
+    }
+  },
+  "physics.remove_physics_body": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "RemovePhysicsBody",
+    "returns": "bool",
+    "params": {
+      "physicsAssetPath": {
+        "remoteName": "PhysicsAssetPath",
+        "type": "string"
+      },
+      "boneName": {
+        "remoteName": "BoneName",
+        "type": "string"
+      }
+    }
+  },
+  "physics.regenerate_physics_asset": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "RegeneratePhysicsAsset",
+    "returns": "bool",
+    "params": {
+      "physicsAssetPath": {
+        "remoteName": "PhysicsAssetPath",
+        "type": "string"
+      },
+      "skeletalMeshPath": {
+        "remoteName": "SkeletalMeshPath",
+        "type": "string"
+      }
+    }
+  },
+  "physics.delete_constraint": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "DeleteConstraint",
+    "returns": "bool",
+    "params": {
+      "physicsAssetPath": {
+        "remoteName": "PhysicsAssetPath",
+        "type": "string"
+      },
+      "boneName1": {
+        "remoteName": "BoneName1",
+        "type": "string"
+      },
+      "boneName2": {
+        "remoteName": "BoneName2",
+        "type": "string"
+      }
+    }
+  },
+  "physics.create_physics_asset": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "CreatePhysicsAsset",
+    "returns": "assetPath",
+    "params": {
+      "skeletalMeshPath": {
+        "remoteName": "SkeletalMeshPath",
+        "type": "string"
+      },
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      }
+    }
+  },
+  "physics.create_physical_material": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "CreatePhysicalMaterial",
+    "returns": "assetPath",
+    "params": {
+      "packagePath": {
+        "remoteName": "PackagePath",
+        "type": "string"
+      },
+      "name": {
+        "remoteName": "Name",
+        "type": "string"
+      },
+      "friction": {
+        "remoteName": "Friction",
+        "type": "float"
+      },
+      "restitution": {
+        "remoteName": "Restitution",
+        "type": "float"
+      },
+      "density": {
+        "remoteName": "Density",
+        "type": "float"
+      }
+    }
+  },
+  "physics.create_constraint": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "CreateConstraint",
+    "returns": "bool",
+    "params": {
+      "physicsAssetPath": {
+        "remoteName": "PhysicsAssetPath",
+        "type": "string"
+      },
+      "boneName1": {
+        "remoteName": "BoneName1",
+        "type": "string"
+      },
+      "boneName2": {
+        "remoteName": "BoneName2",
+        "type": "string"
+      }
+    }
+  },
+  "physics.add_physics_body": {
+    "library": "UCLIPhysicsLibrary",
+    "functionName": "AddPhysicsBody",
+    "returns": "bool",
+    "params": {
+      "physicsAssetPath": {
+        "remoteName": "PhysicsAssetPath",
+        "type": "string"
+      },
+      "boneName": {
+        "remoteName": "BoneName",
+        "type": "string"
+      },
+      "shapeType": {
+        "remoteName": "ShapeType",
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+description = "Cool storm lighting with heavier cloud coverage and fog."
+
+[params.lighting]
+intensity = 2.2
+temperature = 5600
+indirectIntensity = 0.9
+sourceAngle = 8.5
+
+[params.sky]
+style = "storm"
+intensity = 0.48
+cloudCoverage = 0.92
+
+[params.fog]
+enabled = true
+density = 0.03
+heightFalloff = 0.18

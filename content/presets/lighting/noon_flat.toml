@@ -1,0 +1,12 @@
+description = "Bright midday lighting with flatter contrast and minimal atmosphere."
+
+[params.lighting]
+intensity = 8.5
+temperature = 6500
+indirectIntensity = 1.0
+sourceAngle = 0.75
+
+[params.sky]
+style = "clear"
+intensity = 1.0
+cloudCoverage = 0.1

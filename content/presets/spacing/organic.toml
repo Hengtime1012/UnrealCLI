@@ -1,0 +1,6 @@
+strategy = "scatter"
+radius = 640
+min_distance = 192
+jitter = 0.4
+density = 0.75
+seed = 1337

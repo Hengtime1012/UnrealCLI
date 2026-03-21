@@ -1,0 +1,34 @@
+name = "vertical_assault"
+
+[parameters.enemy_count]
+type = "number"
+default = 8
+
+[parameters.spawn_origin]
+type = "vector"
+default = [400, 800, 300]
+
+[parameters.spacing]
+type = "string"
+default = "wide_open"
+
+[[operations]]
+domain = "system"
+action = "load_level"
+
+[operations.params]
+level = "VerticalAssault"
+
+[[operations]]
+domain = "world"
+action = "spawn_actor"
+
+[operations.params]
+type = "enemy_npc"
+count = "${enemy_count}"
+position = "${spawn_origin}"
+spacing = "${spacing}"
+
+[[operations]]
+domain = "navigation"
+action = "build_navmesh"

@@ -1,0 +1,44 @@
+category = "difficulty"
+
+[[entries]]
+key = "easy"
+description = "Low-pressure encounter tuning for starter NPCs."
+
+[entries.value]
+tier = "easy"
+level = 1
+
+[entries.value.stats]
+healthMultiplier = 0.75
+damageMultiplier = 0.8
+
+[entries.value.behavior]
+aggression = "low"
+accuracy = 0.45
+
+[entries.value.behavior.tactics]
+flank = false
+useCover = false
+retreatThreshold = 0.25
+
+[[entries]]
+key = "hard"
+description = "Aggressive encounter tuning for veteran NPCs."
+
+[entries.value]
+tier = "hard"
+level = 4
+
+[entries.value.stats]
+healthMultiplier = 1.35
+damageMultiplier = 1.5
+armorMultiplier = 1.2
+
+[entries.value.behavior]
+aggression = "high"
+accuracy = 0.82
+
+[entries.value.behavior.tactics]
+flank = true
+useCover = true
+retreatThreshold = 0.1

@@ -1,0 +1,7 @@
+aggression = "extreme"
+accuracy = 0.58
+
+[tactics]
+flank = true
+useCover = false
+retreatThreshold = 0.0

@@ -1,0 +1,12 @@
+{
+  "name": "unreal-cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Programmatic control of Unreal Engine 5.7 via MCP + C++ bridge plugin",
+  "scripts": {
+    "build": "cd mcp-server && npm run build",
+    "test": "cd mcp-server && npm test",
+    "start": "cd mcp-server && npm start",
+    "dev": "cd mcp-server && npm run dev"
+  }
+}

@@ -1,0 +1,6 @@
+strategy = "grid"
+cell_size = 128
+row_spacing = 128
+column_spacing = 128
+jitter = 0
+seed = 77

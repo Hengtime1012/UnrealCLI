@@ -1,0 +1,17 @@
+description = "Deep blue nighttime lighting with strong contrast."
+
+[params.lighting]
+intensity = 0.65
+temperature = 8900
+indirectIntensity = 0.45
+sourceAngle = 0.25
+
+[params.sky]
+style = "midnight"
+intensity = 0.25
+cloudCoverage = 0.4
+
+[params.fog]
+enabled = true
+density = 0.012
+heightFalloff = 0.3

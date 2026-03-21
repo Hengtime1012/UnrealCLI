@@ -1,0 +1,38 @@
+name = "forest_ambush"
+
+[parameters.enemy_count]
+type = "number"
+default = 5
+
+[parameters.spawn_origin]
+type = "vector"
+default = [1200, -200, 0]
+
+[parameters.spacing]
+type = "string"
+default = "clustered_patrol"
+
+[[operations]]
+domain = "system"
+action = "load_level"
+
+[operations.params]
+level = "ForestAmbush"
+
+[[operations]]
+domain = "environment"
+action = "set_lighting"
+
+[operations.params]
+property = "preset"
+value = "foggy_morning"
+
+[[operations]]
+domain = "world"
+action = "spawn_actor"
+
+[operations.params]
+type = "enemy_npc"
+count = "${enemy_count}"
+position = "${spawn_origin}"
+spacing = "${spacing}"
