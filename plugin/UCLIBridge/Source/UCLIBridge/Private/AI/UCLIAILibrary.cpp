@@ -45,7 +45,7 @@ FString UUCLIAILibrary::CreateBehaviorTree(const FString& PackagePath, const FSt
             .Hint("Ensure the AIModule plugin is enabled in your project");
     }
 
-    UObject* NewAsset = AssetTools.CreateAsset(Name, PackagePath, UBehaviorTree::StaticClass(), BTFactory);
+    UObject* NewAsset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), UBehaviorTree::StaticClass(), BTFactory);
     if (!NewAsset)
     {
         return UCLI_FAIL("Failed to create BehaviorTree %s", *Name)
@@ -174,7 +174,7 @@ FString UUCLIAILibrary::CreateBlackboard(const FString& PackagePath, const FStri
             .Hint("Ensure the AIModule plugin is enabled in your project");
     }
 
-    UObject* NewAsset = AssetTools.CreateAsset(Name, PackagePath, UBlackboardData::StaticClass(), BBFactory);
+    UObject* NewAsset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), UBlackboardData::StaticClass(), BBFactory);
     if (!NewAsset)
     {
         return UCLI_FAIL("Failed to create BlackboardData %s", *Name)
@@ -287,7 +287,7 @@ FString UUCLIAILibrary::CreateEQSQuery(const FString& PackagePath, const FString
             .Hint("Ensure the AIModule plugin is enabled in your project");
     }
 
-    UObject* NewAsset = AssetTools.CreateAsset(Name, PackagePath, UEnvQuery::StaticClass(), EQSFactory);
+    UObject* NewAsset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), UEnvQuery::StaticClass(), EQSFactory);
     if (!NewAsset)
     {
         return UCLI_FAIL("Failed to create EQS query %s", *Name)

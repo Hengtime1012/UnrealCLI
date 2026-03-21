@@ -46,7 +46,7 @@ FString UUCLIAnimationLibrary::CreateAnimMontage(const FString& SkeletonPath, co
             .Hint("Use FindAssets with ClassFilter=Skeleton to find valid skeleton paths");
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -111,7 +111,7 @@ FString UUCLIAnimationLibrary::CreateBlendSpace1D(const FString& SkeletonPath, c
             .Hint("Use FindAssets with ClassFilter=Skeleton to find valid skeleton paths");
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -148,7 +148,7 @@ FString UUCLIAnimationLibrary::CreateBlendSpace(const FString& SkeletonPath, con
             .Hint("Use FindAssets with ClassFilter=Skeleton to find valid skeleton paths");
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -431,7 +431,7 @@ FString UUCLIAnimationLibrary::CreateAnimBlueprintAsset(const FString& SkeletonP
     UAnimBlueprintFactory* Factory = NewObject<UAnimBlueprintFactory>();
     Factory->TargetSkeleton = Skeleton;
 
-    UObject* NewAsset = AssetTools.CreateAsset(Name, PackagePath, UAnimBlueprint::StaticClass(), Factory);
+    UObject* NewAsset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), UAnimBlueprint::StaticClass(), Factory);
     if (!NewAsset)
     {
         return UCLI_FAIL("Failed to create AnimBlueprint %s", *Name)
@@ -660,7 +660,7 @@ FString UUCLIAnimationLibrary::AddAnimComposite(const FString& SkeletonPath, con
             .Hint("Use FindAssets with ClassFilter=Skeleton to find valid skeleton paths");
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -758,7 +758,7 @@ FString UUCLIAnimationLibrary::CreatePoseAsset(const FString& AnimAssetPath, con
             .Hint("The animation sequence must be associated with a skeleton. Reimport or recreate the animation with a valid skeleton");
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -842,7 +842,7 @@ FString UUCLIAnimationLibrary::CreatePoseSearchSchema(const FString& SkeletonPat
     if (!SchemaFactory)
     {
         // Fallback: create directly as a UDataAsset derivative
-        FString FullPath = PackagePath / Name;
+        FString FullPath = UCLISanitizePath(PackagePath) / Name;
         UPackage* Package = CreatePackage(*FullPath);
         if (!Package)
         {
@@ -882,7 +882,7 @@ FString UUCLIAnimationLibrary::CreatePoseSearchSchema(const FString& SkeletonPat
         }
     }
 
-    UObject* NewAsset = AssetTools.CreateAsset(Name, PackagePath, nullptr, SchemaFactory);
+    UObject* NewAsset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), nullptr, SchemaFactory);
     if (!NewAsset)
     {
         return UCLI_FAIL("Failed to create PoseSearchSchema %s via factory", *Name)
@@ -1612,7 +1612,7 @@ FString UUCLIAnimationLibrary::CreatePoseSearchDatabase(const FString& PackagePa
             .Hint("Use FindAssets with ClassFilter=PoseSearchSchema to find valid schema paths, or create one with CreatePoseSearchSchema");
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {

@@ -116,12 +116,12 @@ static UClass* ResolveWidgetClass(const FString& ClassName)
 
 FString UUCLIWidgetLibrary::CreateWidgetBlueprint(const FString& PackagePath, const FString& Name)
 {
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
 
     IAssetTools& AssetTools = FModuleManager::LoadModuleChecked<FAssetToolsModule>("AssetTools").Get();
 
     UWidgetBlueprint* NewWidgetBP = Cast<UWidgetBlueprint>(
-        AssetTools.CreateAsset(Name, PackagePath, UWidgetBlueprint::StaticClass(), nullptr)
+        AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), UWidgetBlueprint::StaticClass(), nullptr)
     );
 
     if (!NewWidgetBP)

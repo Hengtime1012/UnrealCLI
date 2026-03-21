@@ -16,7 +16,7 @@
 
 FString UUCLIChooserTableLibrary::CreateChooserTable(const FString& PackagePath, const FString& Name)
 {
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {

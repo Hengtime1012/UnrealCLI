@@ -25,7 +25,7 @@ FString UUCLIDataLibrary::CreateDataTable(const FString& PackagePath, const FStr
             .Hint("Use a full struct path like /Script/Engine.CharacterMovementComponentPostPhysicsTickFunction");
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {

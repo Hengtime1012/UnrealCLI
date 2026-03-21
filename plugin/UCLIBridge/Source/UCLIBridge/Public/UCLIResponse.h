@@ -145,7 +145,22 @@ private:
     FString HintText;
 };
 
+// ── Path sanitizer ───────────────────────────────────────────────────
+
+// Strip trailing slashes from package paths to prevent UE's
+// "ends with '/', which is invalid for LongPackageNames" error.
+inline FString UCLISanitizePath(const FString& Path)
+{
+    FString Clean = Path;
+    while (Clean.Len() > 1 && Clean.EndsWith(TEXT("/")))
+    {
+        Clean.LeftChopInline(1);
+    }
+    return Clean;
+}
+
 // ── Macros ───────────────────────────────────────────────────────────
+
 
 // Success: return UCLI_OK(AssetPath);
 #define UCLI_OK(Value) UCLIStringResponse::Ok(Value)

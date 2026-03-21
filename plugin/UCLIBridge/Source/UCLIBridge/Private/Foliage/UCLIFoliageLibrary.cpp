@@ -20,7 +20,7 @@ FString UUCLIFoliageLibrary::CreateFoliageType(const FString& PackagePath, const
         return UCLI_FAIL("No FoliageType factory found")
             .Hint("Ensure the Foliage plugin is enabled in the project");
     }
-    UObject* Asset = AssetTools.CreateAsset(Name, PackagePath, nullptr, Factory);
+    UObject* Asset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), nullptr, Factory);
     if (!Asset)
     {
         return UCLI_FAIL("Failed to create FoliageType %s at %s", *Name, *PackagePath)

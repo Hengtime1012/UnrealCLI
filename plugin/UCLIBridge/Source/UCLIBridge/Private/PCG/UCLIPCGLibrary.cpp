@@ -25,7 +25,7 @@ FString UUCLIPCGLibrary::CreatePCGGraph(const FString& PackagePath, const FStrin
         return UCLI_FAIL("Could not find PCG graph factory")
             .Hint("Ensure the PCG plugin is enabled in the project");
     }
-    UObject* Asset = AssetTools.CreateAsset(Name, PackagePath, nullptr, PCGFactory);
+    UObject* Asset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), nullptr, PCGFactory);
     if (!Asset)
     {
         return UCLI_FAIL("Failed to create PCG graph %s at %s", *Name, *PackagePath)

@@ -71,7 +71,7 @@ FString UUCLIPhysicsLibrary::CreatePhysicsAsset(const FString& SkeletalMeshPath,
             .Hint("Use FindAssets with ClassFilter=SkeletalMesh to find valid skeletal mesh paths");
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -387,7 +387,7 @@ bool UUCLIPhysicsLibrary::DeleteConstraint(const FString& PhysicsAssetPath, cons
 
 FString UUCLIPhysicsLibrary::CreatePhysicalMaterial(const FString& PackagePath, const FString& Name, float Friction, float Restitution, float Density)
 {
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {

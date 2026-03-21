@@ -19,7 +19,7 @@ FString UUCLIRenderLibrary::CreateMovieRenderConfig(const FString& PackagePath, 
         return UCLI_FAIL("No MovieRenderPipeline factory found — is the Movie Render Queue plugin enabled?")
             .Hint("Ensure the MovieRenderPipelineCore plugin is enabled in the project");
     }
-    UObject* Asset = AssetTools.CreateAsset(Name, PackagePath, nullptr, Factory);
+    UObject* Asset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), nullptr, Factory);
     if (!Asset)
     {
         return UCLI_FAIL("Failed to create MovieRenderConfig asset: %s/%s", *PackagePath, *Name)

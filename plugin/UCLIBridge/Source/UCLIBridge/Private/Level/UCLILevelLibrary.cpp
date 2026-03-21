@@ -56,7 +56,7 @@ FString UUCLILevelLibrary::CreateNewLevel(const FString& PackagePath, const FStr
             .Hint("Ensure the editor is fully initialized before calling CreateNewLevel");
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     bool bSuccess = LevelEditorSubsystem->NewLevel(FullPath);
     if (!bSuccess)
     {

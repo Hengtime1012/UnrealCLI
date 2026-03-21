@@ -34,7 +34,7 @@ static FString CreateAudioAssetViaFactory(UClass* TargetClass, const FString& Pa
         return FString();
     }
 
-    UObject* NewAsset = AssetTools.CreateAsset(AssetName, PackagePath, TargetClass, MatchedFactory);
+    UObject* NewAsset = AssetTools.CreateAsset(AssetName, UCLISanitizePath(PackagePath), TargetClass, MatchedFactory);
     if (!NewAsset)
     {
         return FString();
@@ -90,7 +90,7 @@ FString UUCLIAudioLibrary::CreateMetaSoundSource(const FString& PackagePath, con
             .Hint("Enable the MetaSound plugin in Edit > Plugins, then restart the editor");
     }
 
-    UObject* NewAsset = AssetTools.CreateAsset(Name, PackagePath, MetaSoundFactory->GetSupportedClass(), MetaSoundFactory);
+    UObject* NewAsset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), MetaSoundFactory->GetSupportedClass(), MetaSoundFactory);
     if (!NewAsset)
     {
         return UCLI_FAIL("Failed to create MetaSoundSource %s", *Name)

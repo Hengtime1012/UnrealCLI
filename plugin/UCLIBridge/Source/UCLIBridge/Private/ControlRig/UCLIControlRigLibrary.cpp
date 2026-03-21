@@ -25,7 +25,7 @@ FString UUCLIControlRigLibrary::CreateControlRig(const FString& SkeletonPath, co
         return UCLI_FAIL("Could not find ControlRig factory")
             .Hint("Ensure the ControlRig plugin is enabled in the project");
     }
-    UObject* Asset = AssetTools.CreateAsset(Name, PackagePath, nullptr, RigFactory);
+    UObject* Asset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), nullptr, RigFactory);
     if (!Asset)
     {
         return UCLI_FAIL("Failed to create ControlRig %s at %s", *Name, *PackagePath)

@@ -38,8 +38,8 @@ FString UUCLINiagaraLibrary::CreateNiagaraSystem(const FString& PackagePath, con
             .Hint("Ensure the Niagara plugin is enabled in the project");
     }
 
-    FString FullPath = PackagePath / Name;
-    UObject* NewAsset = AssetTools.CreateAsset(Name, PackagePath, UNiagaraSystem::StaticClass(), NiagaraFactory);
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
+    UObject* NewAsset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), UNiagaraSystem::StaticClass(), NiagaraFactory);
 
     if (!NewAsset)
     {

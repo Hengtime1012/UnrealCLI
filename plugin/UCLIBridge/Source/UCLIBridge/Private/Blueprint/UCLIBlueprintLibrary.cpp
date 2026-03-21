@@ -203,7 +203,7 @@ FString UUCLIBlueprintLibrary::CreateBlueprint(const FString& PackagePath, const
         }
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -704,7 +704,7 @@ FString UUCLIBlueprintLibrary::AddTimeline(const FString& BlueprintPath, const F
 
 FString UUCLIBlueprintLibrary::CreateBlueprintInterface(const FString& PackagePath, const FString& Name)
 {
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -1258,7 +1258,7 @@ bool UUCLIBlueprintLibrary::SetVariableTooltip(const FString& BlueprintPath, con
 
 FString UUCLIBlueprintLibrary::CreateUserDefinedEnum(const FString& PackagePath, const FString& Name)
 {
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -1318,7 +1318,7 @@ bool UUCLIBlueprintLibrary::AddEnumEntry(const FString& EnumPath, const FString&
 
 FString UUCLIBlueprintLibrary::CreateUserDefinedStruct(const FString& PackagePath, const FString& Name)
 {
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -1600,7 +1600,7 @@ bool UUCLIBlueprintLibrary::RemoveVariable(const FString& BlueprintPath, const F
 
 FString UUCLIBlueprintLibrary::CreateInputAction(const FString& PackagePath, const FString& Name, const FString& ValueType)
 {
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {

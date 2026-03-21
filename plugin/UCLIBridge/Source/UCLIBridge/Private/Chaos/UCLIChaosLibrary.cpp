@@ -18,7 +18,7 @@ FString UUCLIChaosLibrary::CreateGeometryCollection(const FString& PackagePath, 
         return UCLI_FAIL("No GeometryCollection factory found — is the Chaos plugin enabled?")
             .Hint("Ensure the GeometryCollectionEditor plugin is enabled in the project");
     }
-    UObject* Asset = AssetTools.CreateAsset(Name, PackagePath, nullptr, Factory);
+    UObject* Asset = AssetTools.CreateAsset(Name, UCLISanitizePath(PackagePath), nullptr, Factory);
     if (!Asset)
     {
         return UCLI_FAIL("Failed to create GeometryCollection asset: %s/%s", *PackagePath, *Name)

@@ -70,7 +70,7 @@ UMaterialExpression* UUCLIMaterialLibrary::FindExpressionByName(UMaterial* Mater
 
 FString UUCLIMaterialLibrary::CreateMaterial(const FString& PackagePath, const FString& Name)
 {
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -499,7 +499,7 @@ FString UUCLIMaterialLibrary::CreateMaterialInstance(const FString& ParentMateri
         return UCLI_FAIL("Could not load parent material %s", *ParentMaterialPath).Hint("Use FindAssets with ClassFilter=Material to find valid material paths");
     }
 
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
@@ -536,7 +536,7 @@ FString UUCLIMaterialLibrary::CreateMaterialInstance(const FString& ParentMateri
 
 FString UUCLIMaterialLibrary::CreateMaterialFunction(const FString& PackagePath, const FString& Name)
 {
-    FString FullPath = PackagePath / Name;
+    FString FullPath = UCLISanitizePath(PackagePath) / Name;
     UPackage* Package = CreatePackage(*FullPath);
     if (!Package)
     {
