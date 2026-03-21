@@ -290,6 +290,21 @@ RETURN VALUE TYPES:
       remoteParams[paramSpec.remoteName] = coerceParam(value, paramSpec);
     }
 
+    // Detect unrecognized parameter names — these would be silently ignored by UE
+    const knownParams = new Set(Object.keys(spec.params));
+    const unknownParams = Object.keys(params).filter(k => !knownParams.has(k));
+    if (unknownParams.length > 0) {
+      const validNames = Object.keys(spec.params).join(", ");
+      return {
+        content: [{ type: "text", text: JSON.stringify({
+          success: false,
+          error: `Unknown parameter(s): ${unknownParams.join(", ")}. These would be silently ignored by Unreal.`,
+          hint: `Valid parameters for ${key}: ${validNames}`,
+        }, null, 2) }],
+        isError: true,
+      };
+    }
+
     // Warn about potentially missing params (but still try — Unreal may have defaults)
     let warning: string | undefined;
     if (missingRequired.length > 0 && Object.keys(params).length === 0) {
@@ -306,16 +321,23 @@ RETURN VALUE TYPES:
 
     if (result.success) {
       const raw = result.data as Record<string, unknown>;
-      const rv = raw?.ReturnValue;
+      let rv = raw?.ReturnValue;
 
       // Detect structured error responses from UCLIResponse.h pattern
-      // These look like: {"success":false,"error":"Could not load skeleton: /Bad/Path"}
-      if (typeof rv === "string" && rv.startsWith('{"success":false')) {
+      // These look like: {"ok":false,"error":"Could not load skeleton","hint":"Use FindAssets..."}
+      if (typeof rv === "string" && rv.startsWith('{"ok":')) {
         try {
-          const parsed = JSON.parse(rv);
-          response.success = false;
-          response.error = parsed.error ?? "Operation failed (structured error from C++)";
-          response.rawResponse = raw;
+          const parsed = JSON.parse(rv) as Record<string, unknown>;
+          if (parsed.ok === false) {
+            response.success = false;
+            response.error = (parsed.error as string) ?? "Operation failed (structured error from C++)";
+            if (parsed.hint) response.hint = parsed.hint;
+            response.rawResponse = raw;
+          } else if (parsed.ok === true) {
+            // Unwrap the envelope — use the inner value as the return value
+            rv = parsed.value;
+            raw.ReturnValue = rv;
+          }
         } catch {
           // Not valid JSON, treat as normal string
         }
@@ -455,19 +477,92 @@ IMPORTANT PATTERNS:
 Examples:
 - Set arm length: objectPath="..:SpringArm", propertyName="TargetArmLength", value=300
 - Enable camera lag: propertyName="bEnableCameraLag", value=true
-- Assign mesh: propertyName="SkeletalMeshAsset", value="/Game/Characters/SK_Mesh"
-- Assign anim BP: propertyName="AnimClass", value="/Game/Anim/ABP_Char.ABP_Char_C"`,
+- Assign mesh: propertyName="SkeletalMeshAsset", value="/Game/Characters/SK_Mesh" (auto-redirects to SetSkeletalMeshAsset)
+- Assign anim BP: propertyName="AnimClass", value="/Game/Anim/ABP_Char.ABP_Char_C"
+
+NOTE: Asset reference properties (SkeletalMeshAsset, StaticMesh) are automatically set via
+function calls instead of property writes, because UE silently ignores property writes for these.
+All writes are verified with a read-back — if a write silently fails, you'll get an error with a hint.`,
   {
     objectPath: z.string().describe("Full object path including component"),
     propertyName: z.string().describe("Property name to write"),
     value: z.unknown().describe("Value to set — number, boolean, string (asset path), or object ({X,Y,Z})"),
   },
   async ({ objectPath, propertyName, value }) => {
-    // Wrap value in the property name for Unreal's expected format
+    // Known asset-reference properties that silently fail via property write.
+    // These must be set via function calls instead.
+    const ASSET_REF_SETTERS: Record<string, { functionName: string; paramName: string }> = {
+      "SkeletalMeshAsset": { functionName: "SetSkeletalMeshAsset", paramName: "NewMesh" },
+      "SkeletalMesh":      { functionName: "SetSkeletalMeshAsset", paramName: "NewMesh" },
+      "StaticMesh":        { functionName: "SetStaticMesh",        paramName: "NewMesh" },
+    };
+
+    const setter = ASSET_REF_SETTERS[propertyName];
+    if (setter && typeof value === "string" && value.startsWith("/")) {
+      // Auto-redirect to function call for asset references
+      const callResult = await ueCall(objectPath, setter.functionName, { [setter.paramName]: value });
+      if (!callResult.success) {
+        return {
+          content: [{ type: "text", text: JSON.stringify({
+            success: false,
+            error: callResult.error,
+            note: `Auto-redirected to ${setter.functionName}() because ${propertyName} cannot be set via property write.`,
+          }, null, 2) }],
+          isError: true,
+        };
+      }
+      // Verify with read-back
+      const verify = await ueProperty(objectPath, propertyName, "READ_ACCESS");
+      return {
+        content: [{ type: "text", text: JSON.stringify({
+          success: true,
+          note: `Set via ${setter.functionName}() — property writes silently fail for asset references.`,
+          verified: verify.success ? verify.data : undefined,
+        }, null, 2) }],
+      };
+    }
+
+    // Standard property write
     const propertyValue = { [propertyName]: value };
     const result = await ueProperty(objectPath, propertyName, "WRITE_ACCESS", propertyValue);
+
+    if (!result.success) {
+      return {
+        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+        isError: true,
+      };
+    }
+
+    // Read-back verification: detect silent write failures
+    const verify = await ueProperty(objectPath, propertyName, "READ_ACCESS");
+    if (verify.success) {
+      const readBack = verify.data as Record<string, unknown>;
+      const actualValue = readBack?.[propertyName];
+
+      // Compare — check if the value actually changed
+      if (actualValue !== undefined && actualValue !== value) {
+        // For numbers, allow small floating point differences
+        const numVal = Number(value);
+        const numActual = Number(actualValue);
+        if (!isNaN(numVal) && !isNaN(numActual) && Math.abs(numVal - numActual) < 0.001) {
+          // Close enough — consider it a success
+        } else {
+          return {
+            content: [{ type: "text", text: JSON.stringify({
+              success: false,
+              error: `Property write silently failed — value is still ${JSON.stringify(actualValue)}, not ${JSON.stringify(value)}.`,
+              hint: `UE Remote Control silently rejects writes on some properties. Try using unreal_engine_call with a setter function (e.g. SetMaterial, SetSkeletalMeshAsset) or set this on the Blueprint CDO instead.`,
+              attempted: { objectPath, propertyName, value },
+              actual: actualValue,
+            }, null, 2) }],
+            isError: true,
+          };
+        }
+      }
+    }
+
     return {
-      content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+      content: [{ type: "text", text: JSON.stringify({ ...result, verified: verify.success ? verify.data : undefined }, null, 2) }],
       isError: !result.success,
     };
   }
