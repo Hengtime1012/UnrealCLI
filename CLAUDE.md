@@ -9,15 +9,15 @@ LLM (Claude, etc.)
   │  MCP protocol (stdio)
   ▼
 MCP Server (Node.js/TypeScript)
-  ├─ 8 tools (unreal_call, unreal_recipe, unreal_discover, etc.)
+  ├─ 9 tools (unreal_call, unreal_recipe, unreal_discover, unreal_editor, etc.)
   ├─ recipe engine (multi-step workflows from JSON)
-  ├─ generated-registry.json (285 command definitions, auto-generated from C++)
+  ├─ generated-registry.json (323 command definitions, auto-generated from C++)
   └─ HTTP transport → PUT /remote/object/call on port 30010
         │
         ▼
 Unreal Engine 5.7
   ├─ Remote Control Plugin (built-in, port 30010)
-  ├─ UCLIBridge Plugin (our C++ plugin, 285 UFUNCTIONs)
+  ├─ UCLIBridge Plugin (our C++ plugin, 323 UFUNCTIONs)
   └─ 11,540+ engine UFUNCTIONs callable directly
 ```
 
@@ -34,24 +34,23 @@ UnrealCLI/
 │           └── ...Library.cpp  ← Implementations
 ├── mcp-server/                 ← MCP server (what the LLM sees)
 │   ├── src/
-│   │   ├── index.ts            ← 8 tools, transport, registry loader
+│   │   ├── index.ts            ← 9 tools, transport, registry loader
 │   │   ├── recipe-engine.ts    ← Multi-step workflow executor
 │   │   └── recipes/            ← 6 JSON recipe files
 │   ├── tests/
 │   ├── package.json
 │   └── tsconfig.json
-├── generated-registry.json     ← Auto-generated from C++ (285 commands)
+├── generated-registry.json     ← Auto-generated from C++ (323 commands)
 ├── available_functions.json    ← 11,540 engine UFUNCTIONs
-├── content/                    ← TOML presets, mappings, templates
 ├── .mcp.json                   ← Claude Code auto-discovers this
 └── CLAUDE.md
 ```
 
-## MCP Tools (8 total)
+## MCP Tools (9 total)
 
 | Tool | Purpose |
 |---|---|
-| `unreal_call` | Call any of 285 bridge commands by domain + action |
+| `unreal_call` | Call any of 323 bridge commands by domain + action |
 | `unreal_engine_call` | Call any of 11,540+ engine UFUNCTIONs directly |
 | `unreal_read_property` | Read any UObject property |
 | `unreal_write_property` | Write any UObject property |
@@ -59,6 +58,31 @@ UnrealCLI/
 | `unreal_discover` | Explore domains, commands, properties, search assets |
 | `unreal_batch` | Execute N commands sequentially with stop-on-failure |
 | `unreal_recipe` | Execute pre-built multi-step workflows |
+| `unreal_editor` | Check UE status, shutdown for recompilation, launch, restart |
+
+## Three Command Surfaces
+
+UnrealCLI exposes three distinct command surfaces, each serving a different purpose:
+
+### 1. Bridge Commands (323 via `unreal_call`)
+Custom UFUNCTIONs in the UCLIBridge C++ plugin. These are the primary building tools — asset creation, blueprint manipulation, material setup, AI configuration, etc. Organized into 24 domains. Discovered via `unreal_discover`.
+
+### 2. Health & Lifecycle Commands (subset of bridge)
+A subset of bridge commands focused on plugin management, not asset building:
+- **Introspection:** `health.get_version`, `health.is_plugin_loaded`, `health.describe_object`, `health.list_functions_on_object`, `health.can_execute`, `health.audit_editor_capabilities`
+- **Transaction control:** `health.begin_transaction`, `health.end_transaction`
+- **Editor lifecycle:** `health.suppress_dialogs`, `health.request_editor_close`
+- **Discovery:** `health.list_all_commands`, `health.dump_all_callable_functions`
+
+These are used by the MCP server internally (transactions, health checks) and by LLMs for orchestration.
+
+### 3. Direct Engine Calls (11,540+ via `unreal_engine_call`)
+Any UFUNCTION on any UObject in the running Unreal Engine — bypasses the bridge entirely. Use for:
+- Functions not yet wrapped by the bridge (e.g., `EditorActorSubsystem::SpawnActorFromClass`)
+- Reading engine state (e.g., `GetAllLevelActors`, `GetSelectedAssetData`)
+- One-off operations where a bridge command doesn't exist
+
+Common object paths: `/Script/Engine.Default__GameplayStatics`, `/Script/UnrealEd.Default__EditorActorSubsystem`, etc.
 
 ## Recipes (pre-built workflows)
 
@@ -220,34 +244,34 @@ unreal_discover({ objectPath: '/Script/Engine.SpringArmComponent', describePrope
 // Returns 41 properties
 ```
 
-## 24 Bridge Domains (285 commands)
+## 24 Bridge Domains (323 commands)
 
 | Domain | Functions | Key Actions |
 |---|---|---|
-| **level** | 28 | CreateNewLevel, OpenLevel, SaveCurrentLevel, SetWorldGravity, SetActorScale/Tag/Mobility, AddComponent, DuplicateActor, DeleteActor, streaming levels, actor folders |
-| **blueprint** | 35 | CreateBlueprint, AddVariable, AddFunctionGraph, AddEventNode, AddCustomEvent, ConnectPins, CompileBlueprint, variable replication/tooltips, enums, structs |
-| **animation** | 46 | CreateAnimMontage, montage sections/slots/notifies, CreateBlendSpace, blend space samples, CreateAnimBlueprintAsset, AnimBP states/transitions, curves, PoseSearch |
+| **animation** | 53 | CreateAnimMontage, montage sections/slots/notifies, CreateBlendSpace, blend space samples, CreateAnimBlueprintAsset, AnimBP states/transitions, curves, PoseSearch |
+| **blueprint** | 41 | CreateBlueprint, AddVariable, AddFunctionGraph, AddEventNode, AddCustomEvent, ConnectPins, CompileBlueprint, variable replication/tooltips, enums, structs |
+| **level** | 33 | CreateNewLevel, OpenLevel, SaveCurrentLevel, SetWorldGravity, SetActorScale/Tag/Mobility, AddComponent, DuplicateActor, DeleteActor, streaming levels, actor folders |
+| **sequencer** | 24 | CreateLevelSequence, AddBindingTrack, AddKeyframe, SetPlaybackRange, camera cuts, audio/fade/event tracks, key interpolation/tangents |
 | **material** | 19 | CreateMaterial, AddScalar/Vector/TextureParameter, ConnectExpression, SetBlendMode/ShadingModel, CompileMaterial, CreateMaterialInstance, instance param overrides |
-| **sequencer** | 22 | CreateLevelSequence, AddBindingTrack, AddKeyframe, SetPlaybackRange, camera cuts, audio/fade/event tracks, key interpolation/tangents |
-| **umg** | 15 | CreateWidgetBlueprint, AddWidget (TextBlock/Button/Image/ProgressBar), SetTextBlockText/Font, widget position/size/visibility |
+| **umg** | 18 | CreateWidgetBlueprint, AddWidget (TextBlock/Button/Image/ProgressBar), SetTextBlockText/Font, widget position/size/visibility |
+| **niagara** | 14 | CreateNiagaraSystem, AddEmitter, emitter enable/SimTarget, system warmup/bounds |
 | **physics** | 12 | CreatePhysicsAsset, AddPhysicsBody, SetBodyShape/Mass/CollisionProfile, CreateConstraint, WeldBodies, CreatePhysicalMaterial |
-| **niagara** | 11 | CreateNiagaraSystem, AddEmitter, emitter enable/SimTarget, system warmup/bounds |
-| **ai** | 8 | CreateBehaviorTree, CreateBlackboard, AddBlackboardKey (10 types), BT tasks/decorators/services, EQS |
+| **ai** | 11 | CreateBehaviorTree, CreateBlackboard, AddBlackboardKey (10 types), BT tasks/decorators/services, EQS |
+| **health** | 10 | GetVersion, IsPluginLoaded, ListFunctionsOnObject, DescribeObject, DumpAllCallableFunctions |
+| **asset** | 10 | CreateFolder, FindAssets, DeleteAsset, RenameAsset, DuplicateAsset, ImportAsset, ExportAsset, SaveAsset |
 | **landscape** | 8 | CreateLandscape, ImportHeightmap/Weightmap, SetLayerInfo, GetHeightAtLocation, landscape splines, grass types |
 | **controlrig** | 8 | CreateControlRig, AddControl/Bone, SetControlValue, CompileControlRig |
-| **audio** | 7 | CreateMetaSoundSource, CreateSoundCue, attenuation, SoundClass, SoundMix, concurrency, reverb |
 | **pcg** | 7 | CreatePCGGraph, CreatePCGVolume, ExecutePCGComponent, CleanupPCGComponent |
-| **asset** | 10 | CreateFolder, FindAssets, DeleteAsset, RenameAsset, DuplicateAsset, ImportAsset, ExportAsset, SaveAsset |
-| **data** | 5 | CreateDataTable, AddDataTableRow, RemoveDataTableRow, ImportDataTableCSV, ListDataTableRows |
-| **skeletalmesh** | 6 | AddSocket, SetSocketTransform, AddVirtualBone, ListSockets |
+| **audio** | 7 | CreateMetaSoundSource, CreateSoundCue, attenuation, SoundClass, SoundMix, concurrency, reverb |
 | **staticmesh** | 6 | SetNaniteEnabled, SetCollisionComplexity, GenerateSimpleCollision, SetLODScreenSize, SetStaticMeshMaterial |
+| **skeletalmesh** | 6 | AddSocket, SetSocketTransform, AddVirtualBone, ListSockets |
 | **foliage** | 6 | CreateFoliageType, PaintFoliageAtLocation, RemoveFoliageInRadius |
 | **chaos** | 6 | CreateGeometryCollection, SetDamageThreshold, CreateFieldSystem |
 | **water** | 5 | CreateWaterBodyLake/River/Ocean, SetWaterMaterial |
 | **render** | 5 | CreateMovieRenderConfig, SetRenderResolution/OutputFormat/AntiAliasing |
-| **sourcecontrol** | 4 | CheckOutFiles, RevertFiles, GetFileStatus, MarkForAdd |
-| **health** | 6 | GetVersion, IsPluginLoaded, ListFunctionsOnObject, DescribeObject, DumpAllCallableFunctions |
+| **data** | 5 | CreateDataTable, AddDataTableRow, RemoveDataTableRow, ImportDataTableCSV, ListDataTableRows |
 | **chooser** | 5 | CreateChooserTable, AddChooserTableColumn/Row, SetChooserTableResult, ListChooserTableRows |
+| **sourcecontrol** | 4 | CheckOutFiles, RevertFiles, GetFileStatus, MarkForAdd |
 
 ## Plugin Location
 
@@ -265,7 +289,7 @@ The C++ plugin source lives at:
 
 ## Key files
 
-- `mcp-server/src/index.ts` — 8 MCP tools, HTTP transport, registry loader (~915 lines)
+- `mcp-server/src/index.ts` — 9 MCP tools, HTTP transport, registry loader (~915 lines)
 - `mcp-server/src/recipe-engine.ts` — multi-step workflow executor with interpolation
 - `mcp-server/src/recipes/*.json` — pre-built workflow definitions (6 recipes)
 - `generated-registry.json` — AUTO-GENERATED from C++, do not edit manually

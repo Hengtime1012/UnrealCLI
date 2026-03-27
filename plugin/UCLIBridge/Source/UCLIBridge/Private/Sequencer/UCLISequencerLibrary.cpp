@@ -38,6 +38,11 @@
 #include "Dom/JsonObject.h"
 #include "UCLIResponse.h"
 
+// Suppress deprecation warnings for UMovieScene::GetBindings() non-const overload
+// We only use const references, but the compiler still resolves to the deprecated non-const overload.
+// Also suppresses Binding.GetName() deprecation (we use FindPossessable/FindSpawnable instead where needed).
+PRAGMA_DISABLE_DEPRECATION_WARNINGS
+
 static ULevelSequence* LoadSequenceAsset(const FString& SequencePath)
 {
     return LoadObject<ULevelSequence>(nullptr, *SequencePath);
@@ -1051,3 +1056,85 @@ bool UUCLISequencerLibrary::SetKeyTime(const FString& SequencePath, const FStrin
     Sequence->MarkPackageDirty();
     return UCLI_BOOL_OK();
 }
+
+// ---- P3: Sequencer Track Management ----
+
+FString UUCLISequencerLibrary::ListSequenceTracks(const FString& SequencePath)
+{
+    FString SanitizedPath = UCLISanitizePath(SequencePath);
+    ULevelSequence* Sequence = LoadSequenceAsset(SanitizedPath);
+    if (!Sequence)
+    {
+        return UCLI_FAIL("Could not load sequence %s", *SanitizedPath)
+            .Hint("Use FindAssets with ClassFilter=LevelSequence to find valid sequence paths");
+    }
+
+    UMovieScene* MovieScene = Sequence->GetMovieScene();
+    if (!MovieScene)
+    {
+        return UCLI_FAIL("No MovieScene in sequence %s", *SanitizedPath)
+            .Hint("The sequence may be corrupted. Try creating a new one with CreateLevelSequence");
+    }
+
+    TArray<TSharedPtr<FJsonValue>> TracksArray;
+
+    // Helper lambda to add a track entry to the array
+    auto AddTrackEntry = [&TracksArray](UMovieSceneTrack* Track, const FString& BindingName)
+    {
+        if (!Track) return;
+
+        TSharedPtr<FJsonObject> TrackObj = MakeShared<FJsonObject>();
+        TrackObj->SetStringField(TEXT("name"), Track->GetTrackName().ToString());
+        TrackObj->SetStringField(TEXT("type"), Track->GetClass()->GetName());
+        TrackObj->SetStringField(TEXT("guid"), Track->GetSignature().ToString());
+        if (!BindingName.IsEmpty())
+        {
+            TrackObj->SetStringField(TEXT("binding"), BindingName);
+        }
+        TracksArray.Add(MakeShared<FJsonValueObject>(TrackObj));
+    };
+
+    // Master tracks (not bound to any object)
+    for (UMovieSceneTrack* Track : MovieScene->GetTracks())
+    {
+        AddTrackEntry(Track, TEXT(""));
+    }
+
+    // Binding tracks (bound to possessables/spawnables)
+    for (const FMovieSceneBinding& Binding : MovieScene->GetBindings())
+    {
+        // Get binding name from possessable/spawnable (Binding.GetName() is deprecated in UE 5.7)
+        FString BindingName;
+        if (const FMovieScenePossessable* Poss = MovieScene->FindPossessable(Binding.GetObjectGuid()))
+        {
+            BindingName = Poss->GetName();
+        }
+        else if (const FMovieSceneSpawnable* Spawn = MovieScene->FindSpawnable(Binding.GetObjectGuid()))
+        {
+            BindingName = Spawn->GetName();
+        }
+        for (UMovieSceneTrack* Track : Binding.GetTracks())
+        {
+            AddTrackEntry(Track, BindingName);
+        }
+    }
+
+    // Serialize to JSON string
+    FString Output;
+    TSharedRef<TJsonWriter<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>> Writer =
+        TJsonWriterFactory<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>::Create(&Output);
+
+    FJsonSerializer::Serialize(TracksArray, Writer);
+
+    return UCLI_OK(Output);
+}
+
+bool UUCLISequencerLibrary::SetTrackDisplayName(const FString& SequencePath, const FString& TrackGuid, const FString& DisplayName)
+{
+    // UMovieSceneTrack::SetDisplayName was removed in UE 5.7.
+    // Track display names are now managed by the editor UI and are not settable programmatically.
+    return UCLI_BOOL_FAIL("SetTrackDisplayName is not supported in UE 5.7")
+        .Hint("UMovieSceneTrack::SetDisplayName was removed. Track names are derived from their type and binding automatically");
+}
+
+PRAGMA_ENABLE_DEPRECATION_WARNINGS

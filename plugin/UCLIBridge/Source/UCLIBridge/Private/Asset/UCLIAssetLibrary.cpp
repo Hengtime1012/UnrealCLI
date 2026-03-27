@@ -2,6 +2,7 @@
 
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "AssetToolsModule.h"
+#include "AutomatedAssetImportData.h"
 #include "IAssetTools.h"
 #include "ObjectTools.h"
 #include "UObject/SavePackage.h"
@@ -219,10 +220,12 @@ FString UUCLIAssetLibrary::ImportAsset(const FString& FilePath, const FString& D
 {
     IAssetTools& AssetTools = FModuleManager::LoadModuleChecked<FAssetToolsModule>("AssetTools").Get();
 
-    TArray<FString> Files;
-    Files.Add(FilePath);
+    UAutomatedAssetImportData* ImportData = NewObject<UAutomatedAssetImportData>();
+    ImportData->bReplaceExisting = true;
+    ImportData->DestinationPath = DestinationPath;
+    ImportData->Filenames.Add(FilePath);
 
-    TArray<UObject*> ImportedAssets = AssetTools.ImportAssets(Files, DestinationPath);
+    TArray<UObject*> ImportedAssets = AssetTools.ImportAssetsAutomated(ImportData);
     if (ImportedAssets.Num() > 0 && ImportedAssets[0])
     {
         return UCLI_OK(ImportedAssets[0]->GetPathName());

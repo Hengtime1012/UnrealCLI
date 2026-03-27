@@ -1,0 +1,269 @@
+{
+  "name": "combat_encounter",
+  "description": "Creates a complete combat encounter setup: AI enemy character blueprint with mesh, AIController, Behavior Tree, Blackboard, and a spawner blueprint with wave management variables.",
+  "inputs": [
+    { "name": "packagePath", "type": "string", "description": "Where to create combat assets", "default": "/Game/Combat" },
+    { "name": "enemyName", "type": "string", "description": "Base name for the enemy (e.g. 'Grunt')", "default": "Enemy" },
+    { "name": "maxWaves", "type": "int", "description": "Maximum number of spawn waves", "default": 3 },
+    { "name": "enemiesPerWave", "type": "int", "description": "Enemies spawned per wave", "default": 5 },
+    { "name": "timeBetweenWaves", "type": "float", "description": "Seconds between waves", "default": 10.0 }
+  ],
+  "steps": [
+    {
+      "label": "Create Blackboard for enemy AI",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "create_blackboard",
+      "params": { "packagePath": "$input.packagePath", "name": "BB_$input.enemyName" },
+      "as": "bb"
+    },
+    {
+      "label": "Add key: TargetActor (Object)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "TargetActor", "keyType": "Object" }
+    },
+    {
+      "label": "Add key: PatrolLocation (Vector)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "PatrolLocation", "keyType": "Vector" }
+    },
+    {
+      "label": "Add key: AlertLevel (Float)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "AlertLevel", "keyType": "Float" }
+    },
+    {
+      "label": "Add key: bIsInCombat (Bool)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "bIsInCombat", "keyType": "Bool" }
+    },
+    {
+      "label": "Add key: AttackRange (Float)",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "add_blackboard_key",
+      "params": { "blackboardPath": "$bb.assetPath", "keyName": "AttackRange", "keyType": "Float" }
+    },
+    {
+      "label": "Create Behavior Tree",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "create_behavior_tree",
+      "params": { "packagePath": "$input.packagePath", "name": "BT_$input.enemyName" },
+      "as": "bt"
+    },
+    {
+      "label": "Link BT to Blackboard",
+      "type": "bridge",
+      "domain": "ai",
+      "action": "set_behavior_tree_blackboard",
+      "params": { "behaviorTreePath": "$bt.assetPath", "blackboardPath": "$bb.assetPath" }
+    },
+    {
+      "label": "Create AIController blueprint",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "create_blueprint",
+      "params": { "packagePath": "$input.packagePath", "name": "AIC_$input.enemyName", "parentClass": "AIController" },
+      "as": "aic"
+    },
+    {
+      "label": "Create enemy character blueprint",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "create_blueprint",
+      "params": { "packagePath": "$input.packagePath", "name": "BP_$input.enemyName", "parentClass": "Character" },
+      "as": "enemy"
+    },
+    {
+      "label": "Add Health variable to enemy",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$enemy.assetPath", "varName": "Health", "varType": "float" }
+    },
+    {
+      "label": "Set Health default to 100",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$enemy.assetPath", "variableName": "Health", "defaultValue": "100.0" }
+    },
+    {
+      "label": "Add MaxHealth variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$enemy.assetPath", "varName": "MaxHealth", "varType": "float" }
+    },
+    {
+      "label": "Set MaxHealth default to 100",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$enemy.assetPath", "variableName": "MaxHealth", "defaultValue": "100.0" }
+    },
+    {
+      "label": "Add AttackDamage variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$enemy.assetPath", "varName": "AttackDamage", "varType": "float" }
+    },
+    {
+      "label": "Set AttackDamage default to 20",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$enemy.assetPath", "variableName": "AttackDamage", "defaultValue": "20.0" }
+    },
+    {
+      "label": "Add AttackCooldown variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$enemy.assetPath", "varName": "AttackCooldown", "varType": "float" }
+    },
+    {
+      "label": "Set AttackCooldown default to 1.5",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$enemy.assetPath", "variableName": "AttackCooldown", "defaultValue": "1.5" }
+    },
+    {
+      "label": "Add bIsDead variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$enemy.assetPath", "varName": "bIsDead", "varType": "bool" }
+    },
+    {
+      "label": "Compile enemy blueprint",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "compile_blueprint",
+      "params": { "blueprintPath": "$enemy.assetPath" },
+      "optional": true
+    },
+    {
+      "label": "Create spawner blueprint",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "create_blueprint",
+      "params": { "packagePath": "$input.packagePath", "name": "BP_$input.enemyName_Spawner", "parentClass": "Actor" },
+      "as": "spawner"
+    },
+    {
+      "label": "Add CurrentWave variable to spawner",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$spawner.assetPath", "varName": "CurrentWave", "varType": "int" }
+    },
+    {
+      "label": "Add MaxWaves variable to spawner",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$spawner.assetPath", "varName": "MaxWaves", "varType": "int" }
+    },
+    {
+      "label": "Set MaxWaves default",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$spawner.assetPath", "variableName": "MaxWaves", "defaultValue": "$input.maxWaves" }
+    },
+    {
+      "label": "Add EnemiesPerWave variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$spawner.assetPath", "varName": "EnemiesPerWave", "varType": "int" }
+    },
+    {
+      "label": "Set EnemiesPerWave default",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$spawner.assetPath", "variableName": "EnemiesPerWave", "defaultValue": "$input.enemiesPerWave" }
+    },
+    {
+      "label": "Add TimeBetweenWaves variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$spawner.assetPath", "varName": "TimeBetweenWaves", "varType": "float" }
+    },
+    {
+      "label": "Set TimeBetweenWaves default",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$spawner.assetPath", "variableName": "TimeBetweenWaves", "defaultValue": "$input.timeBetweenWaves" }
+    },
+    {
+      "label": "Add bAllWavesComplete variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$spawner.assetPath", "varName": "bAllWavesComplete", "varType": "bool" }
+    },
+    {
+      "label": "Add ActiveEnemyCount variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$spawner.assetPath", "varName": "ActiveEnemyCount", "varType": "int" }
+    },
+    {
+      "label": "Add SpawnNextWave custom event",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_custom_event",
+      "params": { "blueprintPath": "$spawner.assetPath", "eventName": "SpawnNextWave" },
+      "optional": true
+    },
+    {
+      "label": "Add OnEnemyKilled custom event",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_custom_event",
+      "params": { "blueprintPath": "$spawner.assetPath", "eventName": "OnEnemyKilled" },
+      "optional": true
+    },
+    {
+      "label": "Add OnAllWavesComplete custom event",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_custom_event",
+      "params": { "blueprintPath": "$spawner.assetPath", "eventName": "OnAllWavesComplete" },
+      "optional": true
+    },
+    {
+      "label": "Compile spawner blueprint",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "compile_blueprint",
+      "params": { "blueprintPath": "$spawner.assetPath" },
+      "optional": true
+    }
+  ],
+  "outputs": {
+    "enemyBlueprintPath": "$enemy.assetPath",
+    "aiControllerPath": "$aic.assetPath",
+    "behaviorTreePath": "$bt.assetPath",
+    "blackboardPath": "$bb.assetPath",
+    "spawnerPath": "$spawner.assetPath",
+    "nextSteps": "1) Assign AIController class on BP_Enemy (set AIControllerClass property). 2) Add a SkeletalMeshComponent to BP_Enemy. 3) Open BT and build patrol/chase/attack nodes. 4) Wire SpawnNextWave in spawner to instantiate BP_Enemy at spawn points. 5) Wire OnEnemyKilled to decrement ActiveEnemyCount and trigger next wave."
+  }
+}

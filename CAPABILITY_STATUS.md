@@ -10,44 +10,54 @@ Last verified: 2026-03-20 against UE 5.7 + GameAnimationSample project.
 |--------|-------|-------------|
 | Live | 258 | Tested or fully implemented in C++ |
 | Stub | 27 | Function exists but returns "not yet implemented" |
-| Total Bridge | 285 | Custom UFUNCTIONs in the UCLIBridge plugin |
+| Total Bridge | 323 | Custom UFUNCTIONs in the UCLIBridge plugin |
 | Engine Direct | 11,540+ | Callable via Remote Control without any bridge code |
+
+## Stability Labels
+
+Each domain is assigned a stability label:
+
+| Label | Meaning |
+|-------|---------|
+| **Stable** | Fully tested, reliable for production use. API unlikely to change. |
+| **Beta** | Functional but less thoroughly tested. API may evolve. |
+| **Experimental** | Partially implemented or has known limitations. Expect stubs and workarounds. |
 
 ## Fully Implemented (231 functions)
 
 All bridge commands require the UCLIBridge plugin.
 
-| Domain | Funcs | Capabilities |
-|--------|-------|-------------|
-| animation | 46 | Montages, blend spaces, AnimBPs, PoseSearch, curves |
-| blueprint | 35 | Create, variables, functions, events, nodes, compile |
-| level | 28 | Levels, actors, components, streaming, world settings |
-| sequencer | 22 | Sequences, tracks, keyframes, camera cuts, interpolation |
-| material | 19 | Materials, expressions, parameters, instances, compile |
-| umg | 15 | Widget BPs, text/button/image/progress, layout |
-| physics | 12 | Physics assets, bodies, shapes, constraints, materials |
-| niagara | 11 | Systems, emitters, properties, sim targets, warmup |
-| asset | 10 | Find, delete, rename, duplicate, import, export, save |
-| landscape | 8 | Create, heightmap, weightmap, layers, splines, grass |
-| audio | 7 | MetaSound, SoundCue, attenuation, class, mix, reverb |
-| health | 6 | Version, plugin check, function listing, describe, audit |
-| skeletalmesh | 6 | Sockets, transforms, virtual bones, preview mesh |
-| staticmesh | 6 | Nanite, collision, LODs, materials |
-| chooser | 5 | Chooser tables, columns, rows, results |
-| data | 5 | DataTables, rows, CSV import |
-| sourcecontrol | 4 | Checkout, revert, status, mark for add |
+| Domain | Funcs | Stability | Capabilities |
+|--------|-------|-----------|-------------|
+| animation | 53 | Stable | Montages, blend spaces, AnimBPs, PoseSearch, curves |
+| blueprint | 41 | Stable | Create, variables, functions, events, nodes, compile |
+| level | 33 | Stable | Levels, actors, components, streaming, world settings |
+| sequencer | 24 | Stable | Sequences, tracks, keyframes, camera cuts, interpolation |
+| material | 19 | Stable | Materials, expressions, parameters, instances, compile |
+| umg | 18 | Beta | Widget BPs, text/button/image/progress, layout |
+| physics | 12 | Stable | Physics assets, bodies, shapes, constraints, materials |
+| niagara | 14 | Beta | Systems, emitters, properties, sim targets, warmup |
+| asset | 10 | Stable | Find, delete, rename, duplicate, import, export, save |
+| ai | 11 | Beta | Behavior trees, blackboards, EQS |
+| health | 10 | Stable | Version, plugin check, function listing, describe, audit |
+| landscape | 8 | Beta | Create, heightmap, weightmap, layers, splines, grass |
+| audio | 7 | Beta | MetaSound, SoundCue, attenuation, class, mix, reverb |
+| skeletalmesh | 6 | Stable | Sockets, transforms, virtual bones, preview mesh |
+| staticmesh | 6 | Stable | Nanite, collision, LODs, materials |
+| chooser | 5 | Beta | Chooser tables, columns, rows, results |
+| data | 5 | Stable | DataTables, rows, CSV import |
+| sourcecontrol | 4 | Stable | Checkout, revert, status, mark for add |
 
-## Partially Implemented (27 functions live, 27 stubbed)
+## Partially Implemented (10 functions live, 27 stubbed)
 
-| Domain | Live | Stubs | What works | What's stubbed |
-|--------|------|-------|-----------|---------------|
-| controlrig | 2 | 6 | Create, Compile | AddControl, AddBone, SetControlValue, List (module linking) |
-| pcg | 1 | 6 | CreatePCGGraph | Volume, nodes, execute, cleanup (module constraints) |
-| foliage | 1 | 5 | CreateFoliageType | Paint, remove, density, list, count |
-| chaos | 1 | 5 | CreateGeometryCollection | Damage, cluster, field, material |
-| render | 2 | 3 | CreateMovieRenderConfig, List | Resolution, format, AA (use `unreal_write_property`) |
-| ai | 6 | 2 | Create, blackboard keys | AddBTDecorator, AddBTService (UE 5.7 API changes) |
-| water | 3 | 2 | Lake, River, Ocean creation | SetWaterMaterial, SetWaveSettings (use `unreal_write_property`) |
+| Domain | Live | Stubs | Stability | What works | What's stubbed |
+|--------|------|-------|-----------|-----------|---------------|
+| controlrig | 2 | 6 | Experimental | Create, Compile | AddControl, AddBone, SetControlValue, List (module linking) |
+| pcg | 1 | 6 | Experimental | CreatePCGGraph | Volume, nodes, execute, cleanup (module constraints) |
+| foliage | 1 | 5 | Experimental | CreateFoliageType | Paint, remove, density, list, count |
+| chaos | 1 | 5 | Experimental | CreateGeometryCollection | Damage, cluster, field, material |
+| render | 2 | 3 | Experimental | CreateMovieRenderConfig, List | Resolution, format, AA (use `unreal_write_property`) |
+| water | 3 | 2 | Experimental | Lake, River, Ocean creation | SetWaterMaterial, SetWaveSettings (use `unreal_write_property`) |
 
 ## What Doesn't Need the Plugin
 

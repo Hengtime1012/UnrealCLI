@@ -1,6 +1,0 @@
-strategy = "grid"
-cell_size = 256
-row_spacing = 256
-column_spacing = 256
-jitter = 0
-seed = 101

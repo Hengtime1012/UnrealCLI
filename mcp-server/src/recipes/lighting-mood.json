@@ -1,0 +1,212 @@
+{
+  "name": "lighting_mood",
+  "description": "Creates a lighting mood controller blueprint with variables for sun, fog, sky, and post-process settings. Includes PostProcessComponent and ExponentialHeightFogComponent with configurable presets for golden hour, overcast, moonlit, and stormy moods.",
+  "inputs": [
+    { "name": "packagePath", "type": "string", "description": "Where to create the lighting controller", "default": "/Game/Lighting" },
+    { "name": "name", "type": "string", "description": "Blueprint name", "default": "BP_LightingMood" },
+    { "name": "defaultSunIntensity", "type": "float", "description": "Default sun light intensity", "default": 10.0 },
+    { "name": "defaultFogDensity", "type": "float", "description": "Default fog density", "default": 0.02 },
+    { "name": "defaultBloomIntensity", "type": "float", "description": "Default bloom intensity", "default": 0.675 }
+  ],
+  "steps": [
+    {
+      "label": "Create lighting mood blueprint",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "create_blueprint",
+      "params": { "packagePath": "$input.packagePath", "name": "$input.name", "parentClass": "Actor" },
+      "as": "bp"
+    },
+    {
+      "label": "Add PostProcessComponent",
+      "type": "bridge",
+      "domain": "level",
+      "action": "add_component",
+      "params": { "blueprintPath": "$bp.assetPath", "componentClass": "PostProcessComponent", "componentName": "PostProcess" }
+    },
+    {
+      "label": "Add ExponentialHeightFogComponent",
+      "type": "bridge",
+      "domain": "level",
+      "action": "add_component",
+      "params": { "blueprintPath": "$bp.assetPath", "componentClass": "ExponentialHeightFogComponent", "componentName": "HeightFog" }
+    },
+    {
+      "label": "Add SunIntensity variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "SunIntensity", "varType": "float" }
+    },
+    {
+      "label": "Set SunIntensity default",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "SunIntensity", "defaultValue": "$input.defaultSunIntensity" }
+    },
+    {
+      "label": "Add SunColor variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "SunColor", "varType": "LinearColor" },
+      "optional": true
+    },
+    {
+      "label": "Add FogDensity variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "FogDensity", "varType": "float" }
+    },
+    {
+      "label": "Set FogDensity default",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "FogDensity", "defaultValue": "$input.defaultFogDensity" }
+    },
+    {
+      "label": "Add FogColor variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "FogColor", "varType": "LinearColor" },
+      "optional": true
+    },
+    {
+      "label": "Add BloomIntensity variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "BloomIntensity", "varType": "float" }
+    },
+    {
+      "label": "Set BloomIntensity default",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "BloomIntensity", "defaultValue": "$input.defaultBloomIntensity" }
+    },
+    {
+      "label": "Add Exposure variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "ExposureCompensation", "varType": "float" }
+    },
+    {
+      "label": "Add SkyLightIntensity variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "SkyLightIntensity", "varType": "float" }
+    },
+    {
+      "label": "Add VolumetricFogEnabled variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "bVolumetricFog", "varType": "bool" }
+    },
+    {
+      "label": "Add ColorGradingIntensity variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "ColorGradingIntensity", "varType": "float" }
+    },
+    {
+      "label": "Add BlendSpeed variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "BlendSpeed", "varType": "float" }
+    },
+    {
+      "label": "Set BlendSpeed default to 2.0",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_default_value",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "BlendSpeed", "defaultValue": "2.0" }
+    },
+    {
+      "label": "Add MoodPresetName variable",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_variable",
+      "params": { "blueprintPath": "$bp.assetPath", "varName": "MoodPresetName", "varType": "Name" },
+      "optional": true
+    },
+    {
+      "label": "Expose SunIntensity on spawn",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_exposure",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "SunIntensity", "exposeOnSpawn": true },
+      "optional": true
+    },
+    {
+      "label": "Expose FogDensity on spawn",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_exposure",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "FogDensity", "exposeOnSpawn": true },
+      "optional": true
+    },
+    {
+      "label": "Add SetMood custom event",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_custom_event",
+      "params": { "blueprintPath": "$bp.assetPath", "eventName": "SetMood" },
+      "optional": true
+    },
+    {
+      "label": "Add TransitionToMood custom event",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "add_custom_event",
+      "params": { "blueprintPath": "$bp.assetPath", "eventName": "TransitionToMood" },
+      "optional": true
+    },
+    {
+      "label": "Categorize sun variables",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_category",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "SunIntensity", "category": "Sun" },
+      "optional": true
+    },
+    {
+      "label": "Categorize fog variables",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_category",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "FogDensity", "category": "Fog" },
+      "optional": true
+    },
+    {
+      "label": "Categorize post-process variables",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "set_variable_category",
+      "params": { "blueprintPath": "$bp.assetPath", "variableName": "BloomIntensity", "category": "PostProcess" },
+      "optional": true
+    },
+    {
+      "label": "Compile blueprint",
+      "type": "bridge",
+      "domain": "blueprint",
+      "action": "compile_blueprint",
+      "params": { "blueprintPath": "$bp.assetPath" },
+      "optional": true
+    }
+  ],
+  "outputs": {
+    "blueprintPath": "$bp.assetPath",
+    "variables": "SunIntensity, SunColor, FogDensity, FogColor, BloomIntensity, ExposureCompensation, SkyLightIntensity, bVolumetricFog, ColorGradingIntensity, BlendSpeed, MoodPresetName",
+    "nextSteps": "1) Open the blueprint and wire SetMood to apply lighting values to the PostProcess and HeightFog components. 2) Create a Data Table with rows for each mood preset (GoldenHour, Overcast, Moonlit, Stormy). 3) Wire TransitionToMood to lerp between current and target values using BlendSpeed. 4) Place the actor in your level and call SetMood from your game logic."
+  }
+}

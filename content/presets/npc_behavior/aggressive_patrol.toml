@@ -1,7 +1,0 @@
-aggression = "high"
-accuracy = 0.82
-
-[tactics]
-flank = true
-useCover = true
-retreatThreshold = 0.1

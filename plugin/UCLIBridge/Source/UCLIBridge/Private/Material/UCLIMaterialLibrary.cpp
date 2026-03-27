@@ -164,19 +164,26 @@ FString UUCLIMaterialLibrary::AddExpression(const FString& MaterialPath, const F
         ExprClass = UMaterialExpressionTextureObject::StaticClass();
     else
     {
+        // Strip "MaterialExpression" or "UMaterialExpression" prefix if caller passed full class name
+        FString Stripped = ExpressionClass;
+        if (Stripped.StartsWith(TEXT("UMaterialExpression")))
+            Stripped = Stripped.Mid(19);
+        else if (Stripped.StartsWith(TEXT("MaterialExpression")))
+            Stripped = Stripped.Mid(18);
+
         // Try to find class dynamically
-        FString ClassName = TEXT("MaterialExpression") + ExpressionClass;
+        FString ClassName = TEXT("MaterialExpression") + Stripped;
         ExprClass = FindObject<UClass>(nullptr, *ClassName);
         if (!ExprClass)
         {
-            ClassName = TEXT("UMaterialExpression") + ExpressionClass;
+            ClassName = TEXT("UMaterialExpression") + Stripped;
             ExprClass = FindObject<UClass>(nullptr, *ClassName);
         }
     }
 
     if (!ExprClass)
     {
-        return UCLI_FAIL("Unknown expression class %s", *ExpressionClass).Hint("Common expression classes: MaterialExpressionTextureSample, MaterialExpressionScalarParameter, MaterialExpressionVectorParameter, MaterialExpressionAdd, MaterialExpressionMultiply");
+        return UCLI_FAIL("Unknown expression class %s", *ExpressionClass).Hint("Use short names: Multiply, Add, Subtract, Divide, Lerp, Clamp, Power, OneMinus, Fresnel, TextureSample, ScalarParameter, VectorParameter, TextureCoordinate, Normalize, DotProduct, AppendVector, ComponentMask, TextureObject");
     }
 
     Material->PreEditChange(nullptr);

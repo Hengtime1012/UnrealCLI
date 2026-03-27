@@ -44,4 +44,20 @@ public:
      *  Returns JSON: { "available": bool, "functionName": "...", "suggestion": "Use X instead" } */
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge|Discovery")
     static FString CanExecute(const FString& FunctionName);
+
+    /** Begin a named transaction for undo support. Returns transaction description. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge|Transaction")
+    static FString BeginTransaction(const FString& Description);
+
+    /** End the current transaction. If bCancel is true, all changes since BeginTransaction are undone. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge|Transaction")
+    static bool EndTransaction(bool bCancel = false);
+
+    /** Toggle GIsRunningUnattendedScript to suppress/allow editor dialogs. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge|Health")
+    static bool SuppressDialogs(bool bSuppress);
+
+    /** Clear dirty flags, stop PIE, and request a clean editor shutdown (no save prompts). */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge|Health")
+    static bool RequestEditorClose();
 };

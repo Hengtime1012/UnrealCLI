@@ -52,7 +52,11 @@ public class UCLIBridge : ModuleRules
             "Chooser",
             "PoseSearchEditor",
             "EnhancedInput",
-            "InputBlueprintNodes"
+            "InputBlueprintNodes",
+            "InterchangeCore",
+            "InterchangeEngine",
+            "DataLayerEditor",
+            "Foliage"
         });
     }
 }

@@ -6,7 +6,7 @@ Lets any LLM agent (Claude Code, Cursor, etc.) control Unreal Engine through nat
 
 Without MCP, an LLM has to:
 1. Read 600+ lines of CLAUDE.md to understand the API
-2. Mentally parse 285 commands and their parameter names
+2. Mentally parse 323 commands and their parameter names
 3. Chain 20-30 HTTP calls perfectly for complex systems (weather, AI, characters)
 4. Hope that silent failures (empty return values) don't cascade
 
@@ -14,7 +14,7 @@ Without MCP, an LLM has to:
 
 ## The Solution
 
-The MCP server gives the LLM **8 typed tools** with descriptions, parameter validation, and structured error responses. Pre-built **recipes** collapse 20-30 step workflows into a single tool call with auto-verification.
+The MCP server gives the LLM **9 typed tools** with descriptions, parameter validation, and structured error responses. Pre-built **recipes** collapse 20-30 step workflows into a single tool call with auto-verification.
 
 ```
 Before: LLM makes 30 individual calls, step 4 silently fails, steps 5-30 build on nothing
@@ -53,18 +53,19 @@ Or add to `~/.claude/claude_desktop_config.json` for global access:
 - Verify Remote Control plugin is enabled (Edit > Plugins > "Web Remote Control")
 - UCLIBridge plugin in your project's Plugins folder
 
-## Tools (8)
+## Tools (9)
 
 | Tool | Purpose |
 |---|---|
 | **`unreal_recipe`** | Execute pre-built multi-step workflows (weather, characters, materials, AI, etc.) |
-| **`unreal_call`** | Call any of the 285 bridge commands with error detection |
+| **`unreal_call`** | Call any of the 323 bridge commands with error detection |
 | **`unreal_engine_call`** | Call any of 11,540+ engine UFUNCTIONs directly |
 | **`unreal_read_property`** | Read any property on any UObject |
 | **`unreal_write_property`** | Write any property on any UObject |
 | **`unreal_verify_asset`** | Confirm an asset exists before building on it |
 | **`unreal_discover`** | Find available commands, functions, properties, and assets |
 | **`unreal_batch`** | Execute multiple commands in sequence (stops on first failure) |
+| **`unreal_editor`** | Editor utilities (focus viewport, set editor preferences, etc.) |
 
 ## Recipes (6)
 

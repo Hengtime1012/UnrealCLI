@@ -1,4 +1,8 @@
 #include "UCLIBridgeLibrary.h"
+#include "UCLITransaction.h"
+#include "Editor.h"
+#include "FileHelpers.h"
+#include "HAL/PlatformMisc.h"
 #include "UObject/UObjectIterator.h"
 #include "UObject/UnrealType.h"
 #include "Serialization/JsonWriter.h"
@@ -624,4 +628,62 @@ FString UUCLIBridgeLibrary::CanExecute(const FString& FunctionName)
     Writer->WriteObjectEnd();
     Writer->Close();
     return UCLI_OK(Output);
+}
+
+FString UUCLIBridgeLibrary::BeginTransaction(const FString& Description)
+{
+    if (!GEditor)
+    {
+        return UCLI_FAIL("GEditor not available")
+            .Hint("Transactions require the editor to be running");
+    }
+
+    GEditor->BeginTransaction(FText::FromString(Description));
+    return UCLI_OK(FString::Printf(TEXT("Transaction started: %s"), *Description));
+}
+
+bool UUCLIBridgeLibrary::EndTransaction(bool bCancel)
+{
+    if (!GEditor)
+    {
+        return UCLI_BOOL_FAIL("GEditor not available")
+            .Hint("Transactions require the editor to be running");
+    }
+
+    if (bCancel)
+    {
+        GEditor->CancelTransaction(0);
+    }
+    GEditor->EndTransaction();
+    return UCLI_BOOL_OK();
+}
+
+bool UUCLIBridgeLibrary::SuppressDialogs(bool bSuppress)
+{
+    GIsRunningUnattendedScript = bSuppress;
+    return UCLI_BOOL_OK();
+}
+
+bool UUCLIBridgeLibrary::RequestEditorClose()
+{
+    if (!GEditor) return UCLI_BOOL_FAIL("No editor instance").Hint("Editor must be running");
+
+    // Clear all dirty flags to avoid save prompts
+    TArray<UPackage*> DirtyPackages;
+    FEditorFileUtils::GetDirtyWorldPackages(DirtyPackages);
+    FEditorFileUtils::GetDirtyContentPackages(DirtyPackages);
+    for (UPackage* Pkg : DirtyPackages)
+    {
+        Pkg->SetDirtyFlag(false);
+    }
+
+    // Stop PIE if running
+    if (GEditor->PlayWorld)
+    {
+        GEditor->RequestEndPlayMap();
+    }
+
+    // Request clean shutdown
+    FPlatformMisc::RequestExit(false);
+    return UCLI_BOOL_OK();
 }

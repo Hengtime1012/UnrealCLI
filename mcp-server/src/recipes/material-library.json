@@ -1,0 +1,196 @@
+{
+  "name": "material_library",
+  "description": "Creates a PBR master material with full parameter set, then creates multiple material instances with preset values for common surface types (metal, wood, stone, plastic).",
+  "inputs": [
+    { "name": "packagePath", "type": "string", "description": "Where to create material assets", "default": "/Game/Materials" },
+    { "name": "masterName", "type": "string", "description": "Name for the master material", "default": "M_Master_PBR" }
+  ],
+  "steps": [
+    {
+      "label": "Create master material",
+      "type": "bridge",
+      "domain": "material",
+      "action": "create_material",
+      "params": { "packagePath": "$input.packagePath", "name": "$input.masterName" },
+      "as": "master"
+    },
+    {
+      "label": "Add BaseColor parameter",
+      "type": "bridge",
+      "domain": "material",
+      "action": "add_vector_parameter",
+      "params": { "materialPath": "$master.assetPath", "paramName": "BaseColor", "r": 0.8, "g": 0.8, "b": 0.8, "a": 1.0, "connectTo": "BaseColor" }
+    },
+    {
+      "label": "Add Metallic parameter",
+      "type": "bridge",
+      "domain": "material",
+      "action": "add_scalar_parameter",
+      "params": { "materialPath": "$master.assetPath", "paramName": "Metallic", "defaultValue": 0.0, "connectTo": "Metallic" }
+    },
+    {
+      "label": "Add Roughness parameter",
+      "type": "bridge",
+      "domain": "material",
+      "action": "add_scalar_parameter",
+      "params": { "materialPath": "$master.assetPath", "paramName": "Roughness", "defaultValue": 0.5, "connectTo": "Roughness" }
+    },
+    {
+      "label": "Add Specular parameter",
+      "type": "bridge",
+      "domain": "material",
+      "action": "add_scalar_parameter",
+      "params": { "materialPath": "$master.assetPath", "paramName": "Specular", "defaultValue": 0.5, "connectTo": "Specular" }
+    },
+    {
+      "label": "Add Normal map texture parameter",
+      "type": "bridge",
+      "domain": "material",
+      "action": "add_texture_parameter",
+      "params": { "materialPath": "$master.assetPath", "paramName": "NormalMap", "connectTo": "Normal" },
+      "optional": true
+    },
+    {
+      "label": "Add Emissive color parameter",
+      "type": "bridge",
+      "domain": "material",
+      "action": "add_vector_parameter",
+      "params": { "materialPath": "$master.assetPath", "paramName": "EmissiveColor", "r": 0.0, "g": 0.0, "b": 0.0, "a": 1.0, "connectTo": "EmissiveColor" },
+      "optional": true
+    },
+    {
+      "label": "Add EmissiveStrength parameter",
+      "type": "bridge",
+      "domain": "material",
+      "action": "add_scalar_parameter",
+      "params": { "materialPath": "$master.assetPath", "paramName": "EmissiveStrength", "defaultValue": 0.0 },
+      "optional": true
+    },
+    {
+      "label": "Add Opacity parameter",
+      "type": "bridge",
+      "domain": "material",
+      "action": "add_scalar_parameter",
+      "params": { "materialPath": "$master.assetPath", "paramName": "Opacity", "defaultValue": 1.0 },
+      "optional": true
+    },
+    {
+      "label": "Add UVTiling parameter",
+      "type": "bridge",
+      "domain": "material",
+      "action": "add_scalar_parameter",
+      "params": { "materialPath": "$master.assetPath", "paramName": "UVTiling", "defaultValue": 1.0 },
+      "optional": true
+    },
+    {
+      "label": "Compile master material",
+      "type": "bridge",
+      "domain": "material",
+      "action": "compile_material",
+      "params": { "materialPath": "$master.assetPath" }
+    },
+    {
+      "label": "Create Metal instance",
+      "type": "bridge",
+      "domain": "material",
+      "action": "create_material_instance",
+      "params": { "packagePath": "$input.packagePath", "name": "MI_Metal", "parentMaterialPath": "$master.assetPath" },
+      "as": "metal"
+    },
+    {
+      "label": "Set Metal - Metallic to 1.0",
+      "type": "bridge",
+      "domain": "material",
+      "action": "set_material_instance_scalar",
+      "params": { "instancePath": "$metal.assetPath", "paramName": "Metallic", "value": 1.0 }
+    },
+    {
+      "label": "Set Metal - Roughness to 0.2",
+      "type": "bridge",
+      "domain": "material",
+      "action": "set_material_instance_scalar",
+      "params": { "instancePath": "$metal.assetPath", "paramName": "Roughness", "value": 0.2 }
+    },
+    {
+      "label": "Create Wood instance",
+      "type": "bridge",
+      "domain": "material",
+      "action": "create_material_instance",
+      "params": { "packagePath": "$input.packagePath", "name": "MI_Wood", "parentMaterialPath": "$master.assetPath" },
+      "as": "wood"
+    },
+    {
+      "label": "Set Wood - Metallic to 0.0",
+      "type": "bridge",
+      "domain": "material",
+      "action": "set_material_instance_scalar",
+      "params": { "instancePath": "$wood.assetPath", "paramName": "Metallic", "value": 0.0 }
+    },
+    {
+      "label": "Set Wood - Roughness to 0.7",
+      "type": "bridge",
+      "domain": "material",
+      "action": "set_material_instance_scalar",
+      "params": { "instancePath": "$wood.assetPath", "paramName": "Roughness", "value": 0.7 }
+    },
+    {
+      "label": "Create Stone instance",
+      "type": "bridge",
+      "domain": "material",
+      "action": "create_material_instance",
+      "params": { "packagePath": "$input.packagePath", "name": "MI_Stone", "parentMaterialPath": "$master.assetPath" },
+      "as": "stone"
+    },
+    {
+      "label": "Set Stone - Metallic to 0.0",
+      "type": "bridge",
+      "domain": "material",
+      "action": "set_material_instance_scalar",
+      "params": { "instancePath": "$stone.assetPath", "paramName": "Metallic", "value": 0.0 }
+    },
+    {
+      "label": "Set Stone - Roughness to 0.85",
+      "type": "bridge",
+      "domain": "material",
+      "action": "set_material_instance_scalar",
+      "params": { "instancePath": "$stone.assetPath", "paramName": "Roughness", "value": 0.85 }
+    },
+    {
+      "label": "Create Plastic instance",
+      "type": "bridge",
+      "domain": "material",
+      "action": "create_material_instance",
+      "params": { "packagePath": "$input.packagePath", "name": "MI_Plastic", "parentMaterialPath": "$master.assetPath" },
+      "as": "plastic"
+    },
+    {
+      "label": "Set Plastic - Metallic to 0.0",
+      "type": "bridge",
+      "domain": "material",
+      "action": "set_material_instance_scalar",
+      "params": { "instancePath": "$plastic.assetPath", "paramName": "Metallic", "value": 0.0 }
+    },
+    {
+      "label": "Set Plastic - Roughness to 0.35",
+      "type": "bridge",
+      "domain": "material",
+      "action": "set_material_instance_scalar",
+      "params": { "instancePath": "$plastic.assetPath", "paramName": "Roughness", "value": 0.35 }
+    },
+    {
+      "label": "Set Plastic - Specular to 0.8",
+      "type": "bridge",
+      "domain": "material",
+      "action": "set_material_instance_scalar",
+      "params": { "instancePath": "$plastic.assetPath", "paramName": "Specular", "value": 0.8 }
+    }
+  ],
+  "outputs": {
+    "masterMaterialPath": "$master.assetPath",
+    "metalInstancePath": "$metal.assetPath",
+    "woodInstancePath": "$wood.assetPath",
+    "stoneInstancePath": "$stone.assetPath",
+    "plasticInstancePath": "$plastic.assetPath",
+    "nextSteps": "1) Assign texture maps to each instance using set_material_instance_texture. 2) Create additional instances for specific surfaces (rust, marble, fabric, etc.). 3) Apply instances to meshes in your level. 4) Adjust BaseColor vectors on each instance to match your art direction."
+  }
+}

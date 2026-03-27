@@ -348,3 +348,133 @@ bool UUCLINiagaraLibrary::SetEmitterSimTarget(const FString& SystemPath, const F
     return UCLI_BOOL_FAIL("Could not find emitter %s in system %s", *EmitterName, *SystemPath)
         .Hint("Use ListEmitters to see emitters in the system");
 }
+
+// ---- P3: Enhanced Niagara Queries ----
+
+FString UUCLINiagaraLibrary::ListNiagaraEmitters(const FString& SystemPath)
+{
+    FString SanitizedPath = UCLISanitizePath(SystemPath);
+    UNiagaraSystem* System = LoadObject<UNiagaraSystem>(nullptr, *SanitizedPath);
+    if (!System)
+    {
+        return UCLI_FAIL("Could not load Niagara system %s", *SanitizedPath)
+            .Hint("Use FindAssets with ClassFilter=NiagaraSystem to find valid system paths");
+    }
+
+    TArray<TSharedPtr<FJsonValue>> EmittersArray;
+    const TArray<FNiagaraEmitterHandle>& EmitterHandles = System->GetEmitterHandles();
+
+    for (const FNiagaraEmitterHandle& Handle : EmitterHandles)
+    {
+        TSharedPtr<FJsonObject> EmitterObj = MakeShared<FJsonObject>();
+        EmitterObj->SetStringField(TEXT("name"), Handle.GetName().ToString());
+        EmitterObj->SetBoolField(TEXT("enabled"), Handle.GetIsEnabled());
+
+        FVersionedNiagaraEmitterData* EmitterData = Handle.GetEmitterData();
+        if (EmitterData)
+        {
+            FString SimTargetStr = (EmitterData->SimTarget == ENiagaraSimTarget::GPUComputeSim) ? TEXT("GPU") : TEXT("CPU");
+            EmitterObj->SetStringField(TEXT("simTarget"), SimTargetStr);
+        }
+
+        EmittersArray.Add(MakeShared<FJsonValueObject>(EmitterObj));
+    }
+
+    // Serialize to JSON string
+    FString Output;
+    TSharedRef<TJsonWriter<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>> Writer =
+        TJsonWriterFactory<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>::Create(&Output);
+
+    FJsonSerializer::Serialize(EmittersArray, Writer);
+
+    return UCLI_OK(Output);
+}
+
+bool UUCLINiagaraLibrary::SetNiagaraEmitterProperty(const FString& SystemPath, const FString& EmitterName, const FString& PropertyName, const FString& Value)
+{
+    FString SanitizedPath = UCLISanitizePath(SystemPath);
+    UNiagaraSystem* System = LoadObject<UNiagaraSystem>(nullptr, *SanitizedPath);
+    if (!System)
+    {
+        return UCLI_BOOL_FAIL("Could not load Niagara system %s", *SanitizedPath)
+            .Hint("Use FindAssets with ClassFilter=NiagaraSystem to find valid system paths");
+    }
+
+    const TArray<FNiagaraEmitterHandle>& EmitterHandles = System->GetEmitterHandles();
+    for (int32 i = 0; i < EmitterHandles.Num(); ++i)
+    {
+        if (EmitterHandles[i].GetName().ToString() == EmitterName)
+        {
+            // Handle well-known properties first
+            if (PropertyName.Equals(TEXT("Enabled"), ESearchCase::IgnoreCase))
+            {
+                bool bEnabled = Value.Equals(TEXT("true"), ESearchCase::IgnoreCase) || Value.Equals(TEXT("1"));
+                FNiagaraEmitterHandle& Handle = const_cast<FNiagaraEmitterHandle&>(EmitterHandles[i]);
+                Handle.SetIsEnabled(bEnabled, *System, false);
+                System->MarkPackageDirty();
+                return UCLI_BOOL_OK();
+            }
+
+            if (PropertyName.Equals(TEXT("SimTarget"), ESearchCase::IgnoreCase))
+            {
+                FVersionedNiagaraEmitterData* EmitterData = EmitterHandles[i].GetEmitterData();
+                if (!EmitterData)
+                {
+                    return UCLI_BOOL_FAIL("Emitter data is null for %s", *EmitterName)
+                        .Hint("The emitter may be invalid. Use ListNiagaraEmitters to see emitters in the system");
+                }
+
+                if (Value.Equals(TEXT("CPU"), ESearchCase::IgnoreCase) || Value.Equals(TEXT("CPUSim"), ESearchCase::IgnoreCase))
+                {
+                    EmitterData->SimTarget = ENiagaraSimTarget::CPUSim;
+                }
+                else if (Value.Equals(TEXT("GPU"), ESearchCase::IgnoreCase) || Value.Equals(TEXT("GPUComputeSim"), ESearchCase::IgnoreCase))
+                {
+                    EmitterData->SimTarget = ENiagaraSimTarget::GPUComputeSim;
+                }
+                else
+                {
+                    return UCLI_BOOL_FAIL("Unknown SimTarget value '%s'", *Value)
+                        .Hint("Valid values: CPU, GPU (or CPUSim, GPUComputeSim)");
+                }
+                System->MarkPackageDirty();
+                return UCLI_BOOL_OK();
+            }
+
+            // Try reflection-based property setting on the emitter object
+            UObject* EmitterObj = EmitterHandles[i].GetInstance().Emitter;
+            if (EmitterObj)
+            {
+                FProperty* Property = EmitterObj->GetClass()->FindPropertyByName(FName(*PropertyName));
+                if (Property)
+                {
+                    Property->ImportText_Direct(*Value, Property->ContainerPtrToValuePtr<void>(EmitterObj), EmitterObj, PPF_None);
+                    System->MarkPackageDirty();
+                    return UCLI_BOOL_OK();
+                }
+            }
+
+            return UCLI_BOOL_FAIL("Property %s not found on emitter %s", *PropertyName, *EmitterName)
+                .Hint("Well-known properties: Enabled, SimTarget. Use DescribeObject to discover other valid property names");
+        }
+    }
+
+    return UCLI_BOOL_FAIL("Could not find emitter %s in system %s", *EmitterName, *SanitizedPath)
+        .Hint("Use ListNiagaraEmitters to see emitters in the system");
+}
+
+bool UUCLINiagaraLibrary::SetNiagaraSystemFixedBounds(const FString& SystemPath, float MinX, float MinY, float MinZ, float MaxX, float MaxY, float MaxZ)
+{
+    FString SanitizedPath = UCLISanitizePath(SystemPath);
+    UNiagaraSystem* System = LoadObject<UNiagaraSystem>(nullptr, *SanitizedPath);
+    if (!System)
+    {
+        return UCLI_BOOL_FAIL("Could not load Niagara system %s", *SanitizedPath)
+            .Hint("Use FindAssets with ClassFilter=NiagaraSystem to find valid system paths");
+    }
+
+    FBox FixedBounds(FVector(MinX, MinY, MinZ), FVector(MaxX, MaxY, MaxZ));
+    System->SetFixedBounds(FixedBounds);
+    System->MarkPackageDirty();
+    return UCLI_BOOL_OK();
+}

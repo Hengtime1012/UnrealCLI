@@ -1,14 +1,17 @@
 #include "UCLIBridgeModule.h"
+#include "Misc/CoreMisc.h"
 
 #define LOCTEXT_NAMESPACE "FUCLIBridgeModule"
 
 void FUCLIBridgeModule::StartupModule()
 {
-    UE_LOG(LogTemp, Log, TEXT("UCLIBridge: Module started"));
+    GIsRunningUnattendedScript = true;
+    UE_LOG(LogTemp, Log, TEXT("UCLIBridge: Module started — dialog suppression enabled (GIsRunningUnattendedScript=true)"));
 }
 
 void FUCLIBridgeModule::ShutdownModule()
 {
+    GIsRunningUnattendedScript = false;
     UE_LOG(LogTemp, Log, TEXT("UCLIBridge: Module shut down"));
 }
 

@@ -19,7 +19,7 @@
       "type": "bridge",
       "domain": "umg",
       "action": "add_widget",
-      "params": { "widgetBPPath": "$widget.assetPath", "widgetClass": "ProgressBar", "widgetName": "HealthBar" },
+      "params": { "widgetBPPath": "$widget.assetPath", "widgetClassName": "ProgressBar", "widgetName": "HealthBar" },
       "as": "healthBar"
     },
     {
@@ -27,7 +27,7 @@
       "type": "bridge",
       "domain": "umg",
       "action": "add_widget",
-      "params": { "widgetBPPath": "$widget.assetPath", "widgetClass": "TextBlock", "widgetName": "HealthLabel" },
+      "params": { "widgetBPPath": "$widget.assetPath", "widgetClassName": "TextBlock", "widgetName": "HealthLabel" },
       "as": "healthLabel"
     },
     {
@@ -43,7 +43,7 @@
       "type": "bridge",
       "domain": "umg",
       "action": "add_widget",
-      "params": { "widgetBPPath": "$widget.assetPath", "widgetClass": "TextBlock", "widgetName": "AmmoCounter" },
+      "params": { "widgetBPPath": "$widget.assetPath", "widgetClassName": "TextBlock", "widgetName": "AmmoCounter" },
       "as": "ammo"
     },
     {
@@ -59,7 +59,7 @@
       "type": "bridge",
       "domain": "umg",
       "action": "add_widget",
-      "params": { "widgetBPPath": "$widget.assetPath", "widgetClass": "Image", "widgetName": "Crosshair" },
+      "params": { "widgetBPPath": "$widget.assetPath", "widgetClassName": "Image", "widgetName": "Crosshair" },
       "as": "crosshair"
     },
     {
@@ -67,7 +67,7 @@
       "type": "bridge",
       "domain": "umg",
       "action": "add_widget",
-      "params": { "widgetBPPath": "$widget.assetPath", "widgetClass": "TextBlock", "widgetName": "ScoreText" },
+      "params": { "widgetBPPath": "$widget.assetPath", "widgetClassName": "TextBlock", "widgetName": "ScoreText" },
       "as": "score"
     },
     {
@@ -83,7 +83,7 @@
       "type": "bridge",
       "domain": "umg",
       "action": "add_widget",
-      "params": { "widgetBPPath": "$widget.assetPath", "widgetClass": "Image", "widgetName": "MinimapBG" },
+      "params": { "widgetBPPath": "$widget.assetPath", "widgetClassName": "Image", "widgetName": "MinimapBG" },
       "as": "minimap",
       "optional": true
     }

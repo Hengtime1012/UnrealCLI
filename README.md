@@ -2,14 +2,14 @@
 
 Programmatic control over Unreal Engine 5.7 from any language, any AI, or any automation tool.
 
-**285 bridge commands** across 24 domains + **11,540 engine functions** callable directly — all through HTTP.
+**323 bridge commands** across 24 domains + **11,540 engine functions** callable directly — all through HTTP.
 
 ## How It Works
 
 UnrealCLI has two parts:
 
-1. **C++ Plugin** (`plugin/UCLIBridge/`) — 285 UFUNCTIONs that wrap complex editor operations into single calls
-2. **MCP Server** (`mcp-server/`) — 8 tools that let LLMs control Unreal through the MCP protocol
+1. **C++ Plugin** (`plugin/UCLIBridge/`) — 323 UFUNCTIONs that wrap complex editor operations into single calls
+2. **MCP Server** (`mcp-server/`) — 9 tools that let LLMs control Unreal through the MCP protocol
 
 Both talk to Unreal's built-in Remote Control API (HTTP on port 30010). Everything else — 11,540+ engine UFUNCTIONs — is callable directly without any bridge code.
 
@@ -17,13 +17,13 @@ Both talk to Unreal's built-in Remote Control API (HTTP on port 30010). Everythi
 LLM (Claude, etc.)             Your Code (any language)
     |  MCP protocol                 |  HTTP
     v                               v
-MCP Server (8 tools)         PUT localhost:30010/remote/object/call
+MCP Server (9 tools)         PUT localhost:30010/remote/object/call
     |                               |
     |  HTTP                         |
     v                               v
 Unreal Engine 5.7
     +-- Remote Control Plugin (built-in, port 30010)
-    +-- UCLIBridge Plugin (285 custom commands)
+    +-- UCLIBridge Plugin (323 custom commands)
     +-- Engine UFUNCTIONs (11,540+ callable for free)
 ```
 
@@ -70,11 +70,11 @@ Or add to your Claude Code `.mcp.json`:
 
 ## MCP Tools (for LLM agents)
 
-The MCP server exposes 8 tools — the LLM never sees object paths or HTTP payloads:
+The MCP server exposes 9 tools — the LLM never sees object paths or HTTP payloads:
 
 | Tool | Purpose |
 |---|---|
-| `unreal_call` | Call any of 285 bridge commands by domain + action |
+| `unreal_call` | Call any of 323 bridge commands by domain + action |
 | `unreal_engine_call` | Call any of 11,540+ engine UFUNCTIONs directly |
 | `unreal_read_property` | Read any UObject property |
 | `unreal_write_property` | Write any UObject property |
@@ -82,6 +82,7 @@ The MCP server exposes 8 tools — the LLM never sees object paths or HTTP paylo
 | `unreal_discover` | Explore domains, commands, properties, search assets |
 | `unreal_batch` | Execute N commands sequentially with stop-on-failure |
 | `unreal_recipe` | Execute pre-built multi-step workflows |
+| `unreal_editor` | Editor utilities (focus viewport, set editor preferences, etc.) |
 
 ### Pre-built Recipes
 
@@ -185,20 +186,21 @@ bp = ue_call(
 print(f"Created: {bp}")
 ```
 
-## All 24 Domains (285 commands)
+## All 24 Domains (323 commands)
 
 | Domain | Library | Funcs | What It Does |
 |---|---|---|---|
-| **blueprint** | UCLIBlueprintLibrary | 35 | Create BPs, variables, functions, events, nodes, compile, enums, structs |
-| **animation** | UCLIAnimationLibrary | 46 | Montages, blend spaces, AnimBPs, notifies, curves, PoseSearch |
-| **level** | UCLILevelLibrary | 28 | Create/open/save levels, actors, components, streaming, world settings |
-| **sequencer** | UCLISequencerLibrary | 22 | Sequences, tracks, keyframes, camera cuts, interpolation |
+| **animation** | UCLIAnimationLibrary | 53 | Montages, blend spaces, AnimBPs, notifies, curves, PoseSearch |
+| **blueprint** | UCLIBlueprintLibrary | 41 | Create BPs, variables, functions, events, nodes, compile, enums, structs |
+| **level** | UCLILevelLibrary | 33 | Create/open/save levels, actors, components, streaming, world settings |
+| **sequencer** | UCLISequencerLibrary | 24 | Sequences, tracks, keyframes, camera cuts, interpolation |
 | **material** | UCLIMaterialLibrary | 19 | Materials, parameters, expressions, connections, instances |
-| **umg** | UCLIWidgetLibrary | 15 | Widget BPs, UI elements, text, buttons, layout |
+| **umg** | UCLIWidgetLibrary | 18 | Widget BPs, UI elements, text, buttons, layout |
+| **niagara** | UCLINiagaraLibrary | 14 | Particle systems, emitters, properties |
 | **physics** | UCLIPhysicsLibrary | 12 | Physics assets, bodies, shapes, constraints |
-| **niagara** | UCLINiagaraLibrary | 11 | Particle systems, emitters, properties |
+| **ai** | UCLIAILibrary | 11 | Behavior trees, blackboards, EQS |
+| **health** | UCLIBridgeLibrary | 10 | Version, discovery, audit |
 | **asset** | UCLIAssetLibrary | 10 | Find/delete/rename/duplicate/import/export assets |
-| **ai** | UCLIAILibrary | 8 | Behavior trees, blackboards, EQS |
 | **landscape** | UCLILandscapeLibrary | 8 | Landscapes, heightmaps, grass types |
 | **controlrig** | UCLIControlRigLibrary | 8 | Control rigs, controls, bones |
 | **audio** | UCLIAudioLibrary | 7 | MetaSounds, SoundCues, attenuation, mix |
@@ -207,10 +209,9 @@ print(f"Created: {bp}")
 | **skeletalmesh** | UCLISkeletalMeshLibrary | 6 | Sockets, virtual bones |
 | **foliage** | UCLIFoliageLibrary | 6 | Foliage types, painting, density |
 | **chaos** | UCLIChaosLibrary | 6 | Geometry collections, destruction |
-| **health** | UCLIBridgeLibrary | 6 | Version, discovery, audit |
-| **data** | UCLIDataLibrary | 5 | Data tables, CSV import |
 | **water** | UCLIWaterLibrary | 5 | Water bodies (lake/river/ocean) |
 | **render** | UCLIRenderLibrary | 5 | Movie render configs |
+| **data** | UCLIDataLibrary | 5 | Data tables, CSV import |
 | **chooser** | UCLIChooserTableLibrary | 5 | Chooser tables |
 | **sourcecontrol** | UCLISourceControlLibrary | 4 | Checkout, revert, status |
 

@@ -126,4 +126,22 @@ public:
     /** Registers a movement mode on a Blueprint's MoverComponent (bypasses DisableEditOnInstance). */
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
     static bool RegisterMovementMode(const FString& PawnBlueprintPath, const FString& ModeName, const FString& MovementModeBlueprintPath);
+
+    // ---- P3: Data Layers & World Partition ----
+
+    /** Creates a new Data Layer asset. Returns the asset path. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static FString CreateDataLayer(const FString& PackagePath, const FString& Name);
+
+    /** Assigns an actor to a Data Layer by name. Returns true on success. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static bool AssignActorToDataLayer(const FString& ActorPath, const FString& DataLayerName);
+
+    /** Lists all Data Layers in the current world. Returns JSON. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static FString ListDataLayers();
+
+    /** Creates a Level Instance from a level asset at a given location. Returns the actor path. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static FString CreateLevelInstance(const FString& LevelPath, float X, float Y, float Z);
 };

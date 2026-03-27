@@ -99,4 +99,14 @@ public:
     /** Moves a key to a new time. Returns true on success. */
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
     static bool SetKeyTime(const FString& SequencePath, const FString& TrackGuid, int32 KeyIndex, float NewTime);
+
+    // ---- P3: Sequencer Track Management ----
+
+    /** List all tracks in a sequence. Returns JSON array of {name, type, guid} objects. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static FString ListSequenceTracks(const FString& SequencePath);
+
+    /** Set a user-friendly display name on a track. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static bool SetTrackDisplayName(const FString& SequencePath, const FString& TrackGuid, const FString& DisplayName);
 };

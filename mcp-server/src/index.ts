@@ -12,28 +12,15 @@
  * The LLM discovers available commands via `unreal_discover`.
  */
 
-import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { readFileSync, existsSync, readdirSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import { executeRecipe, type Recipe } from "./recipe-engine.js";
-
-// ── Registry types ────────────────────────────────────────────────────
-
-interface ParamSpec {
-  remoteName: string;
-  type: "string" | "int" | "float" | "bool";
-  default?: string | number | boolean;
-}
-
-interface CommandSpec {
-  library: string;
-  functionName: string;
-  returns: string;
-  params: Record<string, ParamSpec>;
-}
+import { type CommandSpec, isStructuredEnvelope, safeJsonParse, coerceParam } from "./utils.js";
+import { findUEProcess, getLatestCrashInfo, killUEProcess, waitForExit, launchUE } from "./process.js";
 
 // ── Load registry ─────────────────────────────────────────────────────
 
@@ -49,7 +36,10 @@ function loadRegistry(): Record<string, CommandSpec> {
 
   for (const p of candidates) {
     if (existsSync(p)) {
-      return JSON.parse(readFileSync(p, "utf-8"));
+      const content = readFileSync(p, "utf-8");
+      const parsed = safeJsonParse(content);
+      if (parsed && typeof parsed === "object") return parsed as Record<string, CommandSpec>;
+      console.error(`WARNING: generated-registry.json at ${p} contains invalid JSON`);
     }
   }
 
@@ -123,27 +113,105 @@ const DOMAIN_OBJECT_PATHS: Record<string, string> = {
 
 const UE_HOST = process.env.UE_HOST ?? "localhost";
 const UE_PORT = process.env.UE_PORT ?? "30010";
+const UE_CALL_TIMEOUT = parseInt(process.env.UE_CALL_TIMEOUT_MS ?? "30000", 10);
+const UE_PROP_TIMEOUT = parseInt(process.env.UE_PROPERTY_TIMEOUT_MS ?? "15000", 10);
+const UE_DEBUG = process.env.UE_DEBUG === "1";
 const BASE_URL = `http://${UE_HOST}:${UE_PORT}/remote`;
 
+let lastSuccessfulCall = 0;
+let consecutiveFailures = 0;
+
+function debugLog(msg: string): void {
+  if (UE_DEBUG) console.error(`[UCLI] ${msg}`);
+}
+
+async function checkConnection(): Promise<boolean> {
+  try {
+    const res = await fetch(`${BASE_URL}/object/call`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ objectPath: "/Script/UCLIBridge.Default__UCLIBridgeLibrary", functionName: "GetVersion", parameters: {} }),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (res.ok) { lastSuccessfulCall = Date.now(); return true; }
+    return false;
+  } catch { return false; }
+}
+
 async function ueCall(objectPath: string, functionName: string, parameters: Record<string, unknown>): Promise<{ success: boolean; data: unknown; error?: string }> {
+  debugLog(`CALL ${objectPath}::${functionName} ${JSON.stringify(parameters).slice(0, 500)}`);
+
+  // Health check if stale (more aggressive after failures)
+  const staleDuration = consecutiveFailures > 0 ? 5_000 : 60_000;
+  if (Date.now() - lastSuccessfulCall > staleDuration) {
+    const alive = await checkConnection();
+    if (!alive) {
+      const proc = await findUEProcess();
+      if (!proc) {
+        return {
+          success: false,
+          data: null,
+          error: `Unreal Editor is not running. Use unreal_editor(action="launch") to start it.`,
+        };
+      }
+      return {
+        success: false,
+        data: null,
+        error: `Unreal Engine is not responding on port ${UE_PORT} but process is alive (PID ${proc.pid}). This may indicate a popup dialog is blocking, or the editor is still loading.`,
+      };
+    }
+  }
+
   try {
     const res = await fetch(`${BASE_URL}/object/call`, {
       method: "PUT",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ objectPath, functionName, parameters }),
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(UE_CALL_TIMEOUT),
     });
 
     if (!res.ok) {
-      const text = await res.text().catch(() => "");
-      return { success: false, data: null, error: `HTTP ${res.status}: ${text}` };
+      const text = await res.text().catch((e: Error) => `(could not read response: ${e.message})`);
+      return { success: false, data: null, error: `HTTP ${res.status} ${res.statusText}: ${text}` };
     }
 
     const json = await res.json();
+    lastSuccessfulCall = Date.now();
+    consecutiveFailures = 0;
+    debugLog(`RESP OK ${JSON.stringify(json).slice(0, 200)}`);
     return { success: true, data: json };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    return { success: false, data: null, error: `Connection failed: ${msg}. Is Unreal running with Remote Control on port ${UE_PORT}?` };
+    consecutiveFailures++;
+    debugLog(`RESP FAIL (${consecutiveFailures} consecutive) ${msg}`);
+
+    // Check if UE process is still alive
+    const proc = await findUEProcess();
+
+    if (!proc) {
+      consecutiveFailures = 0;
+      const crashInfo = await getLatestCrashInfo();
+      const crashDetail = crashInfo ? ` Last crash: ${crashInfo}` : "";
+      return {
+        success: false,
+        data: null,
+        error: `Unreal Editor has crashed or been closed (process not found).${crashDetail} Use unreal_editor(action="launch") to restart.`,
+      };
+    }
+
+    if (consecutiveFailures >= 3) {
+      return {
+        success: false,
+        data: null,
+        error: `Unreal Editor appears hung — ${consecutiveFailures} consecutive failures but process is alive (PID ${proc.pid}). This may be caused by a modal dialog blocking the editor. Try unreal_editor(action="shutdown", forceKill=true) then restart.`,
+      };
+    }
+
+    return {
+      success: false,
+      data: null,
+      error: `Connection failed: ${msg}. Is Unreal running with Remote Control on port ${UE_PORT}?`,
+    };
   }
 }
 
@@ -158,16 +226,21 @@ async function ueProperty(objectPath: string, propertyName: string, access: "REA
       method: "PUT",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(UE_PROP_TIMEOUT),
     });
 
     if (!res.ok) {
-      const text = await res.text().catch(() => "");
-      return { success: false, data: null, error: `HTTP ${res.status}: ${text}` };
+      const text = await res.text().catch((e: Error) => `(could not read response: ${e.message})`);
+      return { success: false, data: null, error: `HTTP ${res.status} ${res.statusText}: ${text}` };
     }
 
     const text = await res.text();
-    return { success: true, data: text ? JSON.parse(text) : {} };
+    if (!text) return { success: true, data: {} };
+    const parsed = safeJsonParse(text);
+    if (parsed === undefined) {
+      return { success: false, data: null, error: `Malformed JSON response from Unreal: ${text.slice(0, 200)}` };
+    }
+    return { success: true, data: parsed };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     return { success: false, data: null, error: `Property access failed: ${msg}` };
@@ -175,24 +248,6 @@ async function ueProperty(objectPath: string, propertyName: string, access: "REA
 }
 
 // ── Param coercion (matches registry-executor.ts) ─────────────────────
-
-function coerceParam(value: unknown, spec: ParamSpec): unknown {
-  if (value === undefined || value === null) {
-    if (spec.default !== undefined) return spec.default;
-    switch (spec.type) {
-      case "string": return "";
-      case "int":    return 0;
-      case "float":  return 0;
-      case "bool":   return false;
-    }
-  }
-  switch (spec.type) {
-    case "string": return String(value);
-    case "int":    return Math.round(Number(value));
-    case "float":  return Number(value);
-    case "bool":   return Boolean(value);
-  }
-}
 
 // ── Build domain summaries for discovery ──────────────────────────────
 
@@ -326,20 +381,18 @@ RETURN VALUE TYPES:
       // Detect structured error responses from UCLIResponse.h pattern
       // These look like: {"ok":false,"error":"Could not load skeleton","hint":"Use FindAssets..."}
       if (typeof rv === "string" && rv.startsWith('{"ok":')) {
-        try {
-          const parsed = JSON.parse(rv) as Record<string, unknown>;
-          if (parsed.ok === false) {
+        const parsed = safeJsonParse(rv);
+        if (isStructuredEnvelope(parsed)) {
+          if (!parsed.ok) {
             response.success = false;
-            response.error = (parsed.error as string) ?? "Operation failed (structured error from C++)";
+            response.error = parsed.error ?? "Operation failed (structured error from C++)";
             if (parsed.hint) response.hint = parsed.hint;
             response.rawResponse = raw;
-          } else if (parsed.ok === true) {
+          } else {
             // Unwrap the envelope — use the inner value as the return value
             rv = parsed.value;
             raw.ReturnValue = rv;
           }
-        } catch {
-          // Not valid JSON, treat as normal string
         }
       }
 
@@ -495,6 +548,9 @@ All writes are verified with a read-back — if a write silently fails, you'll g
       "SkeletalMeshAsset": { functionName: "SetSkeletalMeshAsset", paramName: "NewMesh" },
       "SkeletalMesh":      { functionName: "SetSkeletalMeshAsset", paramName: "NewMesh" },
       "StaticMesh":        { functionName: "SetStaticMesh",        paramName: "NewMesh" },
+      "AnimClass":         { functionName: "SetAnimInstanceClass",  paramName: "NewClass" },
+      "PhysicsAsset":      { functionName: "SetPhysicsAsset",       paramName: "NewPhysicsAsset" },
+      "Template":          { functionName: "SetTemplate",           paramName: "NewTemplate" },
     };
 
     const setter = ASSET_REF_SETTERS[propertyName];
@@ -760,9 +816,15 @@ IMPORTANT: If any step fails, execution stops and you get partial results.`,
       action: z.string(),
       params: z.record(z.string(), z.unknown()).default({}),
     })).describe("Array of operations to execute in order"),
+    transactional: z.boolean().default(false).describe("If true, wrap all operations in a UE transaction. On failure, all changes are undone."),
   },
-  async ({ operations }) => {
+  async ({ operations, transactional }) => {
     const results: Array<{ index: number; command: string; success: boolean; data?: unknown; error?: string }> = [];
+
+    // Begin transaction if requested
+    if (transactional) {
+      await ueCall(DOMAIN_OBJECT_PATHS.health, "BeginTransaction", { Description: "Batch operation" }).catch(() => {});
+    }
 
     for (let i = 0; i < operations.length; i++) {
       const op = operations[i];
@@ -805,6 +867,12 @@ IMPORTANT: If any step fails, execution stops and you get partial results.`,
     }
 
     const allSuccess = results.length === operations.length && results.every(r => r.success);
+
+    // End transaction
+    if (transactional) {
+      await ueCall(DOMAIN_OBJECT_PATHS.health, "EndTransaction", { bCancel: !allSuccess }).catch(() => {});
+    }
+
     return {
       content: [{
         type: "text",
@@ -813,6 +881,7 @@ IMPORTANT: If any step fails, execution stops and you get partial results.`,
           completedCount: results.length,
           totalCount: operations.length,
           results,
+          ...(transactional ? { transactional: true, undoOnFailure: !allSuccess } : {}),
         }, null, 2),
       }],
       isError: !allSuccess,
@@ -895,6 +964,120 @@ Available recipes: ${[...recipes.keys()].join(", ") || "(none loaded)"}`,
       }],
       isError: !result.success,
     };
+  }
+);
+
+// ── Tool 9: unreal_editor ─────────────────────────────────────────────
+
+server.tool(
+  "unreal_editor",
+  `Manage the Unreal Editor process. Use this to check if UE is running, shut it down for recompilation, or launch it.
+
+Actions:
+- status: Check if UE is running and responding. Returns {running, pid, responding}.
+- shutdown: Close UE gracefully (clears dirty flags, no save prompts). Falls back to force kill after 15s. Use this BEFORE recompiling C++ code — Live Coding blocks UnrealBuildTool.
+- launch: Start UE with a .uproject file. Requires UE_EDITOR_PATH env var. Returns immediately (UE takes time to boot).
+- restart: Shutdown + launch in sequence. Waits for shutdown to complete before launching.
+
+After shutdown, confirm status shows running=false before building.
+After launch/restart, poll status until responding=true before sending commands.`,
+  {
+    action: z.enum(["status", "shutdown", "launch", "restart"]).describe("Action to perform"),
+    projectPath: z.string().optional().describe("Path to .uproject file (required for launch/restart)"),
+    forceKill: z.boolean().default(false).describe("If true, skip graceful shutdown and force kill immediately"),
+  },
+  async ({ action, projectPath, forceKill }) => {
+    const respond = (obj: Record<string, unknown>, isError = false) => ({
+      content: [{ type: "text" as const, text: JSON.stringify(obj, null, 2) }],
+      isError,
+    });
+
+    switch (action) {
+      case "status": {
+        const proc = await findUEProcess();
+        const responding = proc ? await checkConnection() : false;
+        return respond({
+          running: proc !== null,
+          pid: proc?.pid ?? null,
+          responding,
+          message: !proc
+            ? "Unreal Editor is not running."
+            : responding
+              ? "Unreal Editor is running and responding."
+              : "Unreal Editor process found but not responding on HTTP port. It may still be loading, or a dialog may be blocking it.",
+        });
+      }
+
+      case "shutdown": {
+        const proc = await findUEProcess();
+        if (!proc) return respond({ success: true, message: "Unreal Editor is not running." });
+
+        if (!forceKill) {
+          // Try graceful close via Remote Control
+          try {
+            await ueCall(
+              "/Script/UCLIBridge.Default__UCLIBridgeLibrary",
+              "RequestEditorClose",
+              {}
+            );
+          } catch { /* ignore — may already be unresponsive */ }
+
+          const exited = await waitForExit(15000);
+          if (exited) {
+            return respond({ success: true, message: "Unreal Editor closed gracefully." });
+          }
+        }
+
+        // Force kill
+        await killUEProcess(true);
+        const exited = await waitForExit(5000);
+        return respond({
+          success: exited,
+          message: exited ? "Unreal Editor force-killed." : "Failed to kill Unreal Editor process.",
+        }, !exited);
+      }
+
+      case "launch": {
+        if (!projectPath) {
+          return respond({ success: false, message: "projectPath is required for launch." }, true);
+        }
+        const result = await launchUE(projectPath);
+        return respond(result, !result.success);
+      }
+
+      case "restart": {
+        if (!projectPath) {
+          return respond({ success: false, message: "projectPath is required for restart." }, true);
+        }
+
+        // Shutdown first
+        const proc = await findUEProcess();
+        if (proc) {
+          if (!forceKill) {
+            try {
+              await ueCall("/Script/UCLIBridge.Default__UCLIBridgeLibrary", "RequestEditorClose", {});
+            } catch { /* ignore */ }
+            await waitForExit(15000);
+          }
+          if (await findUEProcess()) {
+            await killUEProcess(true);
+            await waitForExit(5000);
+          }
+          if (await findUEProcess()) {
+            return respond({ success: false, message: "Could not shut down Unreal Editor." }, true);
+          }
+        }
+
+        // Launch
+        const result = await launchUE(projectPath);
+        return respond({
+          ...result,
+          message: result.success
+            ? `Restarted. ${result.message}`
+            : result.message,
+        }, !result.success);
+      }
+    }
   }
 );
 

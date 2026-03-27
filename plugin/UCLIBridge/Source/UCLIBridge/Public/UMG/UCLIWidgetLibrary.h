@@ -42,9 +42,13 @@ public:
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
     static bool SetWidgetAlignment(const FString& WidgetBPPath, const FString& WidgetName, float AlignX, float AlignY);
 
+    /** Sets widget anchor presets (min/max). */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static bool SetWidgetAnchors(const FString& WidgetBPPath, const FString& WidgetName, float MinX, float MinY, float MaxX, float MaxY);
+
     /** Creates a widget animation. Returns animation name. */
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
-    static FString AddWidgetAnimation(const FString& WidgetBPPath, const FString& AnimationName);
+    static FString AddWidgetAnimation(const FString& WidgetBPPath, const FString& AnimationName, float Duration = 1.0f);
 
     /** Sets text on a TextBlock widget. */
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
@@ -58,13 +62,21 @@ public:
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
     static bool SetImageBrush(const FString& WidgetBPPath, const FString& WidgetName, const FString& TexturePath);
 
-    /** Sets button style colors (Normal and Hovered). */
+    /** Sets button style colors (Normal, Hovered, Pressed) using "R,G,B,A" string format. */
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
-    static bool SetButtonStyle(const FString& WidgetBPPath, const FString& WidgetName, float NormalR, float NormalG, float NormalB, float HoveredR, float HoveredG, float HoveredB);
+    static bool SetButtonStyle(const FString& WidgetBPPath, const FString& WidgetName, const FString& NormalTint, const FString& HoveredTint, const FString& PressedTint);
 
     /** Lists all widgets in the hierarchy. Returns comma-separated names. */
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
     static FString ListWidgets(const FString& WidgetBPPath);
+
+    /** Sets the z-order of a widget in a CanvasPanel. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static bool SetWidgetZOrder(const FString& WidgetBPPath, const FString& WidgetName, int32 ZOrder);
+
+    /** Sets the progress bar fill percent (0.0 to 1.0). */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static bool SetProgressBarPercent(const FString& WidgetBPPath, const FString& WidgetName, float Percent);
 
     /** Reorders a widget in its parent panel. */
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge")

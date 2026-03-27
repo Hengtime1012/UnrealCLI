@@ -53,4 +53,18 @@ public:
     /** Set CPU vs GPU simulation target on an emitter (CPU or GPU). */
     UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
     static bool SetEmitterSimTarget(const FString& SystemPath, const FString& EmitterName, const FString& SimTarget);
+
+    // ---- P3: Enhanced Niagara Queries ----
+
+    /** List all emitters in a system with details. Returns JSON array of {name, enabled} objects. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static FString ListNiagaraEmitters(const FString& SystemPath);
+
+    /** Set a property on a Niagara emitter by name. Supports reflection-based and well-known properties. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static bool SetNiagaraEmitterProperty(const FString& SystemPath, const FString& EmitterName, const FString& PropertyName, const FString& Value);
+
+    /** Set fixed bounds on a Niagara system for performance optimization. */
+    UFUNCTION(BlueprintCallable, Category = "UCLIBridge")
+    static bool SetNiagaraSystemFixedBounds(const FString& SystemPath, float MinX, float MinY, float MinZ, float MaxX, float MaxY, float MaxZ);
 };

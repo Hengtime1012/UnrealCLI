@@ -78,7 +78,7 @@
       "type": "bridge",
       "domain": "material",
       "action": "add_expression",
-      "params": { "materialPath": "$mat.assetPath", "expressionClass": "MaterialExpressionMultiply", "posX": -300, "posY": 350 },
+      "params": { "materialPath": "$mat.assetPath", "expressionClass": "Multiply", "posX": -300, "posY": 350 },
       "as": "multiplyExpr"
     },
     {

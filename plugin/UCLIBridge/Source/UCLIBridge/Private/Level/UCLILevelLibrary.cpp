@@ -26,6 +26,7 @@
 #include "Engine/Selection.h"
 #include "UCLIResponse.h"
 // ActorFolder.h and ActorFolderDesc.h removed - FActorFolders API not used in UE 5.7
+#include "DataLayer/DataLayerEditorSubsystem.h"
 
 static AActor* FindActorByPath(const FString& ActorPath)
 {
@@ -903,4 +904,79 @@ bool UUCLILevelLibrary::RegisterMovementMode(const FString& PawnBlueprintPath, c
     PawnBP->MarkPackageDirty();
     UE_LOG(LogTemp, Log, TEXT("UCLIBridge: Registered movement mode '%s' on %s"), *ModeName, *PawnBlueprintPath);
     return UCLI_BOOL_OK();
+}
+
+// ---- Data Layers & Level Instances ----
+
+FString UUCLILevelLibrary::CreateDataLayer(const FString& PackagePath, const FString& Name)
+{
+    return UCLI_FAIL("DataLayer API changed in UE 5.7 — CreateDataLayer is not currently supported")
+        .Hint("Use unreal_engine_call with UDataLayerEditorSubsystem directly to manage data layers");
+}
+
+bool UUCLILevelLibrary::AssignActorToDataLayer(const FString& ActorPath, const FString& DataLayerName)
+{
+    return UCLI_BOOL_FAIL("DataLayer API changed in UE 5.7 — AssignActorToDataLayer is not currently supported")
+        .Hint("Use unreal_engine_call with UDataLayerEditorSubsystem directly to manage data layers");
+}
+
+FString UUCLILevelLibrary::ListDataLayers()
+{
+    return UCLI_FAIL("DataLayer API changed in UE 5.7 — ListDataLayers is not currently supported")
+        .Hint("Use unreal_engine_call with UDataLayerEditorSubsystem directly to list data layers");
+}
+
+FString UUCLILevelLibrary::CreateLevelInstance(const FString& LevelPath, float X, float Y, float Z)
+{
+    FString SanitizedPath = UCLISanitizePath(LevelPath);
+    UWorld* World = GEditor ? GEditor->GetEditorWorldContext().World() : nullptr;
+    if (!World)
+    {
+        return UCLI_FAIL("No editor world available")
+            .Hint("Open a level first using OpenLevel or CreateNewLevel");
+    }
+
+    // Spawn a LevelInstance actor at the specified location
+    UEditorActorSubsystem* EditorActorSubsystem = GEditor->GetEditorSubsystem<UEditorActorSubsystem>();
+    if (!EditorActorSubsystem)
+    {
+        return UCLI_FAIL("EditorActorSubsystem not available");
+    }
+
+    // Find ALevelInstance class
+    UClass* LevelInstanceClass = FindObject<UClass>(nullptr, TEXT("/Script/Engine.LevelInstance"));
+    if (!LevelInstanceClass)
+    {
+        LevelInstanceClass = LoadClass<AActor>(nullptr, TEXT("/Script/Engine.LevelInstance"));
+    }
+    if (!LevelInstanceClass)
+    {
+        return UCLI_FAIL("ALevelInstance class not found")
+            .Hint("Level Instances require UE 5.0+. Ensure your project supports World Partition.");
+    }
+
+    FVector Location(X, Y, Z);
+    AActor* SpawnedActor = EditorActorSubsystem->SpawnActorFromClass(LevelInstanceClass, Location, FRotator::ZeroRotator);
+    if (!SpawnedActor)
+    {
+        return UCLI_FAIL("Failed to spawn LevelInstance actor at (%f, %f, %f)", X, Y, Z)
+            .Hint("Check that the level path is valid and the current world supports Level Instances");
+    }
+
+    // Set the WorldAsset property on the LevelInstance
+    FProperty* WorldAssetProp = LevelInstanceClass->FindPropertyByName(TEXT("WorldAsset"));
+    if (WorldAssetProp)
+    {
+        FSoftObjectPath SoftPath(SanitizedPath);
+        FSoftObjectPtr SoftPtr(SoftPath);
+        // Use property access to set the soft object pointer
+        if (FSoftObjectProperty* SoftProp = CastField<FSoftObjectProperty>(WorldAssetProp))
+        {
+            SoftProp->SetPropertyValue_InContainer(SpawnedActor, SoftPtr);
+        }
+    }
+
+    World->MarkPackageDirty();
+    UE_LOG(LogTemp, Log, TEXT("UCLIBridge: Created LevelInstance for '%s' at (%f, %f, %f)"), *SanitizedPath, X, Y, Z);
+    return UCLI_OK(SpawnedActor->GetPathName());
 }

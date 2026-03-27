@@ -8,6 +8,7 @@
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Animation/WidgetAnimation.h"
+#include "MovieScene.h"
 #include "Components/VerticalBox.h"
 #include "Components/HorizontalBox.h"
 #include "Components/Button.h"
@@ -43,6 +44,22 @@
 #include "Serialization/JsonSerializer.h"
 #include "Dom/JsonObject.h"
 #include "UCLIResponse.h"
+
+// Parse a color string in "R,G,B,A" or "R,G,B" format into FLinearColor
+static bool ParseColorString(const FString& ColorStr, FLinearColor& OutColor)
+{
+    TArray<FString> Parts;
+    ColorStr.ParseIntoArray(Parts, TEXT(","));
+    if (Parts.Num() < 3)
+    {
+        return false;
+    }
+    OutColor.R = FCString::Atof(*Parts[0].TrimStartAndEnd());
+    OutColor.G = FCString::Atof(*Parts[1].TrimStartAndEnd());
+    OutColor.B = FCString::Atof(*Parts[2].TrimStartAndEnd());
+    OutColor.A = Parts.Num() >= 4 ? FCString::Atof(*Parts[3].TrimStartAndEnd()) : 1.0f;
+    return true;
+}
 
 static UClass* ResolveWidgetClass(const FString& ClassName)
 {
@@ -549,7 +566,37 @@ bool UUCLIWidgetLibrary::SetWidgetAlignment(const FString& WidgetBPPath, const F
     return UCLI_BOOL_OK();
 }
 
-FString UUCLIWidgetLibrary::AddWidgetAnimation(const FString& WidgetBPPath, const FString& AnimationName)
+bool UUCLIWidgetLibrary::SetWidgetAnchors(const FString& WidgetBPPath, const FString& WidgetName, float MinX, float MinY, float MaxX, float MaxY)
+{
+    UWidgetBlueprint* WidgetBP = nullptr;
+    UWidget* Widget = FindWidgetInBP(WidgetBPPath, WidgetName, WidgetBP);
+    if (!WidgetBP || !WidgetBP->WidgetTree)
+    {
+        return UCLI_BOOL_FAIL("Could not load widget blueprint %s", *WidgetBPPath)
+            .Hint("Use FindAssets with ClassFilter=WidgetBlueprint to find valid widget blueprint paths");
+    }
+    if (!Widget)
+    {
+        return UCLI_BOOL_FAIL("Could not find widget %s in %s", *WidgetName, *WidgetBPPath)
+            .Hint("Use ListWidgets to see existing widgets in the blueprint");
+    }
+
+    UCanvasPanelSlot* CanvasSlot = Cast<UCanvasPanelSlot>(Widget->Slot);
+    if (!CanvasSlot)
+    {
+        return UCLI_BOOL_FAIL("Widget %s is not in a CanvasPanel", *WidgetName)
+            .Hint("SetWidgetAnchors only works for widgets inside a CanvasPanel. Use a CanvasPanel as the parent");
+    }
+
+    FAnchors Anchors;
+    Anchors.Minimum = FVector2D(MinX, MinY);
+    Anchors.Maximum = FVector2D(MaxX, MaxY);
+    CanvasSlot->SetAnchors(Anchors);
+    WidgetBP->MarkPackageDirty();
+    return UCLI_BOOL_OK();
+}
+
+FString UUCLIWidgetLibrary::AddWidgetAnimation(const FString& WidgetBPPath, const FString& AnimationName, float Duration)
 {
     UWidgetBlueprint* WidgetBP = LoadObject<UWidgetBlueprint>(nullptr, *WidgetBPPath);
     if (!WidgetBP)
@@ -563,14 +610,36 @@ FString UUCLIWidgetLibrary::AddWidgetAnimation(const FString& WidgetBPPath, cons
     {
         if (Anim && Anim->GetName() == AnimationName)
         {
-            UE_LOG(LogTemp, Warning, TEXT("UCLIBridge: Animation %s already exists"), *AnimationName);
             return UCLI_OK(Anim->GetName());
         }
     }
 
-    UE_LOG(LogTemp, Warning, TEXT("UCLIBridge: AddWidgetAnimation is not yet implemented for UE 5.7. Animation '%s' was not created."), *AnimationName);
-    return UCLI_FAIL("AddWidgetAnimation is not yet implemented for UE 5.7. Animation '%s' was not created", *AnimationName)
-        .Hint("Widget animations must currently be created in the UMG editor");
+    // Create new widget animation
+    UWidgetAnimation* NewAnim = NewObject<UWidgetAnimation>(WidgetBP, FName(*AnimationName), RF_Transactional);
+    if (!NewAnim)
+    {
+        return UCLI_FAIL("Failed to create widget animation %s", *AnimationName)
+            .Hint("Ensure the animation name is valid and unique");
+    }
+
+    // Initialize the movie scene with the specified duration
+    UMovieScene* MovieScene = NewObject<UMovieScene>(NewAnim, FName(*(AnimationName + TEXT("_MovieScene"))));
+    if (MovieScene)
+    {
+        FFrameRate TickResolution = MovieScene->GetTickResolution();
+        FFrameNumber EndFrame = (Duration * TickResolution).FloorToFrame();
+        MovieScene->SetPlaybackRange(FFrameNumber(0), EndFrame.Value);
+        NewAnim->MovieScene = MovieScene;
+
+        // Set a display label for the animation
+        MovieScene->SetDisplayRate(FFrameRate(30, 1));
+    }
+
+    WidgetBP->Animations.Add(NewAnim);
+    WidgetBP->MarkPackageDirty();
+    FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(WidgetBP);
+
+    return UCLI_OK(NewAnim->GetName());
 }
 
 bool UUCLIWidgetLibrary::SetTextBlockText(const FString& WidgetBPPath, const FString& WidgetName, const FString& Text)
@@ -663,7 +732,7 @@ bool UUCLIWidgetLibrary::SetImageBrush(const FString& WidgetBPPath, const FStrin
     return UCLI_BOOL_OK();
 }
 
-bool UUCLIWidgetLibrary::SetButtonStyle(const FString& WidgetBPPath, const FString& WidgetName, float NormalR, float NormalG, float NormalB, float HoveredR, float HoveredG, float HoveredB)
+bool UUCLIWidgetLibrary::SetButtonStyle(const FString& WidgetBPPath, const FString& WidgetName, const FString& NormalTint, const FString& HoveredTint, const FString& PressedTint)
 {
     UWidgetBlueprint* WidgetBP = nullptr;
     UWidget* Widget = FindWidgetInBP(WidgetBPPath, WidgetName, WidgetBP);
@@ -685,9 +754,27 @@ bool UUCLIWidgetLibrary::SetButtonStyle(const FString& WidgetBPPath, const FStri
             .Hint("Use AddWidget with WidgetClassName=Button to create a Button widget first");
     }
 
+    FLinearColor NormalColor, HoveredColor, PressedColor;
+    if (!ParseColorString(NormalTint, NormalColor))
+    {
+        return UCLI_BOOL_FAIL("Invalid normalTint format '%s'", *NormalTint)
+            .Hint("Use 'R,G,B,A' format, e.g. '0.2,0.3,0.8,1.0'");
+    }
+    if (!ParseColorString(HoveredTint, HoveredColor))
+    {
+        return UCLI_BOOL_FAIL("Invalid hoveredTint format '%s'", *HoveredTint)
+            .Hint("Use 'R,G,B,A' format, e.g. '0.3,0.4,0.9,1.0'");
+    }
+    if (!ParseColorString(PressedTint, PressedColor))
+    {
+        return UCLI_BOOL_FAIL("Invalid pressedTint format '%s'", *PressedTint)
+            .Hint("Use 'R,G,B,A' format, e.g. '0.1,0.2,0.6,1.0'");
+    }
+
     FButtonStyle Style = Button->GetStyle();
-    Style.Normal.TintColor = FSlateColor(FLinearColor(NormalR, NormalG, NormalB, 1.0f));
-    Style.Hovered.TintColor = FSlateColor(FLinearColor(HoveredR, HoveredG, HoveredB, 1.0f));
+    Style.Normal.TintColor = FSlateColor(NormalColor);
+    Style.Hovered.TintColor = FSlateColor(HoveredColor);
+    Style.Pressed.TintColor = FSlateColor(PressedColor);
     Button->SetStyle(Style);
     WidgetBP->MarkPackageDirty();
     return UCLI_BOOL_OK();
@@ -712,6 +799,60 @@ FString UUCLIWidgetLibrary::ListWidgets(const FString& WidgetBPPath)
     });
 
     return UCLI_OK(FString::Join(WidgetNames, TEXT(",")));
+}
+
+bool UUCLIWidgetLibrary::SetWidgetZOrder(const FString& WidgetBPPath, const FString& WidgetName, int32 ZOrder)
+{
+    UWidgetBlueprint* WidgetBP = nullptr;
+    UWidget* Widget = FindWidgetInBP(WidgetBPPath, WidgetName, WidgetBP);
+    if (!WidgetBP || !WidgetBP->WidgetTree)
+    {
+        return UCLI_BOOL_FAIL("Could not load widget blueprint %s", *WidgetBPPath)
+            .Hint("Use FindAssets with ClassFilter=WidgetBlueprint to find valid widget blueprint paths");
+    }
+    if (!Widget)
+    {
+        return UCLI_BOOL_FAIL("Could not find widget %s in %s", *WidgetName, *WidgetBPPath)
+            .Hint("Use ListWidgets to see existing widgets in the blueprint");
+    }
+
+    UCanvasPanelSlot* CanvasSlot = Cast<UCanvasPanelSlot>(Widget->Slot);
+    if (!CanvasSlot)
+    {
+        return UCLI_BOOL_FAIL("Widget %s is not in a CanvasPanel", *WidgetName)
+            .Hint("SetWidgetZOrder only works for widgets inside a CanvasPanel. Use a CanvasPanel as the parent");
+    }
+
+    CanvasSlot->SetZOrder(ZOrder);
+    WidgetBP->MarkPackageDirty();
+    return UCLI_BOOL_OK();
+}
+
+bool UUCLIWidgetLibrary::SetProgressBarPercent(const FString& WidgetBPPath, const FString& WidgetName, float Percent)
+{
+    UWidgetBlueprint* WidgetBP = nullptr;
+    UWidget* Widget = FindWidgetInBP(WidgetBPPath, WidgetName, WidgetBP);
+    if (!WidgetBP || !WidgetBP->WidgetTree)
+    {
+        return UCLI_BOOL_FAIL("Could not load widget blueprint %s", *WidgetBPPath)
+            .Hint("Use FindAssets with ClassFilter=WidgetBlueprint to find valid widget blueprint paths");
+    }
+    if (!Widget)
+    {
+        return UCLI_BOOL_FAIL("Could not find widget %s in %s", *WidgetName, *WidgetBPPath)
+            .Hint("Use ListWidgets to see existing widgets in the blueprint");
+    }
+
+    UProgressBar* PBar = Cast<UProgressBar>(Widget);
+    if (!PBar)
+    {
+        return UCLI_BOOL_FAIL("Widget %s is not a ProgressBar", *WidgetName)
+            .Hint("Use AddWidget with WidgetClassName=ProgressBar to create a ProgressBar widget first");
+    }
+
+    PBar->SetPercent(FMath::Clamp(Percent, 0.0f, 1.0f));
+    WidgetBP->MarkPackageDirty();
+    return UCLI_BOOL_OK();
 }
 
 bool UUCLIWidgetLibrary::MoveWidgetToIndex(const FString& WidgetBPPath, const FString& WidgetName, int32 NewIndex)

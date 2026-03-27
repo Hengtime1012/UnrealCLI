@@ -45,6 +45,8 @@ export interface Recipe {
   steps: RecipeStep[];
   /** What to return to the caller */
   outputs?: Record<string, string>; // key → $stepN.field
+  /** If true (default), wrap execution in a UE transaction for undo support */
+  transactional?: boolean;
 }
 
 export interface RecipeResult {
@@ -149,6 +151,12 @@ export async function executeRecipe(
 
   const stepData = new Map<string, Record<string, unknown>>();
   const stepResults: StepResult[] = [];
+  const useTransaction = recipe.transactional !== false;
+
+  // Begin transaction for undo support
+  if (useTransaction && domainPaths.health) {
+    await ueCall(domainPaths.health, "BeginTransaction", { Description: `Recipe: ${recipe.name}` }).catch(() => {});
+  }
 
   for (let i = 0; i < recipe.steps.length; i++) {
     const step = recipe.steps[i];
@@ -183,20 +191,38 @@ export async function executeRecipe(
 
           result = await ueCall(objectPath, spec.functionName, remoteParams);
 
-          // Check for silent failures on asset creation
-          if (result.success && spec.returns === "assetPath") {
+          // Unwrap structured envelope if ReturnValue is a JSON string like {"ok":true,"value":"..."}
+          if (result.success) {
             const raw = result.data as Record<string, unknown>;
-            const rv = raw?.ReturnValue;
-            if (!rv || rv === "") {
-              result = { success: false, data: raw, error: `Returned empty asset path — creation failed. Check that all input paths are valid.` };
-            } else {
-              returnedAssetPath = String(rv);
+            let rv = raw?.ReturnValue;
+
+            // Unwrap structured envelope from C++ bridge
+            if (typeof rv === "string") {
+              try {
+                const parsed = JSON.parse(rv);
+                if (parsed && typeof parsed === "object" && typeof parsed.ok === "boolean") {
+                  if (parsed.ok === false) {
+                    result = { success: false, data: raw, error: parsed.error || "Command failed" };
+                    break;
+                  }
+                  rv = parsed.value;
+                }
+              } catch { /* not JSON, use raw value */ }
             }
-          }
-          if (result.success && spec.returns === "bool") {
-            const raw = result.data as Record<string, unknown>;
-            if (raw?.ReturnValue === false) {
-              result = { success: false, data: raw, error: `Command returned false — operation failed.` };
+
+            // Check for silent failures on asset creation
+            if (spec.returns === "assetPath") {
+              if (!rv || rv === "") {
+                result = { success: false, data: raw, error: `Returned empty asset path — creation failed. Check that all input paths are valid.` };
+              } else {
+                returnedAssetPath = String(rv);
+              }
+            }
+            // Check for bool failures
+            if (spec.returns === "bool") {
+              if (rv === false || rv === "false") {
+                result = { success: false, data: raw, error: `Command returned false — operation failed.` };
+              }
             }
           }
           break;
@@ -235,12 +261,22 @@ export async function executeRecipe(
     const raw = result.data as Record<string, unknown> | null;
     const stepOutput: Record<string, unknown> = {};
     if (raw) {
-      if (raw.ReturnValue !== undefined) {
-        stepOutput.returnValue = raw.ReturnValue;
+      let rv = raw.ReturnValue;
+      // Unwrap structured envelope for stepData storage
+      if (typeof rv === "string") {
+        try {
+          const parsed = JSON.parse(rv);
+          if (parsed && typeof parsed === "object" && typeof parsed.ok === "boolean" && parsed.ok) {
+            rv = parsed.value;
+          }
+        } catch { /* not JSON */ }
+      }
+      if (rv !== undefined) {
+        stepOutput.returnValue = rv;
         // Common aliases
         if (returnedAssetPath) stepOutput.assetPath = returnedAssetPath;
-        if (typeof raw.ReturnValue === "string" && raw.ReturnValue.length > 0) {
-          stepOutput.id = raw.ReturnValue; // GUID or path
+        if (typeof rv === "string" && rv.length > 0) {
+          stepOutput.id = rv; // GUID or path
         }
       }
       stepOutput.raw = raw;
@@ -277,6 +313,11 @@ export async function executeRecipe(
     stepResults.push(stepResult);
 
     if (!stepResult.success && !step.optional) {
+      // Cancel transaction on failure (undo all changes)
+      if (useTransaction && domainPaths.health) {
+        await ueCall(domainPaths.health, "EndTransaction", { bCancel: true }).catch(() => {});
+      }
+
       // Build output map even on failure (partial results)
       const outputs = recipe.outputs ? resolveOutputs(recipe.outputs, inputs, stepData) : undefined;
       return {
@@ -289,6 +330,11 @@ export async function executeRecipe(
         error: `Step ${i} "${step.label}" failed: ${stepResult.error}`,
       };
     }
+  }
+
+  // Commit transaction on success
+  if (useTransaction && domainPaths.health) {
+    await ueCall(domainPaths.health, "EndTransaction", { bCancel: false }).catch(() => {});
   }
 
   const outputs = recipe.outputs ? resolveOutputs(recipe.outputs, inputs, stepData) : undefined;
