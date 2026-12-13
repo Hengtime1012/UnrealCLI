@@ -322,12 +322,15 @@ media/                              scripts that draw the film, the cards and th
 The project began as a C++ bridge for UE 5.7; that code is at the git tag `v0.2.0`, and
 [docs/legacy-coverage.md](docs/legacy-coverage.md) compares its commands with the engine's own
 tools. More: [architecture](docs/architecture.md), [benchmarks](docs/benchmarks.md),
-[evals](evals/README.md), [related work](docs/related-work.md), [contributing](CONTRIBUTING.md),
+[evals](evals/README.md), [related work](docs/related-work.md), [development notes](CONTRIBUTING.md),
 [security](SECURITY.md).
 
 ## License
 
 MIT for the original work in this repository: see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+UnrealCLI is open source under the MIT License (anyone is welcome to read, use, modify, or fork
+it), but this repository does not accept external pull requests, issues, or contributions;
+external pull requests are closed automatically (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 UnrealCLI is an independent project, not affiliated with or endorsed by Epic Games; you need your
 own Unreal Engine license. No engine code, tool descriptions or content are included: the tool
 catalog and the project index are built on your machine from your own engine install and must not

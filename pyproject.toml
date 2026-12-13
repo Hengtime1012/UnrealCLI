@@ -36,7 +36,6 @@ anthropic = ["anthropic"]
 [project.urls]
 Homepage = "https://github.com/Hengtime1012/UnrealCLI"
 Documentation = "https://github.com/Hengtime1012/UnrealCLI#readme"
-Issues = "https://github.com/Hengtime1012/UnrealCLI/issues"
 Changelog = "https://github.com/Hengtime1012/UnrealCLI/blob/main/CHANGELOG.md"
 
 [project.scripts]

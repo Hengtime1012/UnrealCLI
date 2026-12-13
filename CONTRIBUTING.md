@@ -1,11 +1,12 @@
-# Contributing
+# Contributing and development notes
 
-Thanks for helping. UnrealCLI is a small research project, and the bar for a change is
-that it is correct, tested and honest about what it measured. The rules below are the
-ones that are easy to break by accident.
+UnrealCLI is open source under the [MIT License](LICENSE): anyone is welcome to read, use,
+modify, or fork the code. **However, this repository does not accept external pull requests,
+issues, or contributions; external pull requests are closed automatically.**
 
-By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Report security
-problems privately, as [SECURITY.md](SECURITY.md) explains, never in a public issue.
+The notes below document local setup, CI checks, repository layout, rules, and benchmarking
+for anyone reproducing results or maintaining a fork. Report security problems privately, as
+[SECURITY.md](SECURITY.md) explains.
 
 ## Setup
 
@@ -29,7 +30,7 @@ of plugin files it carries is in `pyproject.toml`, and a test checks it.
 
 ## What CI checks
 
-Every push to `main` and every pull request runs `.github/workflows/ci.yml`:
+Every push to `main` (and manual `workflow_dispatch`) runs `.github/workflows/ci.yml`:
 
 - the unit tests and doctests on Ubuntu and Windows, with Python 3.11, 3.12, 3.13 and 3.14;
 - `ruff check .`, with the settings in `pyproject.toml`;
@@ -95,7 +96,7 @@ evals/results/                      result files; docs/benchmarks.md is generate
 evals/legacy/                       the old bridge's command registry and the reviewed coverage table
 docs/                               architecture, benchmarks and its figures, guides, related work
 media/                              scripts that draw the film, the cards and the write-up from result files
-.github/                            CI, issue forms and the pull request checklist
+.github/                            CI, auto-close workflow and the pull request notice
 ```
 
 The package lives inside the plugin so the editor and the command line import the same
@@ -130,8 +131,8 @@ add a unit test on the fixture catalog that shows the behavior without the real 
 
 **A change to the rules or the vocabulary means regenerating every result file.** Each
 routing and cost result records hashes of the code and the vocabulary that produced it,
-and the held-out pilot result those of the code it ran. If you cannot regenerate them (it
-needs a UE 5.9 install, and the pilot costs API usage), say so in the pull request.
+and the held-out pilot result those of the code it ran. Regenerating them needs a UE 5.9
+install, and the pilot costs API usage.
 
 **No number by hand.** Numbers in the README and the docs come from
 `ucli bench report --out docs/benchmarks.md --readme README.md --figures docs/figures --name-held-out-tasks`,
@@ -207,14 +208,6 @@ named `plugin0`. `ucli bench pilot templates --earlier-plugin-dir <an older plug
 builds it next to the other templates: a project whose `.uproject` points at the earlier
 plugin and whose `Config/DefaultGame.ini` holds the project instruction of that time. The
 earlier copy the held-out run used is not in this repository's history yet.
-
-## Pull requests
-
-Keep a pull request to one change, and fill in the checklist in the template; it repeats
-the rules above. Add a line under "Unreleased" in `CHANGELOG.md` for anything a user
-would notice. Bug reports and feature requests go through the issue forms, which ask for
-`ucli --version`, the engine version and changelist, the operating system and the output
-of `ucli doctor`.
 
 ## History
 

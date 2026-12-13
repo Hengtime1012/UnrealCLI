@@ -1,0 +1,42 @@
+name: close-prs
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close-external-pr:
+    name: close external pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Close external pull request
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const author = (context.payload.pull_request?.user?.login || '').toLowerCase();
+            const owner = (context.repo.owner || '').toLowerCase();
+            if (owner && author === owner) {
+              core.info(`Pull request opened by repository owner (${context.repo.owner}); leaving open.`);
+              return;
+            }
+            const { owner: repoOwner, repo } = context.repo;
+            const pullNumber = context.payload.pull_request.number;
+            await github.rest.issues.createComment({
+              owner: repoOwner,
+              repo,
+              issue_number: pullNumber,
+              body:
+                'Thanks for your interest in UnrealCLI. This repository is open source under the MIT License, ' +
+                'but does not accept external pull requests or contributions. You are welcome to use or fork ' +
+                'the code under the MIT License.',
+            });
+            await github.rest.pulls.update({
+              owner: repoOwner,
+              repo,
+              pull_number: pullNumber,
+              state: 'closed',
+            });
