@@ -476,7 +476,7 @@ def section(result: dict[str, Any] | None, single: dict[str, Any] | None = None,
         lines += figure or []
         lines += ["What it had cost by then, at list prices:", ""] + by_length_table(result, "cost") + [""]
     lines += [
-        f"**Request by request.** Tokens one request added to the context, by its place in the session, with its tool calls (mean over the requests at that place"
+        "**Request by request.** Tokens one request added to the context, by its place in the session, with its tool calls (mean over the requests at that place"
         + (f"; a session has {count} requests" if count else "")
         + "). What a setup adds up front counts in the first request:",
         "",
