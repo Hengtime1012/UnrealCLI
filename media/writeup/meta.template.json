@@ -3,7 +3,7 @@
   "title": "UnrealCLI: what it costs an AI agent to find the right tools among Unreal's {{C.tools}}",
   "dek": "The Unreal Engine 5.9 Preview exposes {{C.tools}} editor tools to AI agents, and in my runs with its own tool search, {{T.stock.read_discovery_share}} of what an agent got back from tools per task was the catalog, not the project. I built a router that reads the request first and hands the agent a short list of candidate tools: on labeled requests it only tied a simple baseline, and on {{T.tasks}} held-out tasks, one per fresh session, its gateway cut the context a task adds by {{T.gateway.vs.tokens_cut}} on average against Unreal's tool search ({{T.arms}} setups, {{T.trials}} graded agent trials in all). Over one session of {{L.size_word}} tasks, the saving was {{L.gateway.vs.tokens_cut}}.",
   "publishedAt": "2026-12-02",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-13",
   "published": false,
   "position": 1,
   "github": "https://github.com/Hengtime1012/UnrealCLI",
