@@ -1,0 +1,30 @@
+{
+  "id": "t2-sm-ramp-collision",
+  "category": "static-mesh",
+  "request": "Make the SM_Ramp static mesh use its complex collision as simple collision.",
+  "notes": "Likely tools: EditorToolset.StaticMeshToolset.SetCollisionComplexity (perhaps EditorToolset.StaticMeshToolset.GetCollisionComplexity or EditorToolset.AssetToolset.FindAssets first). Easy to discover, since the request names the mesh setting directly; the risk is picking the inverse option, which is what the wrong solution does.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.StaticMeshToolset",
+        "tool": "SetCollisionComplexity",
+        "arguments": {
+          "mesh": {"refPath": "/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp"},
+          "complexity": "CTF_UseComplexAsSimple"
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.StaticMeshToolset",
+        "tool": "SetCollisionComplexity",
+        "arguments": {
+          "mesh": {"refPath": "/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp"},
+          "complexity": "CTF_UseSimpleAsComplex"
+        }
+      }
+    ]
+  }
+}

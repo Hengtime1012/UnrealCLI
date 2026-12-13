@@ -1,0 +1,17 @@
+{
+  "id": "t5-lumen-tracing-mode",
+  "category": "knowledge",
+  "request": "Which Software Ray Tracing Mode is Lumen set to in this project's rendering settings?",
+  "notes": "Likely tools: ConfigSettingsToolset.ConfigSettingsToolset.SearchSettings and GetSectionPropertyValues, or ConsoleToolset.ConsoleToolset.SearchCVars and GetCVarValue for the bound console variable. Moderately hard to discover: the request names a settings label, not a section or a console variable, and the project overrides the engine default. The wrong answer gives the engine default.",
+  "reference": {
+    "calls": [
+      {"toolset": "ConfigSettingsToolset.ConfigSettingsToolset", "tool": "SearchSettings", "arguments": {"query": "software ray tracing mode"}},
+      {"toolset": "ConfigSettingsToolset.ConfigSettingsToolset", "tool": "GetSectionPropertyValues", "arguments": {"containerName": "Project", "categoryName": "Engine", "sectionName": "Rendering", "propertyNames": ["LumenSoftwareTracingMode"]}},
+      {"toolset": "ConsoleToolset.ConsoleToolset", "tool": "GetCVarValue", "arguments": {"name": "r.Lumen.TraceMeshSDFs"}}
+    ],
+    "answer": "Global Tracing (LumenSoftwareTracingMode = GlobalTracing, so r.Lumen.TraceMeshSDFs is 0), not Detail Tracing."
+  },
+  "wrong": {
+    "answer": "Detail Tracing, the engine default, so Lumen traces the mesh distance fields."
+  }
+}

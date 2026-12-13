@@ -1,0 +1,30 @@
+{
+  "id": "t3-ramp-attach",
+  "category": "level",
+  "request": "Attach SM_Ramp11 to SM_Cube13 so the ramp moves together with the block, without moving either of them.",
+  "notes": "Likely tools: EditorToolset.LevelToolset.FindActors, EditorToolset.ActorToolset.GetRootComponent, EditorToolset.ActorToolset.SetParentComponent, EditorToolset.ActorToolset.GetActorTransform. The request says attach while the tool speaks of parent components, and the direction is easy to flip; the wrong solution attaches the block to the ramp instead.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.ActorToolset",
+        "tool": "SetParentComponent",
+        "arguments": {
+          "component": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961929694.StaticMeshComponent0"},
+          "parent": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961940705.StaticMeshComponent0"}
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.ActorToolset",
+        "tool": "SetParentComponent",
+        "arguments": {
+          "component": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961940705.StaticMeshComponent0"},
+          "parent": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961929694.StaticMeshComponent0"}
+        }
+      }
+    ]
+  }
+}

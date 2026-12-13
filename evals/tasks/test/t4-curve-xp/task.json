@@ -1,0 +1,8 @@
+{
+  "id": "t4-curve-xp",
+  "category": "curve-table",
+  "request": "How much XP does a level 10 enemy give according to the CT_EnemyScaling curve table?",
+  "reference": {"answer": "A level 10 enemy gives 340 XP (XPReward row of CT_EnemyScaling)."},
+  "wrong": {"answer": "A level 10 enemy gives 120 XP."},
+  "notes": "Read-only question; setup.py builds and saves the curve table. Likely tools: EditorToolset.AssetToolset.FindAssets (or Exists), EditorToolset.CurveTableToolset.ListRows and GetKeys; a Python run could use DataTableFunctionLibrary.evaluate_curve_table_row instead. Easy to discover once the asset type is known; the agent has to pick the XP row out of three and read the key at level 10. The check evaluates the row live, ignores the level number in the answer, accepts the right value anywhere unless other candidate values come before it, and fails if the table was edited."
+}

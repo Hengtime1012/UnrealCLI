@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="445" viewBox="0 0 800 445" role="img" aria-labelledby="ucli-a573328f8d-title ucli-a573328f8d-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="ucli-a573328f8d-title">Pack size against pack hit, fresh requests from new authors</title>
+<desc id="ucli-a573328f8d-desc">66 scored requests. Up and to the left is better; whiskers: 95% bootstrap intervals. UnrealCLI router: Mean pack size (characters) 3,427, Pack hit: a correct first tool is in the pack 60.6% (48.5% to 72.7%); BM25 + generic tools: Mean pack size (characters) 9,912, Pack hit: a correct first tool is in the pack 57.6% (47.0% to 69.7%); BM25 (text only): Mean pack size (characters) 3,155, Pack hit: a correct first tool is in the pack 21.2% (10.6% to 31.8%); Generic tools only: Mean pack size (characters) 7,367, Pack hit: a correct first tool is in the pack 43.9% (33.3% to 56.1%).</desc>
+<line x1="62.38" y1="365.5" x2="632.82" y2="365.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.38" y1="301.5" x2="632.82" y2="301.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.38" y1="237.5" x2="632.82" y2="237.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.38" y1="173.5" x2="632.82" y2="173.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.38" y1="109.5" x2="632.82" y2="109.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.5" y1="109.4" x2="62.5" y2="365.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="204.5" y1="109.4" x2="204.5" y2="365.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="347.5" y1="109.4" x2="347.5" y2="365.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="490.5" y1="109.4" x2="490.5" y2="365.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="632.5" y1="109.4" x2="632.5" y2="365.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.38" y1="365.5" x2="632.82" y2="365.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.9"/>
+<line x1="62.5" y1="109.4" x2="62.5" y2="365.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.9"/>
+<text x="54.38" y="369.35" font-size="11" fill="#78797d" text-anchor="end">0%</text>
+<text x="54.38" y="305.33" font-size="11" fill="#78797d" text-anchor="end">25%</text>
+<text x="54.38" y="241.3" font-size="11" fill="#78797d" text-anchor="end">50%</text>
+<text x="54.38" y="177.27" font-size="11" fill="#78797d" text-anchor="end">75%</text>
+<text x="54.38" y="113.25" font-size="11" fill="#78797d" text-anchor="end">100%</text>
+<text x="62.38" y="380.5" font-size="11" fill="#78797d" text-anchor="middle">0</text>
+<text x="204.99" y="380.5" font-size="11" fill="#78797d" text-anchor="middle">2,500</text>
+<text x="347.6" y="380.5" font-size="11" fill="#78797d" text-anchor="middle">5,000</text>
+<text x="490.21" y="380.5" font-size="11" fill="#78797d" text-anchor="middle">7,500</text>
+<text x="632.82" y="380.5" font-size="11" fill="#78797d" text-anchor="middle">10,000</text>
+<text x="24" y="92.03" font-size="11.5" fill="#78797d">Pack hit: a correct first tool is in the pack</text>
+<text x="347.6" y="400.5" font-size="11.5" fill="#78797d" text-anchor="middle">Mean pack size (characters)</text>
+<line x1="257.87" y1="179.24" x2="257.87" y2="241.34" stroke="#78797d" stroke-width="1.5"/>
+<line x1="252.87" y1="179.24" x2="262.87" y2="179.24" stroke="#78797d" stroke-width="1.5"/>
+<line x1="252.87" y1="241.34" x2="262.87" y2="241.34" stroke="#78797d" stroke-width="1.5"/>
+<line x1="627.8" y1="187" x2="627.8" y2="245.21" stroke="#78797d" stroke-width="1.5"/>
+<line x1="622.8" y1="187" x2="632.8" y2="187" stroke="#78797d" stroke-width="1.5"/>
+<line x1="622.8" y1="245.21" x2="632.8" y2="245.21" stroke="#78797d" stroke-width="1.5"/>
+<line x1="242.35" y1="284.01" x2="242.35" y2="338.33" stroke="#78797d" stroke-width="1.5"/>
+<line x1="237.35" y1="284.01" x2="247.35" y2="284.01" stroke="#78797d" stroke-width="1.5"/>
+<line x1="237.35" y1="338.33" x2="247.35" y2="338.33" stroke="#78797d" stroke-width="1.5"/>
+<line x1="482.62" y1="221.93" x2="482.62" y2="280.14" stroke="#78797d" stroke-width="1.5"/>
+<line x1="477.62" y1="221.93" x2="487.62" y2="221.93" stroke="#78797d" stroke-width="1.5"/>
+<line x1="477.62" y1="280.14" x2="487.62" y2="280.14" stroke="#78797d" stroke-width="1.5"/>
+<circle cx="257.87" cy="210.28" r="6" fill="#1a86d4"/>
+<circle cx="627.8" cy="218.04" r="6" fill="#8b949e"/>
+<circle cx="242.35" cy="311.18" r="6" fill="#8b949e"/>
+<circle cx="482.62" cy="252.97" r="6" fill="#8b949e"/>
+<text x="269.87" y="214.65" font-size="12.5" fill="#78797d" font-weight="bold">UnrealCLI router</text>
+<text x="639.8" y="222.41" font-size="12.5" fill="#78797d">BM25 + generic tools</text>
+<text x="254.35" y="315.56" font-size="12.5" fill="#78797d">BM25 (text only)</text>
+<text x="494.62" y="257.34" font-size="12.5" fill="#78797d">Generic tools only</text>
+<text x="24" y="39" font-size="20" fill="#78797d" font-weight="bold">Pack size against pack hit, fresh requests from new authors</text>
+<text x="24" y="61.4" font-size="14" fill="#78797d">66 scored requests. Up and to the left is better; whiskers: 95% bootstrap intervals.</text>
+<text x="24" y="433" font-size="11.5" fill="#78797d">Source: evals/results/routing_fresh.json</text>
+</svg>

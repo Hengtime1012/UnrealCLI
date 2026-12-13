@@ -1,0 +1,30 @@
+{
+  "id": "world-hide-cube-in-game",
+  "category": "level",
+  "request": "Make SM_Cube7 invisible during gameplay, but keep it visible in the editor.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {
+          "instance": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961926690"},
+          "values": "{\"bHidden\": true}"
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.LevelToolset",
+        "tool": "SetActorHidden",
+        "arguments": {
+          "actor": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961926690"},
+          "bHidden": true
+        }
+      }
+    ]
+  },
+  "notes": "Single edit. Likely tools: EditorToolset.LevelToolset.FindActors, EditorToolset.ObjectToolset.ListProperties, EditorToolset.ObjectToolset.SetProperties (bHidden on the actor, or bHiddenInGame on its StaticMeshComponent; both pass). Hard to discover because EditorToolset.LevelToolset.SetActorHidden reads like the answer but only toggles the editor-only outliner visibility, while the real change is a generic property edit; the wrong solution is exactly that toggle."
+}

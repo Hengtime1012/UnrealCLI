@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="853" viewBox="0 0 800 853" role="img" aria-labelledby="ucli-961e079236-title ucli-961e079236-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="ucli-961e079236-title">Difference from Unreal tool search, task by task</title>
+<desc id="ucli-961e079236-desc">Mean of per-task differences over 9 tasks (dev split, run devafter), with 95% bootstrap intervals. Zero means no difference. Tool calls per trial: UnrealCLI route call −14.7 (−26.7 to −7.0), UnrealCLI prompt hook −15.6 (−28.8 to −6.4), UnrealCLI gateway −11.9 (−25.9 to −2.9); Agent turns per trial: UnrealCLI route call −5.0 (−6.3 to −3.8), UnrealCLI prompt hook −7.0 (−8.9 to −5.2), UnrealCLI gateway −3.9 (−5.8 to −2.2); Context the task added (tokens): UnrealCLI route call −21,439 (−30,864 to −14,971), UnrealCLI prompt hook −22,068 (−32,832 to −14,995), UnrealCLI gateway −23,855 (−34,520 to −16,561); Pass rate (percentage points): UnrealCLI route call 0.0 pts (0.0 to 0.0), UnrealCLI prompt hook 0.0 pts (0.0 to 0.0), UnrealCLI gateway 0.0 pts (0.0 to 0.0).</desc>
+<text x="24" y="93.12" font-size="13.5" fill="#78797d" font-weight="bold">Tool calls per trial</text>
+<line x1="181.5" y1="107" x2="181.5" y2="227.12" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="335.5" y1="107" x2="335.5" y2="227.12" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="490.5" y1="107" x2="490.5" y2="227.12" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="644.5" y1="107" x2="644.5" y2="227.12" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<text x="181.13" y="242.12" font-size="11" fill="#78797d" text-anchor="middle">−30</text>
+<text x="335.62" y="242.12" font-size="11" fill="#78797d" text-anchor="middle">−20</text>
+<text x="490.1" y="242.12" font-size="11" fill="#78797d" text-anchor="middle">−10</text>
+<text x="644.59" y="242.12" font-size="11" fill="#78797d" text-anchor="middle">0</text>
+<line x1="644.5" y1="107" x2="644.5" y2="227.12" stroke="#8b949e" stroke-width="1" stroke-opacity="0.9"/>
+<text x="169.13" y="131.57" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI route call</text>
+<path d="M644.59 115.02H422.01A4 4 0 0 0 418.01 119.02V135.02A4 4 0 0 0 422.01 139.02H644.59Z" fill="#1a86d4"/>
+<line x1="232.63" y1="127.02" x2="418.01" y2="127.02" stroke="#78797d" stroke-width="1.5"/>
+<line x1="418.01" y1="127.02" x2="536.45" y2="127.02" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="232.63" y1="116.94" x2="232.63" y2="137.1" stroke="#78797d" stroke-width="1.5"/>
+<line x1="536.45" y1="116.94" x2="536.45" y2="137.1" stroke="#0b0b0b" stroke-width="1.5"/>
+<text x="776" y="131.22" font-size="12" fill="#78797d" text-anchor="end">−14.7 (−26.7 to −7.0)</text>
+<text x="169.13" y="171.61" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI prompt hook</text>
+<path d="M644.59 155.06H408.28A4 4 0 0 0 404.28 159.06V175.06A4 4 0 0 0 408.28 179.06H644.59Z" fill="#c27a00"/>
+<line x1="200.01" y1="167.06" x2="404.28" y2="167.06" stroke="#78797d" stroke-width="1.5"/>
+<line x1="404.28" y1="167.06" x2="545.03" y2="167.06" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="200.01" y1="156.98" x2="200.01" y2="177.14" stroke="#78797d" stroke-width="1.5"/>
+<line x1="545.03" y1="156.98" x2="545.03" y2="177.14" stroke="#0b0b0b" stroke-width="1.5"/>
+<text x="776" y="171.26" font-size="12" fill="#78797d" text-anchor="end">−15.6 (−28.8 to −6.4)</text>
+<text x="169.13" y="211.65" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI gateway</text>
+<path d="M644.59 195.1H464.92A4 4 0 0 0 460.92 199.1V215.1A4 4 0 0 0 464.92 219.1H644.59Z" fill="#d4497f"/>
+<line x1="244.64" y1="207.1" x2="460.92" y2="207.1" stroke="#78797d" stroke-width="1.5"/>
+<line x1="460.92" y1="207.1" x2="599.96" y2="207.1" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="244.64" y1="197.02" x2="244.64" y2="217.18" stroke="#78797d" stroke-width="1.5"/>
+<line x1="599.96" y1="197.02" x2="599.96" y2="217.18" stroke="#0b0b0b" stroke-width="1.5"/>
+<text x="776" y="211.3" font-size="12" fill="#78797d" text-anchor="end">−11.9 (−25.9 to −2.9)</text>
+<text x="24" y="281.25" font-size="13.5" fill="#78797d" font-weight="bold">Agent turns per trial</text>
+<line x1="181.5" y1="295.12" x2="181.5" y2="415.25" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="300.5" y1="295.12" x2="300.5" y2="415.25" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="420.5" y1="295.12" x2="420.5" y2="415.25" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="539.5" y1="295.12" x2="539.5" y2="415.25" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="659.5" y1="295.12" x2="659.5" y2="415.25" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<text x="181.13" y="430.25" font-size="11" fill="#78797d" text-anchor="middle">−10.0</text>
+<text x="300.6" y="430.25" font-size="11" fill="#78797d" text-anchor="middle">−7.5</text>
+<text x="420.07" y="430.25" font-size="11" fill="#78797d" text-anchor="middle">−5.0</text>
+<text x="539.53" y="430.25" font-size="11" fill="#78797d" text-anchor="middle">−2.5</text>
+<text x="659" y="430.25" font-size="11" fill="#78797d" text-anchor="middle">0.0</text>
+<line x1="659.5" y1="295.12" x2="659.5" y2="415.25" stroke="#8b949e" stroke-width="1" stroke-opacity="0.9"/>
+<text x="169.13" y="319.7" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI route call</text>
+<path d="M659 303.15H424.07A4 4 0 0 0 420.07 307.15V323.15A4 4 0 0 0 424.07 327.15H659Z" fill="#1a86d4"/>
+<line x1="356.35" y1="315.15" x2="420.07" y2="315.15" stroke="#78797d" stroke-width="1.5"/>
+<line x1="420.07" y1="315.15" x2="478.47" y2="315.15" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="356.35" y1="305.07" x2="356.35" y2="325.23" stroke="#78797d" stroke-width="1.5"/>
+<line x1="478.47" y1="305.07" x2="478.47" y2="325.23" stroke="#0b0b0b" stroke-width="1.5"/>
+<text x="776" y="319.35" font-size="12" fill="#78797d" text-anchor="end">−5.0 (−6.3 to −3.8)</text>
+<text x="169.13" y="359.74" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI prompt hook</text>
+<path d="M659 343.19H328.49A4 4 0 0 0 324.49 347.19V363.19A4 4 0 0 0 328.49 367.19H659Z" fill="#c27a00"/>
+<line x1="234.23" y1="355.19" x2="324.49" y2="355.19" stroke="#78797d" stroke-width="1.5"/>
+<line x1="324.49" y1="355.19" x2="409.45" y2="355.19" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="234.23" y1="345.11" x2="234.23" y2="365.27" stroke="#78797d" stroke-width="1.5"/>
+<line x1="409.45" y1="345.11" x2="409.45" y2="365.27" stroke="#0b0b0b" stroke-width="1.5"/>
+<text x="776" y="359.39" font-size="12" fill="#78797d" text-anchor="end">−7.0 (−8.9 to −5.2)</text>
+<text x="169.13" y="399.78" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI gateway</text>
+<path d="M659 383.23H477.16A4 4 0 0 0 473.16 387.23V403.23A4 4 0 0 0 477.16 407.23H659Z" fill="#d4497f"/>
+<line x1="382.9" y1="395.23" x2="473.16" y2="395.23" stroke="#78797d" stroke-width="1.5"/>
+<line x1="473.16" y1="395.23" x2="552.81" y2="395.23" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="382.9" y1="385.15" x2="382.9" y2="405.31" stroke="#78797d" stroke-width="1.5"/>
+<line x1="552.81" y1="385.15" x2="552.81" y2="405.31" stroke="#0b0b0b" stroke-width="1.5"/>
+<text x="776" y="399.43" font-size="12" fill="#78797d" text-anchor="end">−3.9 (−5.8 to −2.2)</text>
+<text x="24" y="469.38" font-size="13.5" fill="#78797d" font-weight="bold">Context the task added (tokens)</text>
+<line x1="181.5" y1="483.25" x2="181.5" y2="603.38" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="284.5" y1="483.25" x2="284.5" y2="603.38" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="387.5" y1="483.25" x2="387.5" y2="603.38" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="490.5" y1="483.25" x2="490.5" y2="603.38" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="594.5" y1="483.25" x2="594.5" y2="603.38" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<text x="181.13" y="618.38" font-size="11" fill="#78797d" text-anchor="middle">−40,000</text>
+<text x="284.39" y="618.38" font-size="11" fill="#78797d" text-anchor="middle">−30,000</text>
+<text x="387.64" y="618.38" font-size="11" fill="#78797d" text-anchor="middle">−20,000</text>
+<text x="490.9" y="618.38" font-size="11" fill="#78797d" text-anchor="middle">−10,000</text>
+<text x="594.15" y="618.38" font-size="11" fill="#78797d" text-anchor="middle">0</text>
+<line x1="594.5" y1="483.25" x2="594.5" y2="603.38" stroke="#8b949e" stroke-width="1" stroke-opacity="0.9"/>
+<text x="169.13" y="507.82" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI route call</text>
+<path d="M594.15 491.27H376.78A4 4 0 0 0 372.78 495.27V511.27A4 4 0 0 0 376.78 515.27H594.15Z" fill="#1a86d4"/>
+<line x1="275.46" y1="503.27" x2="372.78" y2="503.27" stroke="#78797d" stroke-width="1.5"/>
+<line x1="372.78" y1="503.27" x2="439.56" y2="503.27" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="275.46" y1="493.19" x2="275.46" y2="513.35" stroke="#78797d" stroke-width="1.5"/>
+<line x1="439.56" y1="493.19" x2="439.56" y2="513.35" stroke="#0b0b0b" stroke-width="1.5"/>
+<text x="776" y="507.47" font-size="12" fill="#78797d" text-anchor="end">−21,439 (−30,864 to −14,971)</text>
+<text x="169.13" y="547.86" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI prompt hook</text>
+<path d="M594.15 531.31H370.29A4 4 0 0 0 366.29 535.31V551.31A4 4 0 0 0 370.29 555.31H594.15Z" fill="#c27a00"/>
+<line x1="255.15" y1="543.31" x2="366.29" y2="543.31" stroke="#78797d" stroke-width="1.5"/>
+<line x1="366.29" y1="543.31" x2="439.32" y2="543.31" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="255.15" y1="533.23" x2="255.15" y2="553.39" stroke="#78797d" stroke-width="1.5"/>
+<line x1="439.32" y1="533.23" x2="439.32" y2="553.39" stroke="#0b0b0b" stroke-width="1.5"/>
+<text x="776" y="547.51" font-size="12" fill="#78797d" text-anchor="end">−22,068 (−32,832 to −14,995)</text>
+<text x="169.13" y="587.9" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI gateway</text>
+<path d="M594.15 571.35H351.84A4 4 0 0 0 347.84 575.35V591.35A4 4 0 0 0 351.84 595.35H594.15Z" fill="#d4497f"/>
+<line x1="237.71" y1="583.35" x2="347.84" y2="583.35" stroke="#78797d" stroke-width="1.5"/>
+<line x1="347.84" y1="583.35" x2="423.15" y2="583.35" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="237.71" y1="573.27" x2="237.71" y2="593.43" stroke="#78797d" stroke-width="1.5"/>
+<line x1="423.15" y1="573.27" x2="423.15" y2="593.43" stroke="#0b0b0b" stroke-width="1.5"/>
+<text x="776" y="587.55" font-size="12" fill="#78797d" text-anchor="end">−23,855 (−34,520 to −16,561)</text>
+<text x="24" y="657.5" font-size="13.5" fill="#78797d" font-weight="bold">Pass rate (percentage points)</text>
+<line x1="181.5" y1="671.38" x2="181.5" y2="791.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="301.5" y1="671.38" x2="301.5" y2="791.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="420.5" y1="671.38" x2="420.5" y2="791.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="540.5" y1="671.38" x2="540.5" y2="791.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="660.5" y1="671.38" x2="660.5" y2="791.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<text x="181.13" y="806.5" font-size="11" fill="#78797d" text-anchor="middle">0</text>
+<text x="301.05" y="806.5" font-size="11" fill="#78797d" text-anchor="middle">25</text>
+<text x="420.97" y="806.5" font-size="11" fill="#78797d" text-anchor="middle">50</text>
+<text x="540.9" y="806.5" font-size="11" fill="#78797d" text-anchor="middle">75</text>
+<text x="660.82" y="806.5" font-size="11" fill="#78797d" text-anchor="middle">100</text>
+<line x1="181.5" y1="671.38" x2="181.5" y2="791.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.9"/>
+<text x="169.13" y="695.95" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI route call</text>
+<line x1="181.13" y1="691.4" x2="181.13" y2="691.4" stroke="#78797d" stroke-width="1.5"/>
+<line x1="181.13" y1="681.32" x2="181.13" y2="701.48" stroke="#78797d" stroke-width="1.5"/>
+<line x1="181.13" y1="681.32" x2="181.13" y2="701.48" stroke="#78797d" stroke-width="1.5"/>
+<text x="776" y="695.6" font-size="12" fill="#78797d" text-anchor="end">0.0 pts (0.0 to 0.0)</text>
+<text x="169.13" y="735.99" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI prompt hook</text>
+<line x1="181.13" y1="731.44" x2="181.13" y2="731.44" stroke="#78797d" stroke-width="1.5"/>
+<line x1="181.13" y1="721.36" x2="181.13" y2="741.52" stroke="#78797d" stroke-width="1.5"/>
+<line x1="181.13" y1="721.36" x2="181.13" y2="741.52" stroke="#78797d" stroke-width="1.5"/>
+<text x="776" y="735.64" font-size="12" fill="#78797d" text-anchor="end">0.0 pts (0.0 to 0.0)</text>
+<text x="169.13" y="776.03" font-size="13" fill="#78797d" text-anchor="end">UnrealCLI gateway</text>
+<line x1="181.13" y1="771.48" x2="181.13" y2="771.48" stroke="#78797d" stroke-width="1.5"/>
+<line x1="181.13" y1="761.4" x2="181.13" y2="781.56" stroke="#78797d" stroke-width="1.5"/>
+<line x1="181.13" y1="761.4" x2="181.13" y2="781.56" stroke="#78797d" stroke-width="1.5"/>
+<text x="776" y="775.68" font-size="12" fill="#78797d" text-anchor="end">0.0 pts (0.0 to 0.0)</text>
+<text x="24" y="39" font-size="20" fill="#78797d" font-weight="bold">Difference from Unreal tool search, task by task</text>
+<text x="24" y="59" font-size="12.5" fill="#78797d">Mean of per-task differences over 9 tasks (dev split, run devafter), with 95% bootstrap intervals. Zero means no difference.</text>
+<text x="24" y="841" font-size="11.5" fill="#78797d">Source: evals/results/pilot_dev.json</text>
+</svg>

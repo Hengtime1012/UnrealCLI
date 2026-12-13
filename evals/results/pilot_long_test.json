@@ -1,0 +1,7424 @@
+{
+ "run": "longtest1",
+ "kind": "sessions",
+ "model": [
+  "claude-opus-5-5"
+ ],
+ "effort": "max",
+ "arms_order": [
+  "stock",
+  "hook",
+  "gateway"
+ ],
+ "baseline": "stock",
+ "price_source": "Anthropic list prices as published in the Claude API reference, cached 2026-11-03",
+ "provenance": {
+  "ucli_version": "0.3.0",
+  "lexicon_version": 3,
+  "lexicon_sha256_16": "b0fe5d626b80f57f",
+  "rules_sha256_16": {
+   "decision.py": "633901b7f628b494",
+   "router.py": "5fe00a4571ec3543",
+   "pack.py": "65210327be534709",
+   "answers.py": "f46bf1e7f14f454a"
+  },
+  "measurement_sha256_16": {
+   "bench/routing.py": "917c3f978fff3678",
+   "bench/costmodel.py": "046f68da9f94d7d5",
+   "bench/evalset.py": "df303d1320fdf382",
+   "graph/build.py": "0b1359643c37eb41",
+   "graph/query.py": "2c944cc68c2117b8",
+   "hook.py": "9899f9dc979de20f",
+   "cost.py": "83c9a3378d9b0778"
+  },
+  "pilot_sha256_16": {
+   "bench/pilot.py": "6a82364889a00339",
+   "bench/pilot_run.py": "2c21171b2fcb5056",
+   "bench/pilot_score.py": "a68a688b5f4a95fa",
+   "gateway.py": "4e41b4007bbb130a",
+   "project_instructions.py": "69ea3de12e3cb9b1",
+   "data/lexicon.json": "b0fe5d626b80f57f"
+  },
+  "editor_plugin_sha256_16": {
+   "unrealcli.py": "b2633864d197b74a",
+   "unrealcli_editor/__init__.py": "810e48bfeef5e3d2",
+   "unrealcli_editor/export.py": "6e45bb4164c7718b",
+   "unrealcli_editor/live.py": "7712b3f797b3ecb9",
+   "unrealcli_editor/state.py": "eae2d9730922917d"
+  },
+  "setups": {
+   "stock": {
+    "template": "stock",
+    "instructions_chars": 0
+   },
+   "hook": {
+    "template": "stock",
+    "instructions_chars": 0
+   },
+   "gateway": {
+    "template": "stock",
+    "instructions_chars": 0
+   }
+  },
+  "pilot_long_sha256_16": "097136937ddcb6c5"
+ },
+ "settings": {
+  "page_chars": 28000,
+  "gateway_max_result_chars": 20000,
+  "prefix_versions": {
+   "f9392893d281baf6": 6
+  },
+  "max_calls": 80,
+  "max_trial_seconds": 1800,
+  "controls": [
+   "noop",
+   "reference",
+   "wrong",
+   "replay"
+  ],
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 7,
+  "plan_seed": 7,
+  "context_drop_tokens": 20000,
+  "session_size": 12
+ },
+ "planned_sessions": 6,
+ "scored_sessions": 6,
+ "planned_parts": 72,
+ "scored_parts": 72,
+ "check_errors": 0,
+ "arms": {
+  "stock": {
+   "sessions": 2,
+   "parts": 24,
+   "passed": 24,
+   "pass_rate": 1.0,
+   "pass_rate_interval": [
+    0.862,
+    1.0
+   ],
+   "off_script_sessions": 0,
+   "context_drops": 0,
+   "per_session": {
+    "calls": {
+     "n": 2,
+     "mean": 107.0,
+     "median": 107.0
+    },
+    "turns": {
+     "n": 2,
+     "mean": 86.0,
+     "median": 86.0
+    },
+    "session_context_tokens": {
+     "n": 2,
+     "mean": 141980.5,
+     "median": 141980.5
+    },
+    "prompt_tokens_processed": {
+     "n": 2,
+     "mean": 13579765.5,
+     "median": 13579765.5
+    },
+    "output_tokens": {
+     "n": 2,
+     "mean": 51963.0,
+     "median": 51963.0
+    },
+    "cost_usd": {
+     "n": 2,
+     "mean": 4.6324,
+     "median": 4.6324
+    },
+    "result_chars": {
+     "n": 2,
+     "mean": 229586.0,
+     "median": 229586.0
+    },
+    "delivered_chars": {
+     "n": 2,
+     "mean": 218785.0,
+     "median": 218785.0
+    },
+    "seconds": {
+     "n": 2,
+     "mean": 408.85,
+     "median": 408.85
+    },
+    "last_prompt_tokens": {
+     "n": 2,
+     "mean": 216554.0,
+     "median": 216554.0
+    },
+    "peak_prompt_tokens": {
+     "n": 2,
+     "mean": 216554.0,
+     "median": 216554.0
+    }
+   },
+   "per_part": {
+    "calls": {
+     "n": 24,
+     "mean": 8.9167,
+     "median": 5.5
+    },
+    "turns": {
+     "n": 24,
+     "mean": 7.1667,
+     "median": 6.5
+    },
+    "context_added_tokens": {
+     "n": 24,
+     "mean": 11831.7083,
+     "median": 6920.5
+    },
+    "cost_usd": {
+     "n": 24,
+     "mean": 0.386,
+     "median": 0.3563
+    },
+    "result_chars": {
+     "n": 24,
+     "mean": 19132.1667,
+     "median": 10100.0
+    },
+    "delivered_chars": {
+     "n": 24,
+     "mean": 18232.0833,
+     "median": 10100.0
+    }
+   },
+   "by_part": [
+    {
+     "part": 1,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 30012.0,
+     "context_after_tokens": 30012.0,
+     "cost_usd": 0.634842,
+     "cumulative_cost_usd": 0.634842,
+     "calls": 6.5,
+     "delivered_chars": 48236.0
+    },
+    {
+     "part": 2,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 21760.5,
+     "context_after_tokens": 51772.5,
+     "cost_usd": 0.595958,
+     "cumulative_cost_usd": 1.230798,
+     "calls": 14.5,
+     "delivered_chars": 31808.0
+    },
+    {
+     "part": 3,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 3642.5,
+     "context_after_tokens": 55415.0,
+     "cost_usd": 0.205443,
+     "cumulative_cost_usd": 1.436241,
+     "calls": 4.0,
+     "delivered_chars": 1018.5
+    },
+    {
+     "part": 4,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 9966.0,
+     "context_after_tokens": 65381.0,
+     "cost_usd": 0.247084,
+     "cumulative_cost_usd": 1.683326,
+     "calls": 4.0,
+     "delivered_chars": 15544.0
+    },
+    {
+     "part": 5,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 16625.0,
+     "context_after_tokens": 82006.0,
+     "cost_usd": 0.393522,
+     "cumulative_cost_usd": 2.076849,
+     "calls": 8.5,
+     "delivered_chars": 33820.5
+    },
+    {
+     "part": 6,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 5411.5,
+     "context_after_tokens": 87417.5,
+     "cost_usd": 0.296689,
+     "cumulative_cost_usd": 2.373538,
+     "calls": 8.5,
+     "delivered_chars": 7246.5
+    },
+    {
+     "part": 7,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 5827.0,
+     "context_after_tokens": 93244.5,
+     "cost_usd": 0.20349,
+     "cumulative_cost_usd": 2.577028,
+     "calls": 2.5,
+     "delivered_chars": 4180.0
+    },
+    {
+     "part": 8,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 11648.5,
+     "context_after_tokens": 104893.0,
+     "cost_usd": 0.360152,
+     "cumulative_cost_usd": 2.93718,
+     "calls": 20.0,
+     "delivered_chars": 33432.5
+    },
+    {
+     "part": 9,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 10293.5,
+     "context_after_tokens": 115186.5,
+     "cost_usd": 0.419437,
+     "cumulative_cost_usd": 3.356617,
+     "calls": 12.5,
+     "delivered_chars": 17730.0
+    },
+    {
+     "part": 10,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 7727.5,
+     "context_after_tokens": 122914.0,
+     "cost_usd": 0.393477,
+     "cumulative_cost_usd": 3.750094,
+     "calls": 11.5,
+     "delivered_chars": 6078.0
+    },
+    {
+     "part": 11,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 15563.5,
+     "context_after_tokens": 138477.5,
+     "cost_usd": 0.534849,
+     "cumulative_cost_usd": 4.284942,
+     "calls": 9.5,
+     "delivered_chars": 17767.0
+    },
+    {
+     "part": 12,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 3503.0,
+     "context_after_tokens": 141980.5,
+     "cost_usd": 0.347414,
+     "cumulative_cost_usd": 4.632357,
+     "calls": 5.0,
+     "delivered_chars": 1924.0
+    }
+   ],
+   "calls_by_tool_mean": {
+    "call_tool": 7.542,
+    "describe_tools": 0.667,
+    "describe_toolsets": 0.583,
+    "list_toolsets": 0.125,
+    "more": 0.083
+   }
+  },
+  "hook": {
+   "sessions": 2,
+   "parts": 24,
+   "passed": 24,
+   "pass_rate": 1.0,
+   "pass_rate_interval": [
+    0.862,
+    1.0
+   ],
+   "off_script_sessions": 0,
+   "context_drops": 0,
+   "per_session": {
+    "calls": {
+     "n": 2,
+     "mean": 57.5,
+     "median": 57.5
+    },
+    "turns": {
+     "n": 2,
+     "mean": 60.5,
+     "median": 60.5
+    },
+    "session_context_tokens": {
+     "n": 2,
+     "mean": 121063.5,
+     "median": 121063.5
+    },
+    "prompt_tokens_processed": {
+     "n": 2,
+     "mean": 9410022.0,
+     "median": 9410022.0
+    },
+    "output_tokens": {
+     "n": 2,
+     "mean": 43858.5,
+     "median": 43858.5
+    },
+    "cost_usd": {
+     "n": 2,
+     "mean": 3.5357,
+     "median": 3.5357
+    },
+    "result_chars": {
+     "n": 2,
+     "mean": 132735.5,
+     "median": 132735.5
+    },
+    "delivered_chars": {
+     "n": 2,
+     "mean": 117739.0,
+     "median": 117739.0
+    },
+    "seconds": {
+     "n": 2,
+     "mean": 285.25,
+     "median": 285.25
+    },
+    "last_prompt_tokens": {
+     "n": 2,
+     "mean": 195637.0,
+     "median": 195637.0
+    },
+    "peak_prompt_tokens": {
+     "n": 2,
+     "mean": 195637.0,
+     "median": 195637.0
+    }
+   },
+   "per_part": {
+    "calls": {
+     "n": 24,
+     "mean": 4.7917,
+     "median": 3.5
+    },
+    "turns": {
+     "n": 24,
+     "mean": 5.0417,
+     "median": 4.0
+    },
+    "context_added_tokens": {
+     "n": 24,
+     "mean": 10088.625,
+     "median": 4294.5
+    },
+    "cost_usd": {
+     "n": 24,
+     "mean": 0.2946,
+     "median": 0.2117
+    },
+    "result_chars": {
+     "n": 24,
+     "mean": 11061.2917,
+     "median": 1084.5
+    },
+    "delivered_chars": {
+     "n": 24,
+     "mean": 9811.5833,
+     "median": 1084.5
+    }
+   },
+   "by_part": [
+    {
+     "part": 1,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 31410.5,
+     "context_after_tokens": 31410.5,
+     "cost_usd": 0.576806,
+     "cumulative_cost_usd": 0.576806,
+     "calls": 3.5,
+     "delivered_chars": 7107.5
+    },
+    {
+     "part": 2,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 13981.5,
+     "context_after_tokens": 45392.0,
+     "cost_usd": 0.277282,
+     "cumulative_cost_usd": 0.854089,
+     "calls": 6.0,
+     "delivered_chars": 21120.0
+    },
+    {
+     "part": 3,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 2788.5,
+     "context_after_tokens": 48180.5,
+     "cost_usd": 0.136271,
+     "cumulative_cost_usd": 0.99036,
+     "calls": 2.0,
+     "delivered_chars": 427.0
+    },
+    {
+     "part": 4,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 3887.5,
+     "context_after_tokens": 52068.0,
+     "cost_usd": 0.187394,
+     "cumulative_cost_usd": 1.177754,
+     "calls": 3.5,
+     "delivered_chars": 2586.5
+    },
+    {
+     "part": 5,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 24967.0,
+     "context_after_tokens": 77035.0,
+     "cost_usd": 0.374684,
+     "cumulative_cost_usd": 1.552437,
+     "calls": 5.5,
+     "delivered_chars": 43186.5
+    },
+    {
+     "part": 6,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 3577.0,
+     "context_after_tokens": 80612.0,
+     "cost_usd": 0.23019,
+     "cumulative_cost_usd": 1.782627,
+     "calls": 5.5,
+     "delivered_chars": 2976.5
+    },
+    {
+     "part": 7,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 4839.0,
+     "context_after_tokens": 85451.0,
+     "cost_usd": 0.18407,
+     "cumulative_cost_usd": 1.966697,
+     "calls": 2.0,
+     "delivered_chars": 2209.5
+    },
+    {
+     "part": 8,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 8351.5,
+     "context_after_tokens": 93802.5,
+     "cost_usd": 0.305494,
+     "cumulative_cost_usd": 2.272191,
+     "calls": 5.0,
+     "delivered_chars": 9321.0
+    },
+    {
+     "part": 9,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 6541.0,
+     "context_after_tokens": 100343.5,
+     "cost_usd": 0.333405,
+     "cumulative_cost_usd": 2.605596,
+     "calls": 9.0,
+     "delivered_chars": 9904.5
+    },
+    {
+     "part": 10,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 4555.5,
+     "context_after_tokens": 104899.0,
+     "cost_usd": 0.299395,
+     "cumulative_cost_usd": 2.904991,
+     "calls": 7.0,
+     "delivered_chars": 994.0
+    },
+    {
+     "part": 11,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 14527.0,
+     "context_after_tokens": 119426.0,
+     "cost_usd": 0.42176,
+     "cumulative_cost_usd": 3.326751,
+     "calls": 6.0,
+     "delivered_chars": 17212.0
+    },
+    {
+     "part": 12,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 1637.5,
+     "context_after_tokens": 121063.5,
+     "cost_usd": 0.208971,
+     "cumulative_cost_usd": 3.535722,
+     "calls": 2.5,
+     "delivered_chars": 694.0
+    }
+   ],
+   "calls_by_tool_mean": {
+    "call_tool": 4.375,
+    "describe_tools": 0.292,
+    "describe_toolsets": 0.125
+   }
+  },
+  "gateway": {
+   "sessions": 2,
+   "parts": 24,
+   "passed": 24,
+   "pass_rate": 1.0,
+   "pass_rate_interval": [
+    0.862,
+    1.0
+   ],
+   "off_script_sessions": 0,
+   "context_drops": 0,
+   "per_session": {
+    "calls": {
+     "n": 2,
+     "mean": 73.0,
+     "median": 73.0
+    },
+    "turns": {
+     "n": 2,
+     "mean": 84.0,
+     "median": 84.0
+    },
+    "session_context_tokens": {
+     "n": 2,
+     "mean": 110845.0,
+     "median": 110845.0
+    },
+    "prompt_tokens_processed": {
+     "n": 2,
+     "mean": 11693564.0,
+     "median": 11693564.0
+    },
+    "output_tokens": {
+     "n": 2,
+     "mean": 47176.0,
+     "median": 47176.0
+    },
+    "cost_usd": {
+     "n": 2,
+     "mean": 4.0914,
+     "median": 4.0914
+    },
+    "result_chars": {
+     "n": 2,
+     "mean": 138763.5,
+     "median": 138763.5
+    },
+    "delivered_chars": {
+     "n": 2,
+     "mean": 125135.0,
+     "median": 125135.0
+    },
+    "seconds": {
+     "n": 2,
+     "mean": 397.9,
+     "median": 397.9
+    },
+    "last_prompt_tokens": {
+     "n": 2,
+     "mean": 185418.5,
+     "median": 185418.5
+    },
+    "peak_prompt_tokens": {
+     "n": 2,
+     "mean": 185418.5,
+     "median": 185418.5
+    }
+   },
+   "per_part": {
+    "calls": {
+     "n": 24,
+     "mean": 6.0833,
+     "median": 5.0
+    },
+    "turns": {
+     "n": 24,
+     "mean": 7.0,
+     "median": 6.0
+    },
+    "context_added_tokens": {
+     "n": 24,
+     "mean": 9237.0833,
+     "median": 6201.0
+    },
+    "cost_usd": {
+     "n": 24,
+     "mean": 0.3409,
+     "median": 0.2856
+    },
+    "result_chars": {
+     "n": 24,
+     "mean": 11563.625,
+     "median": 6576.5
+    },
+    "delivered_chars": {
+     "n": 24,
+     "mean": 10427.9167,
+     "median": 6576.5
+    }
+   },
+   "by_part": [
+    {
+     "part": 1,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 23196.0,
+     "context_after_tokens": 23196.0,
+     "cost_usd": 0.697797,
+     "cumulative_cost_usd": 0.697797,
+     "calls": 5.0,
+     "delivered_chars": 16235.5
+    },
+    {
+     "part": 2,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 11039.0,
+     "context_after_tokens": 34235.0,
+     "cost_usd": 0.323696,
+     "cumulative_cost_usd": 1.021494,
+     "calls": 8.5,
+     "delivered_chars": 13705.0
+    },
+    {
+     "part": 3,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 6046.0,
+     "context_after_tokens": 40281.0,
+     "cost_usd": 0.215662,
+     "cumulative_cost_usd": 1.237156,
+     "calls": 4.0,
+     "delivered_chars": 5308.5
+    },
+    {
+     "part": 4,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 5512.5,
+     "context_after_tokens": 45793.5,
+     "cost_usd": 0.21291,
+     "cumulative_cost_usd": 1.450066,
+     "calls": 4.5,
+     "delivered_chars": 6560.0
+    },
+    {
+     "part": 5,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 11093.5,
+     "context_after_tokens": 56887.0,
+     "cost_usd": 0.286604,
+     "cumulative_cost_usd": 1.736669,
+     "calls": 6.5,
+     "delivered_chars": 17621.0
+    },
+    {
+     "part": 6,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 5984.0,
+     "context_after_tokens": 62871.0,
+     "cost_usd": 0.270319,
+     "cumulative_cost_usd": 2.006988,
+     "calls": 7.0,
+     "delivered_chars": 7377.5
+    },
+    {
+     "part": 7,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 4531.5,
+     "context_after_tokens": 67402.5,
+     "cost_usd": 0.15127,
+     "cumulative_cost_usd": 2.158257,
+     "calls": 2.0,
+     "delivered_chars": 3468.0
+    },
+    {
+     "part": 8,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 13922.5,
+     "context_after_tokens": 81325.0,
+     "cost_usd": 0.411763,
+     "cumulative_cost_usd": 2.570021,
+     "calls": 8.0,
+     "delivered_chars": 21429.0
+    },
+    {
+     "part": 9,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 5773.5,
+     "context_after_tokens": 87098.5,
+     "cost_usd": 0.411106,
+     "cumulative_cost_usd": 2.981127,
+     "calls": 10.0,
+     "delivered_chars": 6293.5
+    },
+    {
+     "part": 10,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 9814.0,
+     "context_after_tokens": 96912.5,
+     "cost_usd": 0.421901,
+     "cumulative_cost_usd": 3.403028,
+     "calls": 7.0,
+     "delivered_chars": 9812.0
+    },
+    {
+     "part": 11,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 10472.0,
+     "context_after_tokens": 107384.5,
+     "cost_usd": 0.41755,
+     "cumulative_cost_usd": 3.820578,
+     "calls": 7.0,
+     "delivered_chars": 13251.5
+    },
+    {
+     "part": 12,
+     "n": 2,
+     "passed": 2,
+     "context_added_tokens": 3460.5,
+     "context_after_tokens": 110845.0,
+     "cost_usd": 0.270814,
+     "cumulative_cost_usd": 4.091391,
+     "calls": 3.5,
+     "delivered_chars": 4073.5
+    }
+   ],
+   "calls_by_tool_mean": {
+    "call_tool": 4.375,
+    "describe_tools": 0.292,
+    "describe_toolsets": 0.042,
+    "find_tools": 0.375,
+    "route": 1.0
+   }
+  }
+ },
+ "paired_vs_baseline": {
+  "hook": {
+   "sessions": 2,
+   "session_metrics": {
+    "calls": {
+     "baseline_mean": 107.0,
+     "arm_mean": 57.5,
+     "mean_difference": -49.5,
+     "relative": -0.4626,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "turns": {
+     "baseline_mean": 86.0,
+     "arm_mean": 60.5,
+     "mean_difference": -25.5,
+     "relative": -0.2965,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "session_context_tokens": {
+     "baseline_mean": 141980.5,
+     "arm_mean": 121063.5,
+     "mean_difference": -20917.0,
+     "relative": -0.1473,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "prompt_tokens_processed": {
+     "baseline_mean": 13579765.5,
+     "arm_mean": 9410022.0,
+     "mean_difference": -4169743.5,
+     "relative": -0.3071,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "output_tokens": {
+     "baseline_mean": 51963.0,
+     "arm_mean": 43858.5,
+     "mean_difference": -8104.5,
+     "relative": -0.156,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "cost_usd": {
+     "baseline_mean": 4.6324,
+     "arm_mean": 3.5357,
+     "mean_difference": -1.0966,
+     "relative": -0.2367,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "result_chars": {
+     "baseline_mean": 229586.0,
+     "arm_mean": 132735.5,
+     "mean_difference": -96850.5,
+     "relative": -0.4218,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "delivered_chars": {
+     "baseline_mean": 218785.0,
+     "arm_mean": 117739.0,
+     "mean_difference": -101046.0,
+     "relative": -0.4619,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "seconds": {
+     "baseline_mean": 408.85,
+     "arm_mean": 285.25,
+     "mean_difference": -123.6,
+     "relative": -0.3023,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    }
+   },
+   "part_metrics": {
+    "calls": {
+     "baseline_mean": 8.9167,
+     "arm_mean": 4.7917,
+     "mean_difference": -4.125,
+     "interval": [
+      -6.8333,
+      -2.1667
+     ],
+     "relative": -0.4626,
+     "parts_lower": 18,
+     "parts_higher": 0
+    },
+    "turns": {
+     "baseline_mean": 7.1667,
+     "arm_mean": 5.0417,
+     "mean_difference": -2.125,
+     "interval": [
+      -3.0833,
+      -1.2917
+     ],
+     "relative": -0.2965,
+     "parts_lower": 16,
+     "parts_higher": 0
+    },
+    "context_added_tokens": {
+     "baseline_mean": 11831.7083,
+     "arm_mean": 10088.625,
+     "mean_difference": -1743.0833,
+     "interval": [
+      -4128.2083,
+      861.625
+     ],
+     "relative": -0.1473,
+     "parts_lower": 19,
+     "parts_higher": 5
+    },
+    "cost_usd": {
+     "baseline_mean": 0.386,
+     "arm_mean": 0.2946,
+     "mean_difference": -0.0914,
+     "interval": [
+      -0.1377,
+      -0.05
+     ],
+     "relative": -0.2367,
+     "parts_lower": 22,
+     "parts_higher": 2
+    },
+    "result_chars": {
+     "baseline_mean": 19132.1667,
+     "arm_mean": 11061.2917,
+     "mean_difference": -8070.875,
+     "interval": [
+      -15401.2917,
+      -993.2083
+     ],
+     "relative": -0.4218,
+     "parts_lower": 21,
+     "parts_higher": 3
+    },
+    "delivered_chars": {
+     "baseline_mean": 18232.0833,
+     "arm_mean": 9811.5833,
+     "mean_difference": -8420.5,
+     "interval": [
+      -14774.125,
+      -2211.5833
+     ],
+     "relative": -0.4619,
+     "parts_lower": 21,
+     "parts_higher": 3
+    }
+   },
+   "by_length": [
+    {
+     "tasks": 1,
+     "sessions": 2,
+     "baseline_context_tokens": 30012.0,
+     "arm_context_tokens": 31410.5,
+     "context_relative": 0.0466,
+     "baseline_cost_usd": 0.634842,
+     "arm_cost_usd": 0.576806,
+     "cost_relative": -0.0914,
+     "baseline_added_tokens": 30012.0,
+     "arm_added_tokens": 31410.5
+    },
+    {
+     "tasks": 2,
+     "sessions": 2,
+     "baseline_context_tokens": 51772.5,
+     "arm_context_tokens": 45392.0,
+     "context_relative": -0.1232,
+     "baseline_cost_usd": 1.230798,
+     "arm_cost_usd": 0.854089,
+     "cost_relative": -0.3061,
+     "baseline_added_tokens": 21760.5,
+     "arm_added_tokens": 13981.5
+    },
+    {
+     "tasks": 3,
+     "sessions": 2,
+     "baseline_context_tokens": 55415.0,
+     "arm_context_tokens": 48180.5,
+     "context_relative": -0.1306,
+     "baseline_cost_usd": 1.436241,
+     "arm_cost_usd": 0.99036,
+     "cost_relative": -0.3105,
+     "baseline_added_tokens": 3642.5,
+     "arm_added_tokens": 2788.5
+    },
+    {
+     "tasks": 4,
+     "sessions": 2,
+     "baseline_context_tokens": 65381.0,
+     "arm_context_tokens": 52068.0,
+     "context_relative": -0.2036,
+     "baseline_cost_usd": 1.683326,
+     "arm_cost_usd": 1.177754,
+     "cost_relative": -0.3003,
+     "baseline_added_tokens": 9966.0,
+     "arm_added_tokens": 3887.5
+    },
+    {
+     "tasks": 5,
+     "sessions": 2,
+     "baseline_context_tokens": 82006.0,
+     "arm_context_tokens": 77035.0,
+     "context_relative": -0.0606,
+     "baseline_cost_usd": 2.076849,
+     "arm_cost_usd": 1.552437,
+     "cost_relative": -0.2525,
+     "baseline_added_tokens": 16625.0,
+     "arm_added_tokens": 24967.0
+    },
+    {
+     "tasks": 6,
+     "sessions": 2,
+     "baseline_context_tokens": 87417.5,
+     "arm_context_tokens": 80612.0,
+     "context_relative": -0.0779,
+     "baseline_cost_usd": 2.373538,
+     "arm_cost_usd": 1.782627,
+     "cost_relative": -0.249,
+     "baseline_added_tokens": 5411.5,
+     "arm_added_tokens": 3577.0
+    },
+    {
+     "tasks": 7,
+     "sessions": 2,
+     "baseline_context_tokens": 93244.5,
+     "arm_context_tokens": 85451.0,
+     "context_relative": -0.0836,
+     "baseline_cost_usd": 2.577028,
+     "arm_cost_usd": 1.966697,
+     "cost_relative": -0.2368,
+     "baseline_added_tokens": 5827.0,
+     "arm_added_tokens": 4839.0
+    },
+    {
+     "tasks": 8,
+     "sessions": 2,
+     "baseline_context_tokens": 104893.0,
+     "arm_context_tokens": 93802.5,
+     "context_relative": -0.1057,
+     "baseline_cost_usd": 2.93718,
+     "arm_cost_usd": 2.272191,
+     "cost_relative": -0.2264,
+     "baseline_added_tokens": 11648.5,
+     "arm_added_tokens": 8351.5
+    },
+    {
+     "tasks": 9,
+     "sessions": 2,
+     "baseline_context_tokens": 115186.5,
+     "arm_context_tokens": 100343.5,
+     "context_relative": -0.1289,
+     "baseline_cost_usd": 3.356617,
+     "arm_cost_usd": 2.605596,
+     "cost_relative": -0.2237,
+     "baseline_added_tokens": 10293.5,
+     "arm_added_tokens": 6541.0
+    },
+    {
+     "tasks": 10,
+     "sessions": 2,
+     "baseline_context_tokens": 122914.0,
+     "arm_context_tokens": 104899.0,
+     "context_relative": -0.1466,
+     "baseline_cost_usd": 3.750094,
+     "arm_cost_usd": 2.904991,
+     "cost_relative": -0.2254,
+     "baseline_added_tokens": 7727.5,
+     "arm_added_tokens": 4555.5
+    },
+    {
+     "tasks": 11,
+     "sessions": 2,
+     "baseline_context_tokens": 138477.5,
+     "arm_context_tokens": 119426.0,
+     "context_relative": -0.1376,
+     "baseline_cost_usd": 4.284942,
+     "arm_cost_usd": 3.326751,
+     "cost_relative": -0.2236,
+     "baseline_added_tokens": 15563.5,
+     "arm_added_tokens": 14527.0
+    },
+    {
+     "tasks": 12,
+     "sessions": 2,
+     "baseline_context_tokens": 141980.5,
+     "arm_context_tokens": 121063.5,
+     "context_relative": -0.1473,
+     "baseline_cost_usd": 4.632357,
+     "arm_cost_usd": 3.535722,
+     "cost_relative": -0.2367,
+     "baseline_added_tokens": 3503.0,
+     "arm_added_tokens": 1637.5
+    }
+   ],
+   "parts": 24,
+   "pass_rate": {
+    "baseline_mean": 1.0,
+    "arm_mean": 1.0,
+    "mean_difference": 0.0
+   }
+  },
+  "gateway": {
+   "sessions": 2,
+   "session_metrics": {
+    "calls": {
+     "baseline_mean": 107.0,
+     "arm_mean": 73.0,
+     "mean_difference": -34.0,
+     "relative": -0.3178,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "turns": {
+     "baseline_mean": 86.0,
+     "arm_mean": 84.0,
+     "mean_difference": -2.0,
+     "relative": -0.0233,
+     "sessions_lower": 1,
+     "sessions_higher": 1
+    },
+    "session_context_tokens": {
+     "baseline_mean": 141980.5,
+     "arm_mean": 110845.0,
+     "mean_difference": -31135.5,
+     "relative": -0.2193,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "prompt_tokens_processed": {
+     "baseline_mean": 13579765.5,
+     "arm_mean": 11693564.0,
+     "mean_difference": -1886201.5,
+     "relative": -0.1389,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "output_tokens": {
+     "baseline_mean": 51963.0,
+     "arm_mean": 47176.0,
+     "mean_difference": -4787.0,
+     "relative": -0.0921,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "cost_usd": {
+     "baseline_mean": 4.6324,
+     "arm_mean": 4.0914,
+     "mean_difference": -0.541,
+     "relative": -0.1168,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "result_chars": {
+     "baseline_mean": 229586.0,
+     "arm_mean": 138763.5,
+     "mean_difference": -90822.5,
+     "relative": -0.3956,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "delivered_chars": {
+     "baseline_mean": 218785.0,
+     "arm_mean": 125135.0,
+     "mean_difference": -93650.0,
+     "relative": -0.428,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    },
+    "seconds": {
+     "baseline_mean": 408.85,
+     "arm_mean": 397.9,
+     "mean_difference": -10.95,
+     "relative": -0.0268,
+     "sessions_lower": 2,
+     "sessions_higher": 0
+    }
+   },
+   "part_metrics": {
+    "calls": {
+     "baseline_mean": 8.9167,
+     "arm_mean": 6.0833,
+     "mean_difference": -2.8333,
+     "interval": [
+      -5.125,
+      -1.0
+     ],
+     "relative": -0.3178,
+     "parts_lower": 15,
+     "parts_higher": 5
+    },
+    "turns": {
+     "baseline_mean": 7.1667,
+     "arm_mean": 7.0,
+     "mean_difference": -0.1667,
+     "interval": [
+      -1.25,
+      0.875
+     ],
+     "relative": -0.0233,
+     "parts_lower": 10,
+     "parts_higher": 10
+    },
+    "context_added_tokens": {
+     "baseline_mean": 11831.7083,
+     "arm_mean": 9237.0833,
+     "mean_difference": -2594.625,
+     "interval": [
+      -4655.6667,
+      -725.9583
+     ],
+     "relative": -0.2193,
+     "parts_lower": 15,
+     "parts_higher": 9
+    },
+    "cost_usd": {
+     "baseline_mean": 0.386,
+     "arm_mean": 0.3409,
+     "mean_difference": -0.0451,
+     "interval": [
+      -0.0962,
+      -0.0006
+     ],
+     "relative": -0.1168,
+     "parts_lower": 16,
+     "parts_higher": 8
+    },
+    "result_chars": {
+     "baseline_mean": 19132.1667,
+     "arm_mean": 11563.625,
+     "mean_difference": -7568.5417,
+     "interval": [
+      -12714.125,
+      -3161.25
+     ],
+     "relative": -0.3956,
+     "parts_lower": 16,
+     "parts_higher": 8
+    },
+    "delivered_chars": {
+     "baseline_mean": 18232.0833,
+     "arm_mean": 10427.9167,
+     "mean_difference": -7804.1667,
+     "interval": [
+      -12699.6667,
+      -3380.7917
+     ],
+     "relative": -0.428,
+     "parts_lower": 16,
+     "parts_higher": 8
+    }
+   },
+   "by_length": [
+    {
+     "tasks": 1,
+     "sessions": 2,
+     "baseline_context_tokens": 30012.0,
+     "arm_context_tokens": 23196.0,
+     "context_relative": -0.2271,
+     "baseline_cost_usd": 0.634842,
+     "arm_cost_usd": 0.697797,
+     "cost_relative": 0.0992,
+     "baseline_added_tokens": 30012.0,
+     "arm_added_tokens": 23196.0
+    },
+    {
+     "tasks": 2,
+     "sessions": 2,
+     "baseline_context_tokens": 51772.5,
+     "arm_context_tokens": 34235.0,
+     "context_relative": -0.3387,
+     "baseline_cost_usd": 1.230798,
+     "arm_cost_usd": 1.021494,
+     "cost_relative": -0.1701,
+     "baseline_added_tokens": 21760.5,
+     "arm_added_tokens": 11039.0
+    },
+    {
+     "tasks": 3,
+     "sessions": 2,
+     "baseline_context_tokens": 55415.0,
+     "arm_context_tokens": 40281.0,
+     "context_relative": -0.2731,
+     "baseline_cost_usd": 1.436241,
+     "arm_cost_usd": 1.237156,
+     "cost_relative": -0.1386,
+     "baseline_added_tokens": 3642.5,
+     "arm_added_tokens": 6046.0
+    },
+    {
+     "tasks": 4,
+     "sessions": 2,
+     "baseline_context_tokens": 65381.0,
+     "arm_context_tokens": 45793.5,
+     "context_relative": -0.2996,
+     "baseline_cost_usd": 1.683326,
+     "arm_cost_usd": 1.450066,
+     "cost_relative": -0.1386,
+     "baseline_added_tokens": 9966.0,
+     "arm_added_tokens": 5512.5
+    },
+    {
+     "tasks": 5,
+     "sessions": 2,
+     "baseline_context_tokens": 82006.0,
+     "arm_context_tokens": 56887.0,
+     "context_relative": -0.3063,
+     "baseline_cost_usd": 2.076849,
+     "arm_cost_usd": 1.736669,
+     "cost_relative": -0.1638,
+     "baseline_added_tokens": 16625.0,
+     "arm_added_tokens": 11093.5
+    },
+    {
+     "tasks": 6,
+     "sessions": 2,
+     "baseline_context_tokens": 87417.5,
+     "arm_context_tokens": 62871.0,
+     "context_relative": -0.2808,
+     "baseline_cost_usd": 2.373538,
+     "arm_cost_usd": 2.006988,
+     "cost_relative": -0.1544,
+     "baseline_added_tokens": 5411.5,
+     "arm_added_tokens": 5984.0
+    },
+    {
+     "tasks": 7,
+     "sessions": 2,
+     "baseline_context_tokens": 93244.5,
+     "arm_context_tokens": 67402.5,
+     "context_relative": -0.2771,
+     "baseline_cost_usd": 2.577028,
+     "arm_cost_usd": 2.158257,
+     "cost_relative": -0.1625,
+     "baseline_added_tokens": 5827.0,
+     "arm_added_tokens": 4531.5
+    },
+    {
+     "tasks": 8,
+     "sessions": 2,
+     "baseline_context_tokens": 104893.0,
+     "arm_context_tokens": 81325.0,
+     "context_relative": -0.2247,
+     "baseline_cost_usd": 2.93718,
+     "arm_cost_usd": 2.570021,
+     "cost_relative": -0.125,
+     "baseline_added_tokens": 11648.5,
+     "arm_added_tokens": 13922.5
+    },
+    {
+     "tasks": 9,
+     "sessions": 2,
+     "baseline_context_tokens": 115186.5,
+     "arm_context_tokens": 87098.5,
+     "context_relative": -0.2438,
+     "baseline_cost_usd": 3.356617,
+     "arm_cost_usd": 2.981127,
+     "cost_relative": -0.1119,
+     "baseline_added_tokens": 10293.5,
+     "arm_added_tokens": 5773.5
+    },
+    {
+     "tasks": 10,
+     "sessions": 2,
+     "baseline_context_tokens": 122914.0,
+     "arm_context_tokens": 96912.5,
+     "context_relative": -0.2115,
+     "baseline_cost_usd": 3.750094,
+     "arm_cost_usd": 3.403028,
+     "cost_relative": -0.0925,
+     "baseline_added_tokens": 7727.5,
+     "arm_added_tokens": 9814.0
+    },
+    {
+     "tasks": 11,
+     "sessions": 2,
+     "baseline_context_tokens": 138477.5,
+     "arm_context_tokens": 107384.5,
+     "context_relative": -0.2245,
+     "baseline_cost_usd": 4.284942,
+     "arm_cost_usd": 3.820578,
+     "cost_relative": -0.1084,
+     "baseline_added_tokens": 15563.5,
+     "arm_added_tokens": 10472.0
+    },
+    {
+     "tasks": 12,
+     "sessions": 2,
+     "baseline_context_tokens": 141980.5,
+     "arm_context_tokens": 110845.0,
+     "context_relative": -0.2193,
+     "baseline_cost_usd": 4.632357,
+     "arm_cost_usd": 4.091391,
+     "cost_relative": -0.1168,
+     "baseline_added_tokens": 3503.0,
+     "arm_added_tokens": 3460.5
+    }
+   ],
+   "parts": 24,
+   "pass_rate": {
+    "baseline_mean": 1.0,
+    "arm_mean": 1.0,
+    "mean_difference": 0.0
+   }
+  }
+ },
+ "sessions": [
+  {
+   "id": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "lane": 0,
+   "parts": 12,
+   "tasks": [
+    "t1-manny-normal-texture",
+    "t3-spinning-platform",
+    "t2-anim-combo-length",
+    "t4-curve-xp",
+    "t6-niagara-spore-rate",
+    "t1-lava-instance",
+    "t5-rifle-anim-count",
+    "t6-statetree-flank-wait",
+    "t4-struct-table",
+    "t3-ramp-attach",
+    "t2-skm-backpack-socket",
+    "t5-chamfer-cube-roughness"
+   ],
+   "prompt_chars": 9523,
+   "hook_chars": 0,
+   "hook_silent": 0,
+   "ran": true,
+   "passed_parts": 12,
+   "check_errors": 0,
+   "done_called": 12,
+   "calls": 95,
+   "errors": 3,
+   "result_chars": 165576,
+   "delivered_chars": 138319,
+   "seconds": 339.3,
+   "turns": 104,
+   "first_prompt_tokens": 75815,
+   "last_prompt_tokens": 184019,
+   "peak_prompt_tokens": 184019,
+   "context_drops": 0,
+   "session_context_tokens": 109427,
+   "prompt_tokens_processed": 14219678,
+   "output_tokens": 38367,
+   "cost_usd": 4.495348,
+   "cost_as_billed_usd": 4.495348,
+   "model": "claude-opus-5-5",
+   "prefix_digest": "f9392893d281baf6",
+   "skill_loads": 0,
+   "off_script": 0,
+   "answers_piped": 0
+  },
+  {
+   "id": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "lane": 1,
+   "parts": 12,
+   "tasks": [
+    "t1-manny-normal-texture",
+    "t3-spinning-platform",
+    "t2-anim-combo-length",
+    "t4-curve-xp",
+    "t6-niagara-spore-rate",
+    "t1-lava-instance",
+    "t5-rifle-anim-count",
+    "t6-statetree-flank-wait",
+    "t4-struct-table",
+    "t3-ramp-attach",
+    "t2-skm-backpack-socket",
+    "t5-chamfer-cube-roughness"
+   ],
+   "prompt_chars": 46319,
+   "hook_chars": 39456,
+   "hook_silent": 0,
+   "ran": true,
+   "passed_parts": 12,
+   "check_errors": 0,
+   "done_called": 12,
+   "calls": 76,
+   "errors": 0,
+   "result_chars": 199480,
+   "delivered_chars": 169487,
+   "seconds": 249.0,
+   "turns": 69,
+   "first_prompt_tokens": 91414,
+   "last_prompt_tokens": 211608,
+   "peak_prompt_tokens": 211608,
+   "context_drops": 0,
+   "session_context_tokens": 137016,
+   "prompt_tokens_processed": 11614532,
+   "output_tokens": 34371,
+   "cost_usd": 3.8636,
+   "cost_as_billed_usd": 3.8636,
+   "model": "claude-opus-5-5",
+   "prefix_digest": "f9392893d281baf6",
+   "skill_loads": 0,
+   "off_script": 0,
+   "answers_piped": 0
+  },
+  {
+   "id": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "lane": 2,
+   "parts": 12,
+   "tasks": [
+    "t6-seq-pillar-rise",
+    "t2-pa-toe-body",
+    "t3-stage-spotlight",
+    "t4-bp-pickup",
+    "t5-lumen-tracing-mode",
+    "t4-tag-add",
+    "t3-spawn-support",
+    "t6-imc-stick-scale",
+    "t2-sm-ramp-collision",
+    "t1-flatcol-specular",
+    "t5-jump-context-controllers",
+    "t1-normalmap-compression"
+   ],
+   "prompt_chars": 6026,
+   "hook_chars": 0,
+   "hook_silent": 0,
+   "ran": true,
+   "passed_parts": 12,
+   "check_errors": 0,
+   "done_called": 12,
+   "calls": 59,
+   "errors": 11,
+   "result_chars": 170148,
+   "delivered_chars": 170289,
+   "seconds": 477.8,
+   "turns": 73,
+   "first_prompt_tokens": 74555,
+   "last_prompt_tokens": 215424,
+   "peak_prompt_tokens": 215424,
+   "context_drops": 0,
+   "session_context_tokens": 140869,
+   "prompt_tokens_processed": 11405261,
+   "output_tokens": 63555,
+   "cost_usd": 4.423773,
+   "cost_as_billed_usd": 4.423773,
+   "model": "claude-opus-5-5",
+   "prefix_digest": "f9392893d281baf6",
+   "skill_loads": 0,
+   "off_script": 0,
+   "answers_piped": 0
+  },
+  {
+   "id": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "lane": 3,
+   "parts": 12,
+   "tasks": [
+    "t1-manny-normal-texture",
+    "t3-spinning-platform",
+    "t2-anim-combo-length",
+    "t4-curve-xp",
+    "t6-niagara-spore-rate",
+    "t1-lava-instance",
+    "t5-rifle-anim-count",
+    "t6-statetree-flank-wait",
+    "t4-struct-table",
+    "t3-ramp-attach",
+    "t2-skm-backpack-socket",
+    "t5-chamfer-cube-roughness"
+   ],
+   "prompt_chars": 5939,
+   "hook_chars": 0,
+   "hook_silent": 0,
+   "ran": true,
+   "passed_parts": 12,
+   "check_errors": 0,
+   "done_called": 12,
+   "calls": 155,
+   "errors": 5,
+   "result_chars": 289024,
+   "delivered_chars": 267281,
+   "seconds": 339.9,
+   "turns": 99,
+   "first_prompt_tokens": 74592,
+   "last_prompt_tokens": 217684,
+   "peak_prompt_tokens": 217684,
+   "context_drops": 0,
+   "session_context_tokens": 143092,
+   "prompt_tokens_processed": 15754270,
+   "output_tokens": 40371,
+   "cost_usd": 4.84094,
+   "cost_as_billed_usd": 4.84094,
+   "model": "claude-opus-5-5",
+   "prefix_digest": "f9392893d281baf6",
+   "skill_loads": 0,
+   "off_script": 0,
+   "answers_piped": 0
+  },
+  {
+   "id": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "lane": 4,
+   "parts": 12,
+   "tasks": [
+    "t6-seq-pillar-rise",
+    "t2-pa-toe-body",
+    "t3-stage-spotlight",
+    "t4-bp-pickup",
+    "t5-lumen-tracing-mode",
+    "t4-tag-add",
+    "t3-spawn-support",
+    "t6-imc-stick-scale",
+    "t2-sm-ramp-collision",
+    "t1-flatcol-specular",
+    "t5-jump-context-controllers",
+    "t1-normalmap-compression"
+   ],
+   "prompt_chars": 9610,
+   "hook_chars": 0,
+   "hook_silent": 0,
+   "ran": true,
+   "passed_parts": 12,
+   "check_errors": 0,
+   "done_called": 12,
+   "calls": 51,
+   "errors": 4,
+   "result_chars": 111951,
+   "delivered_chars": 111951,
+   "seconds": 456.5,
+   "turns": 64,
+   "first_prompt_tokens": 75778,
+   "last_prompt_tokens": 186818,
+   "peak_prompt_tokens": 186818,
+   "context_drops": 0,
+   "session_context_tokens": 112263,
+   "prompt_tokens_processed": 9167450,
+   "output_tokens": 55985,
+   "cost_usd": 3.687433,
+   "cost_as_billed_usd": 3.687433,
+   "model": "claude-opus-5-5",
+   "prefix_digest": "f9392893d281baf6",
+   "skill_loads": 0,
+   "off_script": 0,
+   "answers_piped": 0
+  },
+  {
+   "id": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "lane": 5,
+   "parts": 12,
+   "tasks": [
+    "t6-seq-pillar-rise",
+    "t2-pa-toe-body",
+    "t3-stage-spotlight",
+    "t4-bp-pickup",
+    "t5-lumen-tracing-mode",
+    "t4-tag-add",
+    "t3-spawn-support",
+    "t6-imc-stick-scale",
+    "t2-sm-ramp-collision",
+    "t1-flatcol-specular",
+    "t5-jump-context-controllers",
+    "t1-normalmap-compression"
+   ],
+   "prompt_chars": 48866,
+   "hook_chars": 41993,
+   "hook_silent": 1,
+   "ran": true,
+   "passed_parts": 12,
+   "check_errors": 0,
+   "done_called": 12,
+   "calls": 39,
+   "errors": 4,
+   "result_chars": 65991,
+   "delivered_chars": 65991,
+   "seconds": 321.5,
+   "turns": 52,
+   "first_prompt_tokens": 92193,
+   "last_prompt_tokens": 179666,
+   "peak_prompt_tokens": 179666,
+   "context_drops": 0,
+   "session_context_tokens": 105111,
+   "prompt_tokens_processed": 7205512,
+   "output_tokens": 53346,
+   "cost_usd": 3.207845,
+   "cost_as_billed_usd": 3.207845,
+   "model": "claude-opus-5-5",
+   "prefix_digest": "f9392893d281baf6",
+   "skill_loads": 0,
+   "off_script": 0,
+   "answers_piped": 0
+  }
+ ],
+ "parts": [
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 1,
+   "id": "zcrv8q",
+   "task": "t1-manny-normal-texture",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 151,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 1,
+   "result_chars": 3256,
+   "delivered_chars": 3256,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 12.7,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "route",
+     2415,
+     false,
+     0.0,
+     2415
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.ListParameters",
+     147,
+     true,
+     2.9,
+     147
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.ListParameters",
+     594,
+     false,
+     5.4,
+     594
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetTextureParameter",
+     100,
+     false,
+     8.3,
+     100
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 8481,
+   "context_added_tokens": 8481,
+   "cost_usd": 0.524643,
+   "cumulative_cost_usd": 0.524643
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 2,
+   "id": "cbvmu2",
+   "task": "t3-spinning-platform",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 242,
+   "check_detail": "",
+   "calls": 14,
+   "errors": 0,
+   "result_chars": 20347,
+   "delivered_chars": 20347,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 56.0,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "find_tools": 3,
+    "call_tool": 10
+   },
+   "call_log": [
+    [
+     "route",
+     4502,
+     false,
+     0.0,
+     4502
+    ],
+    [
+     "find_tools",
+     3206,
+     false,
+     4.4,
+     3206
+    ],
+    [
+     "find_tools",
+     2090,
+     false,
+     7.0,
+     2090
+    ],
+    [
+     "EditorToolset.LevelToolset.FindActors",
+     7655,
+     false,
+     9.3,
+     7655
+    ],
+    [
+     "EditorToolset.ActorToolset.GetComponents",
+     169,
+     false,
+     18.7,
+     169
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     214,
+     false,
+     21.7,
+     214
+    ],
+    [
+     "EditorToolset.ObjectToolset.SetProperties",
+     20,
+     false,
+     24.8,
+     20
+    ],
+    [
+     "EditorToolset.ActorToolset.AddComponent",
+     163,
+     false,
+     27.7,
+     163
+    ],
+    [
+     "EditorToolset.ObjectToolset.SetProperties",
+     20,
+     false,
+     30.8,
+     20
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     199,
+     false,
+     33.9,
+     199
+    ],
+    [
+     "find_tools",
+     1728,
+     false,
+     43.2,
+     1728
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     44,
+     false,
+     46.3,
+     44
+    ],
+    [
+     "EditorToolset.ActorToolset.GetComponents",
+     317,
+     false,
+     49.2,
+     317
+    ],
+    [
+     "EditorToolset.LevelToolset.SaveActor",
+     20,
+     false,
+     51.9,
+     20
+    ]
+   ],
+   "turns": 15,
+   "context_after_tokens": 24607,
+   "context_added_tokens": 16126,
+   "cost_usd": 0.477256,
+   "cumulative_cost_usd": 1.001899
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 3,
+   "id": "6qgwjp",
+   "task": "t2-anim-combo-length",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 144,
+   "check_detail": "",
+   "calls": 3,
+   "errors": 0,
+   "result_chars": 3597,
+   "delivered_chars": 3597,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 11.1,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "route",
+     2703,
+     false,
+     0.0,
+     2703
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     73,
+     false,
+     4.7,
+     73
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     821,
+     false,
+     8.3,
+     821
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 27593,
+   "context_added_tokens": 2986,
+   "cost_usd": 0.120795,
+   "cumulative_cost_usd": 1.122694
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 4,
+   "id": "g6u6bp",
+   "task": "t4-curve-xp",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 115,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 0,
+   "result_chars": 2580,
+   "delivered_chars": 2580,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 9.9,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "route",
+     2342,
+     false,
+     0.0,
+     2342
+    ],
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     62,
+     false,
+     2.5,
+     62
+    ],
+    [
+     "EditorToolset.CurveTableToolset.ListRows",
+     66,
+     false,
+     5.0,
+     66
+    ],
+    [
+     "EditorToolset.CurveTableToolset.GetKeys",
+     110,
+     false,
+     7.5,
+     110
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 29768,
+   "context_added_tokens": 2175,
+   "cost_usd": 0.135259,
+   "cumulative_cost_usd": 1.257953
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 5,
+   "id": "rrrbq8",
+   "task": "t6-niagara-spore-rate",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 135,
+   "check_detail": "",
+   "calls": 8,
+   "errors": 0,
+   "result_chars": 57074,
+   "delivered_chars": 29817,
+   "budget_cuts": 1,
+   "budget_cut_chars": 27379,
+   "seconds": 25.0,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 6,
+    "find_tools": 1
+   },
+   "call_log": [
+    [
+     "route",
+     3289,
+     false,
+     0.0,
+     3289
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetSystemSummary",
+     895,
+     false,
+     2.8,
+     895
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetEmitterTopology",
+     47379,
+     false,
+     6.2,
+     20122
+    ],
+    [
+     "find_tools",
+     4428,
+     false,
+     9.5,
+     4428
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetModuleInputValues",
+     487,
+     false,
+     12.7,
+     487
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.SetStackInputData",
+     90,
+     false,
+     16.0,
+     90
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     18.5,
+     20
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetModuleInputValues",
+     486,
+     false,
+     21.9,
+     486
+    ]
+   ],
+   "turns": 9,
+   "context_after_tokens": 47573,
+   "context_added_tokens": 17805,
+   "cost_usd": 0.341802,
+   "cumulative_cost_usd": 1.599755
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 6,
+   "id": "wt8g9m",
+   "task": "t1-lava-instance",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 175,
+   "check_detail": "",
+   "calls": 9,
+   "errors": 0,
+   "result_chars": 6133,
+   "delivered_chars": 6133,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 23.6,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 8
+   },
+   "call_log": [
+    [
+     "route",
+     5078,
+     false,
+     0.0,
+     5078
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.ListParameters",
+     164,
+     false,
+     2.9,
+     164
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.Create",
+     86,
+     false,
+     5.4,
+     86
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetVectorParameter",
+     95,
+     false,
+     8.5,
+     95
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.SetVectorParameter",
+     20,
+     false,
+     11.2,
+     20
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.SetScalarParameter",
+     20,
+     false,
+     12.8,
+     20
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     14.1,
+     20
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     629,
+     false,
+     18.3,
+     629
+    ],
+    [
+     "EditorToolset.AssetToolset.IsDirty",
+     21,
+     false,
+     20.9,
+     21
+    ]
+   ],
+   "turns": 8,
+   "context_after_tokens": 53091,
+   "context_added_tokens": 5518,
+   "cost_usd": 0.280613,
+   "cumulative_cost_usd": 1.880368
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 7,
+   "id": "6xpx8q",
+   "task": "t5-rifle-anim-count",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 179,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 0,
+   "result_chars": 4630,
+   "delivered_chars": 4630,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 17.5,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 1
+   },
+   "call_log": [
+    [
+     "route",
+     1183,
+     false,
+     0.0,
+     1183
+    ],
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     3447,
+     false,
+     3.7,
+     3447
+    ]
+   ],
+   "turns": 3,
+   "context_after_tokens": 58443,
+   "context_added_tokens": 5352,
+   "cost_usd": 0.143259,
+   "cumulative_cost_usd": 2.023627
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 8,
+   "id": "tw79a2",
+   "task": "t6-statetree-flank-wait",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 183,
+   "check_detail": "",
+   "calls": 13,
+   "errors": 1,
+   "result_chars": 37606,
+   "delivered_chars": 37606,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 46.7,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "find_tools": 1,
+    "describe_toolsets": 1,
+    "describe_tools": 1,
+    "call_tool": 9
+   },
+   "call_log": [
+    [
+     "route",
+     4869,
+     false,
+     0.0,
+     4869
+    ],
+    [
+     "find_tools",
+     2650,
+     false,
+     2.2,
+     2650
+    ],
+    [
+     "describe_toolsets",
+     9698,
+     false,
+     4.8,
+     9698
+    ],
+    [
+     "describe_tools",
+     9362,
+     false,
+     7.7,
+     9362
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.get_all_states",
+     78,
+     true,
+     10.0,
+     78
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.get_all_states",
+     3101,
+     false,
+     13.0,
+     3101
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     5754,
+     false,
+     24.7,
+     5754
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.get_tasks",
+     1841,
+     false,
+     27.6,
+     1841
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.set_node_instance_data",
+     20,
+     false,
+     33.6,
+     20
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.compile",
+     47,
+     false,
+     36.4,
+     47
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     38.8,
+     20
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.get_node_instance_data",
+     145,
+     false,
+     41.7,
+     145
+    ],
+    [
+     "EditorToolset.AssetToolset.IsDirty",
+     21,
+     false,
+     44.3,
+     21
+    ]
+   ],
+   "turns": 14,
+   "context_after_tokens": 81154,
+   "context_added_tokens": 22711,
+   "cost_usd": 0.626933,
+   "cumulative_cost_usd": 2.65056
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 9,
+   "id": "24evpz",
+   "task": "t4-struct-table",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 241,
+   "check_detail": "",
+   "calls": 18,
+   "errors": 0,
+   "result_chars": 9821,
+   "delivered_chars": 9821,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 51.7,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 15,
+    "find_tools": 1,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "route",
+     3171,
+     false,
+     0.0,
+     3171
+    ],
+    [
+     "EditorToolset.DataTableToolset.SearchRowStructs",
+     18,
+     false,
+     3.9,
+     18
+    ],
+    [
+     "EditorToolset.DataTableToolset.SearchRowStructs",
+     129,
+     false,
+     5.4,
+     129
+    ],
+    [
+     "find_tools",
+     3362,
+     false,
+     7.9,
+     3362
+    ],
+    [
+     "describe_tools",
+     1870,
+     false,
+     15.4,
+     1870
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.Create",
+     66,
+     false,
+     18.1,
+     66
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.AddVariable",
+     20,
+     false,
+     20.5,
+     20
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.AddVariable",
+     20,
+     false,
+     23.3,
+     20
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.ListVariables",
+     506,
+     false,
+     24.6,
+     506
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.RemoveVariable",
+     20,
+     false,
+     28.0,
+     20
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.ListVariables",
+     355,
+     false,
+     30.6,
+     355
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     33.3,
+     20
+    ],
+    [
+     "EditorToolset.DataTableToolset.Create",
+     68,
+     false,
+     35.9,
+     68
+    ],
+    [
+     "EditorToolset.DataTableToolset.AddRows",
+     20,
+     false,
+     38.8,
+     20
+    ],
+    [
+     "EditorToolset.DataTableToolset.SetRows",
+     20,
+     false,
+     41.8,
+     20
+    ],
+    [
+     "EditorToolset.DataTableToolset.GetRows",
+     115,
+     false,
+     44.5,
+     115
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     46.7,
+     20
+    ],
+    [
+     "EditorToolset.AssetToolset.IsDirty",
+     21,
+     false,
+     48.9,
+     21
+    ]
+   ],
+   "turns": 17,
+   "context_after_tokens": 90453,
+   "context_added_tokens": 9299,
+   "cost_usd": 0.696549,
+   "cumulative_cost_usd": 3.347109
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 10,
+   "id": "sfasmw",
+   "task": "t3-ramp-attach",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 210,
+   "check_detail": "",
+   "calls": 8,
+   "errors": 1,
+   "result_chars": 12059,
+   "delivered_chars": 12059,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 52.5,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "find_tools": 1,
+    "describe_tools": 1,
+    "call_tool": 5
+   },
+   "call_log": [
+    [
+     "route",
+     4792,
+     false,
+     0.0,
+     4792
+    ],
+    [
+     "find_tools",
+     2932,
+     false,
+     2.9,
+     2932
+    ],
+    [
+     "describe_tools",
+     1282,
+     false,
+     10.4,
+     1282
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     363,
+     true,
+     17.5,
+     363
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1435,
+     false,
+     23.5,
+     1435
+    ],
+    [
+     "EditorToolset.ActorToolset.SetParentComponent",
+     20,
+     false,
+     35.6,
+     20
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1212,
+     false,
+     40.6,
+     1212
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     23,
+     false,
+     49.2,
+     23
+    ]
+   ],
+   "turns": 9,
+   "context_after_tokens": 101998,
+   "context_added_tokens": 11545,
+   "cost_usd": 0.482472,
+   "cumulative_cost_usd": 3.829581
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 11,
+   "id": "3czj7d",
+   "task": "t2-skm-backpack-socket",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 160,
+   "check_detail": "",
+   "calls": 8,
+   "errors": 0,
+   "result_chars": 5052,
+   "delivered_chars": 5052,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 21.7,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 7
+   },
+   "call_log": [
+    [
+     "route",
+     4613,
+     false,
+     0.0,
+     4613
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.GetSocketNames",
+     93,
+     false,
+     3.8,
+     93
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.AddSocket",
+     119,
+     false,
+     6.4,
+     119
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.SetSocketTransform",
+     20,
+     false,
+     9.3,
+     20
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.GetSocketTransform",
+     140,
+     false,
+     12.0,
+     140
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.GetSocketBone",
+     26,
+     false,
+     14.7,
+     26
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     16.9,
+     20
+    ],
+    [
+     "EditorToolset.AssetToolset.IsDirty",
+     21,
+     false,
+     19.2,
+     21
+    ]
+   ],
+   "turns": 9,
+   "context_after_tokens": 106604,
+   "context_added_tokens": 4606,
+   "cost_usd": 0.391947,
+   "cumulative_cost_usd": 4.221528
+  },
+  {
+   "session": "95vyvf",
+   "arm": "gateway",
+   "group": 2,
+   "part": 12,
+   "id": "eude48",
+   "task": "t5-chamfer-cube-roughness",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 135,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 0,
+   "result_chars": 3421,
+   "delivered_chars": 3421,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 10.9,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "route",
+     2313,
+     false,
+     0.0,
+     2313
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     408,
+     false,
+     2.9,
+     408
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetScalarParameter",
+     35,
+     false,
+     5.5,
+     35
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     665,
+     false,
+     8.8,
+     665
+    ]
+   ],
+   "turns": 6,
+   "context_after_tokens": 109427,
+   "context_added_tokens": 2823,
+   "cost_usd": 0.27382,
+   "cumulative_cost_usd": 4.495348
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 1,
+   "id": "cejt8y",
+   "task": "t1-manny-normal-texture",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 148,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 0,
+   "result_chars": 694,
+   "delivered_chars": 694,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 6.2,
+   "hook_chars": 2404,
+   "calls_by_tool": {
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "EditorToolset.MaterialInstanceToolset.ListParameters",
+     594,
+     false,
+     0.0,
+     594
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetTextureParameter",
+     100,
+     false,
+     3.0,
+     100
+    ]
+   ],
+   "turns": 3,
+   "context_after_tokens": 23143,
+   "context_added_tokens": 23143,
+   "cost_usd": 0.411672,
+   "cumulative_cost_usd": 0.411672
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 2,
+   "id": "p3k3pt",
+   "task": "t3-spinning-platform",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 222,
+   "check_detail": "",
+   "calls": 9,
+   "errors": 0,
+   "result_chars": 39755,
+   "delivered_chars": 39755,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 35.5,
+   "hook_chars": 4240,
+   "calls_by_tool": {
+    "describe_toolsets": 1,
+    "describe_tools": 1,
+    "call_tool": 7
+   },
+   "call_log": [
+    [
+     "describe_toolsets",
+     13718,
+     false,
+     0.0,
+     13718
+    ],
+    [
+     "describe_tools",
+     7537,
+     false,
+     2.8,
+     7537
+    ],
+    [
+     "EditorToolset.LevelToolset.FindActors",
+     18034,
+     false,
+     5.6,
+     18034
+    ],
+    [
+     "EditorToolset.ObjectToolset.SetProperties",
+     20,
+     false,
+     18.8,
+     20
+    ],
+    [
+     "EditorToolset.ActorToolset.AddComponent",
+     163,
+     false,
+     20.8,
+     163
+    ],
+    [
+     "EditorToolset.ObjectToolset.SetProperties",
+     20,
+     false,
+     23.8,
+     20
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     199,
+     false,
+     28.7,
+     199
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     44,
+     false,
+     28.8,
+     44
+    ],
+    [
+     "EditorToolset.LevelToolset.SaveActor",
+     20,
+     false,
+     32.9,
+     20
+    ]
+   ],
+   "turns": 8,
+   "context_after_tokens": 47113,
+   "context_added_tokens": 23970,
+   "cost_usd": 0.392075,
+   "cumulative_cost_usd": 0.803747
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 3,
+   "id": "aqbm4e",
+   "task": "t2-anim-combo-length",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 85,
+   "check_detail": "",
+   "calls": 1,
+   "errors": 0,
+   "result_chars": 73,
+   "delivered_chars": 73,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 2.6,
+   "hook_chars": 2734,
+   "calls_by_tool": {
+    "call_tool": 1
+   },
+   "call_log": [
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     73,
+     false,
+     0.0,
+     73
+    ]
+   ],
+   "turns": 2,
+   "context_after_tokens": 47917,
+   "context_added_tokens": 804,
+   "cost_usd": 0.067325,
+   "cumulative_cost_usd": 0.871072
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 4,
+   "id": "dd9vrh",
+   "task": "t4-curve-xp",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 99,
+   "check_detail": "",
+   "calls": 3,
+   "errors": 0,
+   "result_chars": 238,
+   "delivered_chars": 238,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 7.8,
+   "hook_chars": 2080,
+   "calls_by_tool": {
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     62,
+     false,
+     0.0,
+     62
+    ],
+    [
+     "EditorToolset.CurveTableToolset.ListRows",
+     66,
+     false,
+     2.6,
+     66
+    ],
+    [
+     "EditorToolset.CurveTableToolset.GetKeys",
+     110,
+     false,
+     5.1,
+     110
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 49089,
+   "context_added_tokens": 1172,
+   "cost_usd": 0.124211,
+   "cumulative_cost_usd": 0.995283
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 5,
+   "id": "gxxxcn",
+   "task": "t6-niagara-spore-rate",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 149,
+   "check_detail": "",
+   "calls": 9,
+   "errors": 0,
+   "result_chars": 115336,
+   "delivered_chars": 85343,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 39.6,
+   "hook_chars": 3027,
+   "calls_by_tool": {
+    "call_tool": 8,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetSystemSummary",
+     895,
+     false,
+     0.0,
+     895
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetEmitterInputValues",
+     38830,
+     false,
+     8.2,
+     28108
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.search_symbols",
+     48,
+     false,
+     14.8,
+     48
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.search_symbols",
+     10102,
+     false,
+     17.4,
+     10102
+    ],
+    [
+     "describe_tools",
+     17882,
+     false,
+     22.7,
+     17882
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetEmitterTopology",
+     47379,
+     false,
+     26.4,
+     28108
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.SetStackInputData",
+     90,
+     false,
+     30.5,
+     90
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     33.1,
+     20
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetStackInputData",
+     90,
+     false,
+     36.9,
+     90
+    ]
+   ],
+   "turns": 10,
+   "context_after_tokens": 96205,
+   "context_added_tokens": 47116,
+   "cost_usd": 0.613445,
+   "cumulative_cost_usd": 1.608728
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 6,
+   "id": "6y6sc7",
+   "task": "t1-lava-instance",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 164,
+   "check_detail": "",
+   "calls": 7,
+   "errors": 0,
+   "result_chars": 1034,
+   "delivered_chars": 1034,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 18.6,
+   "hook_chars": 5095,
+   "calls_by_tool": {
+    "call_tool": 7
+   },
+   "call_log": [
+    [
+     "EditorToolset.MaterialInstanceToolset.ListParameters",
+     164,
+     false,
+     0.0,
+     164
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.Create",
+     86,
+     false,
+     3.0,
+     86
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetVectorParameter",
+     95,
+     false,
+     8.0,
+     95
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.SetVectorParameter",
+     20,
+     false,
+     11.8,
+     20
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.SetScalarParameter",
+     20,
+     false,
+     12.1,
+     20
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     15.6,
+     20
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     629,
+     false,
+     15.9,
+     629
+    ]
+   ],
+   "turns": 6,
+   "context_after_tokens": 99003,
+   "context_added_tokens": 2798,
+   "cost_usd": 0.262794,
+   "cumulative_cost_usd": 1.871522
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 7,
+   "id": "wj3fta",
+   "task": "t5-rifle-anim-count",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 186,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 0,
+   "result_chars": 3515,
+   "delivered_chars": 3515,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 20.2,
+   "hook_chars": 1183,
+   "calls_by_tool": {
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     3447,
+     false,
+     0.0,
+     3447
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     68,
+     false,
+     17.8,
+     68
+    ]
+   ],
+   "turns": 3,
+   "context_after_tokens": 104498,
+   "context_added_tokens": 5495,
+   "cost_usd": 0.193279,
+   "cumulative_cost_usd": 2.064802
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 8,
+   "id": "4mg6en",
+   "task": "t6-statetree-flank-wait",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 161,
+   "check_detail": "",
+   "calls": 8,
+   "errors": 0,
+   "result_chars": 16732,
+   "delivered_chars": 16732,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 37.8,
+   "hook_chars": 4789,
+   "calls_by_tool": {
+    "call_tool": 8
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.search_symbols",
+     10830,
+     false,
+     0.0,
+     10830
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.get_all_states",
+     3101,
+     false,
+     9.3,
+     3101
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     728,
+     false,
+     20.2,
+     728
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.get_tasks",
+     1841,
+     false,
+     23.0,
+     1841
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.set_node_instance_data",
+     20,
+     false,
+     28.4,
+     20
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.get_node_instance_data",
+     145,
+     false,
+     32.3,
+     145
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.compile",
+     47,
+     false,
+     32.6,
+     47
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     34.8,
+     20
+    ]
+   ],
+   "turns": 8,
+   "context_after_tokens": 117106,
+   "context_added_tokens": 12608,
+   "cost_usd": 0.448828,
+   "cumulative_cost_usd": 2.51363
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 9,
+   "id": "ju9wb6",
+   "task": "t4-struct-table",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 246,
+   "check_detail": "",
+   "calls": 17,
+   "errors": 0,
+   "result_chars": 19743,
+   "delivered_chars": 19743,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 41.4,
+   "hook_chars": 2909,
+   "calls_by_tool": {
+    "call_tool": 15,
+    "describe_toolsets": 1,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "EditorToolset.DataTableToolset.SearchRowStructs",
+     18,
+     false,
+     0.0,
+     18
+    ],
+    [
+     "EditorToolset.DataTableToolset.SearchRowStructs",
+     129,
+     false,
+     0.3,
+     129
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.search_symbols",
+     2262,
+     false,
+     3.4,
+     2262
+    ],
+    [
+     "describe_toolsets",
+     14885,
+     false,
+     7.2,
+     14885
+    ],
+    [
+     "describe_tools",
+     1199,
+     false,
+     7.6,
+     1199
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.Create",
+     66,
+     false,
+     14.9,
+     66
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.AddVariable",
+     20,
+     false,
+     19.7,
+     20
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.AddVariable",
+     20,
+     false,
+     20.2,
+     20
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.ListVariables",
+     506,
+     false,
+     20.7,
+     506
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.RemoveVariable",
+     20,
+     false,
+     25.1,
+     20
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     25.6,
+     20
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.ListVariables",
+     355,
+     false,
+     25.9,
+     355
+    ],
+    [
+     "EditorToolset.DataTableToolset.Create",
+     68,
+     false,
+     28.9,
+     68
+    ],
+    [
+     "EditorToolset.DataTableToolset.AddRows",
+     20,
+     false,
+     33.6,
+     20
+    ],
+    [
+     "EditorToolset.DataTableToolset.SetRows",
+     20,
+     false,
+     33.9,
+     20
+    ],
+    [
+     "EditorToolset.DataTableToolset.GetRows",
+     115,
+     false,
+     36.6,
+     115
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     38.8,
+     20
+    ]
+   ],
+   "turns": 11,
+   "context_after_tokens": 129290,
+   "context_added_tokens": 12184,
+   "cost_usd": 0.586058,
+   "cumulative_cost_usd": 3.099687
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 10,
+   "id": "ygacf8",
+   "task": "t3-ramp-attach",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 209,
+   "check_detail": "",
+   "calls": 10,
+   "errors": 0,
+   "result_chars": 927,
+   "delivered_chars": 927,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 22.8,
+   "hook_chars": 4530,
+   "calls_by_tool": {
+    "call_tool": 10
+   },
+   "call_log": [
+    [
+     "EditorToolset.ActorToolset.GetActorTransform",
+     160,
+     false,
+     0.0,
+     160
+    ],
+    [
+     "EditorToolset.ActorToolset.GetActorTransform",
+     162,
+     false,
+     0.3,
+     162
+    ],
+    [
+     "EditorToolset.ActorToolset.GetLabel",
+     27,
+     false,
+     5.7,
+     27
+    ],
+    [
+     "EditorToolset.ActorToolset.GetLabel",
+     27,
+     false,
+     6.0,
+     27
+    ],
+    [
+     "EditorToolset.ActorToolset.SetParentComponent",
+     20,
+     false,
+     9.5,
+     20
+    ],
+    [
+     "EditorToolset.ActorToolset.GetActorTransform",
+     162,
+     false,
+     14.3,
+     162
+    ],
+    [
+     "EditorToolset.ActorToolset.GetActorTransform",
+     162,
+     false,
+     14.5,
+     162
+    ],
+    [
+     "EditorToolset.ActorToolset.GetParentComponent",
+     167,
+     false,
+     14.6,
+     167
+    ],
+    [
+     "EditorToolset.LevelToolset.SaveActor",
+     20,
+     false,
+     20.0,
+     20
+    ],
+    [
+     "EditorToolset.LevelToolset.SaveActor",
+     20,
+     false,
+     20.2,
+     20
+    ]
+   ],
+   "turns": 6,
+   "context_after_tokens": 133523,
+   "context_added_tokens": 4233,
+   "cost_usd": 0.340478,
+   "cumulative_cost_usd": 3.440166
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 11,
+   "id": "xjvrq2",
+   "task": "t2-skm-backpack-socket",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 160,
+   "check_detail": "",
+   "calls": 5,
+   "errors": 0,
+   "result_chars": 325,
+   "delivered_chars": 325,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 10.5,
+   "hook_chars": 4414,
+   "calls_by_tool": {
+    "call_tool": 5
+   },
+   "call_log": [
+    [
+     "EditorToolset.SkeletalMeshToolset.AddSocket",
+     119,
+     false,
+     0.0,
+     119
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.SetSocketTransform",
+     20,
+     false,
+     5.1,
+     20
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.GetSocketTransform",
+     140,
+     false,
+     5.3,
+     140
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.GetSocketBone",
+     26,
+     false,
+     5.5,
+     26
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     7.9,
+     20
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 135366,
+   "context_added_tokens": 1843,
+   "cost_usd": 0.2083,
+   "cumulative_cost_usd": 3.648466
+  },
+  {
+   "session": "qpb2p7",
+   "arm": "hook",
+   "group": 2,
+   "part": 12,
+   "id": "x8mxc4",
+   "task": "t5-chamfer-cube-roughness",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 108,
+   "check_detail": "",
+   "calls": 3,
+   "errors": 0,
+   "result_chars": 1108,
+   "delivered_chars": 1108,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 6.0,
+   "hook_chars": 2051,
+   "calls_by_tool": {
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     408,
+     false,
+     0.0,
+     408
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetScalarParameter",
+     35,
+     false,
+     3.8,
+     35
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     665,
+     false,
+     4.0,
+     665
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 137016,
+   "context_added_tokens": 1650,
+   "cost_usd": 0.215134,
+   "cumulative_cost_usd": 3.8636
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 1,
+   "id": "tm22mx",
+   "task": "t6-seq-pillar-rise",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 320,
+   "check_detail": "",
+   "calls": 7,
+   "errors": 2,
+   "result_chars": 54866,
+   "delivered_chars": 55007,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 101.0,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "list_toolsets": 1,
+    "more": 1,
+    "describe_toolsets": 1,
+    "call_tool": 5
+   },
+   "call_log": [
+    [
+     "list_toolsets",
+     35337,
+     false,
+     0.0,
+     35478
+    ],
+    [
+     "describe_toolsets",
+     7088,
+     false,
+     6.1,
+     7088
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.read_me",
+     3725,
+     false,
+     8.6,
+     3725
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     7476,
+     false,
+     31.8,
+     7476
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     532,
+     true,
+     82.6,
+     532
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     155,
+     true,
+     90.6,
+     155
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     553,
+     false,
+     97.0,
+     553
+    ]
+   ],
+   "turns": 9,
+   "context_after_tokens": 38333,
+   "context_added_tokens": 38333,
+   "cost_usd": 0.797019,
+   "cumulative_cost_usd": 0.797019
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 2,
+   "id": "uhwbyn",
+   "task": "t2-pa-toe-body",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 237,
+   "check_detail": "",
+   "calls": 12,
+   "errors": 5,
+   "result_chars": 26747,
+   "delivered_chars": 26747,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 87.6,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "describe_toolsets": 1,
+    "call_tool": 11
+   },
+   "call_log": [
+    [
+     "describe_toolsets",
+     19283,
+     false,
+     0.0,
+     19283
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     189,
+     false,
+     5.6,
+     189
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     221,
+     true,
+     11.7,
+     221
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     152,
+     true,
+     17.1,
+     152
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     2050,
+     false,
+     22.6,
+     2050
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     537,
+     false,
+     31.5,
+     537
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     219,
+     true,
+     45.0,
+     219
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.get_symbol",
+     3171,
+     false,
+     47.9,
+     3171
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     161,
+     true,
+     64.8,
+     161
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     171,
+     true,
+     72.6,
+     171
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     543,
+     false,
+     80.0,
+     543
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     50,
+     false,
+     84.6,
+     50
+    ]
+   ],
+   "turns": 13,
+   "context_after_tokens": 60326,
+   "context_added_tokens": 21993,
+   "cost_usd": 0.644243,
+   "cumulative_cost_usd": 1.441261
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 3,
+   "id": "gbe3vk",
+   "task": "t3-stage-spotlight",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 211,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 0,
+   "result_chars": 909,
+   "delivered_chars": 909,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 21.2,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 4
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     265,
+     false,
+     0.0,
+     265
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     402,
+     false,
+     6.2,
+     402
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     92,
+     false,
+     14.1,
+     92
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     150,
+     false,
+     18.3,
+     150
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 65261,
+   "context_added_tokens": 4935,
+   "cost_usd": 0.248026,
+   "cumulative_cost_usd": 1.689287
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 4,
+   "id": "gp3ksa",
+   "task": "t4-bp-pickup",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 230,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 0,
+   "result_chars": 21918,
+   "delivered_chars": 21918,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 44.9,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "describe_toolsets": 1,
+    "describe_tools": 1,
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "describe_toolsets",
+     18114,
+     false,
+     0.0,
+     18114
+    ],
+    [
+     "describe_tools",
+     3073,
+     false,
+     3.3,
+     3073
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     339,
+     false,
+     31.2,
+     339
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     392,
+     false,
+     39.3,
+     392
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 80610,
+   "context_added_tokens": 15349,
+   "cost_usd": 0.351995,
+   "cumulative_cost_usd": 2.041282
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 5,
+   "id": "kjuqtr",
+   "task": "t5-lumen-tracing-mode",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 165,
+   "check_detail": "",
+   "calls": 5,
+   "errors": 1,
+   "result_chars": 10698,
+   "delivered_chars": 10698,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 15.6,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 4,
+    "describe_toolsets": 1
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     160,
+     true,
+     0.0,
+     160
+    ],
+    [
+     "describe_toolsets",
+     10024,
+     false,
+     2.6,
+     10024
+    ],
+    [
+     "ConfigSettingsToolset.ConfigSettingsToolset.SearchSettings",
+     225,
+     false,
+     4.9,
+     225
+    ],
+    [
+     "ConfigSettingsToolset.ConfigSettingsToolset.GetSectionPropertyValues",
+     172,
+     false,
+     8.2,
+     172
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     117,
+     false,
+     12.7,
+     117
+    ]
+   ],
+   "turns": 6,
+   "context_after_tokens": 87281,
+   "context_added_tokens": 6671,
+   "cost_usd": 0.276516,
+   "cumulative_cost_usd": 2.317799
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 6,
+   "id": "3jwxrz",
+   "task": "t4-tag-add",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 171,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 0,
+   "result_chars": 10652,
+   "delivered_chars": 10652,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 15.2,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "describe_toolsets": 1,
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "describe_toolsets",
+     9573,
+     false,
+     0.0,
+     9573
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     834,
+     false,
+     4.9,
+     834
+    ],
+    [
+     "GameplayTagsToolset.GameplayTagsToolset.AddTag",
+     20,
+     false,
+     8.1,
+     20
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     225,
+     false,
+     12.6,
+     225
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 93414,
+   "context_added_tokens": 6133,
+   "cost_usd": 0.2328,
+   "cumulative_cost_usd": 2.550598
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 7,
+   "id": "qkapzu",
+   "task": "t3-spawn-support",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 11,
+   "check_detail": "",
+   "calls": 3,
+   "errors": 1,
+   "result_chars": 1402,
+   "delivered_chars": 1402,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 18.6,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     153,
+     true,
+     0.0,
+     153
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1113,
+     false,
+     8.6,
+     1113
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     136,
+     false,
+     16.8,
+     136
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 97898,
+   "context_added_tokens": 4484,
+   "cost_usd": 0.22998,
+   "cumulative_cost_usd": 2.780579
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 8,
+   "id": "v428wr",
+   "task": "t6-imc-stick-scale",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 188,
+   "check_detail": "",
+   "calls": 3,
+   "errors": 0,
+   "result_chars": 5834,
+   "delivered_chars": 5834,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 14.0,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     229,
+     false,
+     0.0,
+     229
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.get_symbol",
+     3028,
+     false,
+     2.1,
+     3028
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     2577,
+     false,
+     10.0,
+     2577
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 102951,
+   "context_added_tokens": 5053,
+   "cost_usd": 0.204824,
+   "cumulative_cost_usd": 2.985403
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 9,
+   "id": "vxgahj",
+   "task": "t2-sm-ramp-collision",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 163,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 0,
+   "result_chars": 8745,
+   "delivered_chars": 8745,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 14.4,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "describe_toolsets": 1,
+    "describe_tools": 1,
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "describe_toolsets",
+     6140,
+     false,
+     0.0,
+     6140
+    ],
+    [
+     "describe_tools",
+     2316,
+     false,
+     2.5,
+     2316
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     137,
+     false,
+     6.8,
+     137
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     152,
+     false,
+     11.7,
+     152
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 108687,
+   "context_added_tokens": 5736,
+   "cost_usd": 0.248804,
+   "cumulative_cost_usd": 3.234207
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 10,
+   "id": "c946cm",
+   "task": "t1-flatcol-specular",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 343,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 1,
+   "result_chars": 2255,
+   "delivered_chars": 2255,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 22.0,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 4
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1138,
+     false,
+     0.0,
+     1138
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     344,
+     true,
+     7.7,
+     344
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     723,
+     false,
+     14.8,
+     723
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     50,
+     false,
+     19.0,
+     50
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 113754,
+   "context_added_tokens": 5067,
+   "cost_usd": 0.286572,
+   "cumulative_cost_usd": 3.520779
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 11,
+   "id": "3ttpfj",
+   "task": "t5-jump-context-controllers",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 344,
+   "check_detail": "",
+   "calls": 7,
+   "errors": 1,
+   "result_chars": 25235,
+   "delivered_chars": 25235,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 114.4,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 6,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     199,
+     true,
+     0.0,
+     199
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     2864,
+     false,
+     10.2,
+     2864
+    ],
+    [
+     "describe_tools",
+     6127,
+     false,
+     62.9,
+     6127
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     595,
+     false,
+     80.8,
+     595
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.get_symbol",
+     561,
+     false,
+     87.6,
+     561
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     8426,
+     false,
+     92.7,
+     8426
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     6463,
+     false,
+     105.9,
+     6463
+    ]
+   ],
+   "turns": 8,
+   "context_after_tokens": 137577,
+   "context_added_tokens": 23823,
+   "cost_usd": 0.637099,
+   "cumulative_cost_usd": 4.157878
+  },
+  {
+   "session": "fg3y69",
+   "arm": "stock",
+   "group": 1,
+   "part": 12,
+   "id": "kkcc8e",
+   "task": "t1-normalmap-compression",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 257,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 0,
+   "result_chars": 887,
+   "delivered_chars": 887,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 8.9,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     670,
+     false,
+     0.0,
+     670
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     217,
+     false,
+     6.0,
+     217
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 140869,
+   "context_added_tokens": 3292,
+   "cost_usd": 0.265894,
+   "cumulative_cost_usd": 4.423773
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 1,
+   "id": "ggq4cb",
+   "task": "t1-manny-normal-texture",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 151,
+   "check_detail": "",
+   "calls": 6,
+   "errors": 0,
+   "result_chars": 48754,
+   "delivered_chars": 41465,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 17.7,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "list_toolsets": 1,
+    "describe_toolsets": 1,
+    "describe_tools": 1,
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "list_toolsets",
+     35337,
+     false,
+     0.0,
+     28048
+    ],
+    [
+     "describe_toolsets",
+     8345,
+     false,
+     2.8,
+     8345
+    ],
+    [
+     "describe_tools",
+     4283,
+     false,
+     5.0,
+     4283
+    ],
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     95,
+     false,
+     7.3,
+     95
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.ListParameters",
+     594,
+     false,
+     10.0,
+     594
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetTextureParameter",
+     100,
+     false,
+     12.8,
+     100
+    ]
+   ],
+   "turns": 7,
+   "context_after_tokens": 21691,
+   "context_added_tokens": 21691,
+   "cost_usd": 0.472664,
+   "cumulative_cost_usd": 0.472664
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 2,
+   "id": "hekasr",
+   "task": "t3-spinning-platform",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 222,
+   "check_detail": "",
+   "calls": 17,
+   "errors": 1,
+   "result_chars": 36869,
+   "delivered_chars": 36869,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 48.3,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "describe_toolsets": 2,
+    "describe_tools": 3,
+    "call_tool": 12
+   },
+   "call_log": [
+    [
+     "describe_toolsets",
+     13718,
+     false,
+     0.0,
+     13718
+    ],
+    [
+     "describe_tools",
+     8671,
+     false,
+     2.3,
+     8671
+    ],
+    [
+     "EditorToolset.LevelToolset.FindActors",
+     7655,
+     false,
+     4.7,
+     7655
+    ],
+    [
+     "EditorToolset.ActorToolset.GetComponents",
+     169,
+     false,
+     9.4,
+     169
+    ],
+    [
+     "describe_toolsets",
+     2397,
+     false,
+     9.5,
+     2397
+    ],
+    [
+     "describe_tools",
+     2520,
+     false,
+     11.6,
+     2520
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     43,
+     false,
+     14.6,
+     43
+    ],
+    [
+     "EditorToolset.ObjectToolset.SetProperties",
+     20,
+     false,
+     17.3,
+     20
+    ],
+    [
+     "EditorToolset.ActorToolset.AddComponent",
+     163,
+     false,
+     20.3,
+     163
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     200,
+     false,
+     23.4,
+     200
+    ],
+    [
+     "EditorToolset.ObjectToolset.SetProperties",
+     20,
+     false,
+     26.3,
+     20
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     246,
+     true,
+     33.4,
+     246
+    ],
+    [
+     "EditorToolset.ActorToolset.GetComponents",
+     317,
+     false,
+     33.6,
+     317
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     44,
+     false,
+     33.8,
+     44
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     142,
+     false,
+     36.7,
+     142
+    ],
+    [
+     "describe_tools",
+     524,
+     false,
+     43.3,
+     524
+    ],
+    [
+     "EditorToolset.LevelToolset.SaveActor",
+     20,
+     false,
+     45.8,
+     20
+    ]
+   ],
+   "turns": 15,
+   "context_after_tokens": 43219,
+   "context_added_tokens": 21528,
+   "cost_usd": 0.547672,
+   "cumulative_cost_usd": 1.020336
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 3,
+   "id": "mw3cma",
+   "task": "t2-anim-combo-length",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 144,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 1,
+   "result_chars": 1128,
+   "delivered_chars": 1128,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 13.1,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 4
+   },
+   "call_log": [
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     76,
+     false,
+     0.0,
+     76
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     158,
+     true,
+     2.7,
+     158
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     73,
+     false,
+     5.5,
+     73
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     821,
+     false,
+     10.4,
+     821
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 45569,
+   "context_added_tokens": 2350,
+   "cost_usd": 0.16286,
+   "cumulative_cost_usd": 1.183196
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 4,
+   "id": "a6k7c2",
+   "task": "t4-curve-xp",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 84,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 0,
+   "result_chars": 9170,
+   "delivered_chars": 9170,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 8.4,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 3,
+    "describe_toolsets": 1
+   },
+   "call_log": [
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     62,
+     false,
+     0.0,
+     62
+    ],
+    [
+     "describe_toolsets",
+     8932,
+     false,
+     0.3,
+     8932
+    ],
+    [
+     "EditorToolset.CurveTableToolset.ListRows",
+     66,
+     false,
+     3.2,
+     66
+    ],
+    [
+     "EditorToolset.CurveTableToolset.GetKeys",
+     110,
+     false,
+     5.9,
+     110
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 50152,
+   "context_added_tokens": 4583,
+   "cost_usd": 0.142174,
+   "cumulative_cost_usd": 1.32537
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 5,
+   "id": "gt7rsm",
+   "task": "t6-niagara-spore-rate",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 160,
+   "check_detail": "",
+   "calls": 12,
+   "errors": 0,
+   "result_chars": 71538,
+   "delivered_chars": 56943,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 31.7,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 8,
+    "describe_toolsets": 1,
+    "describe_tools": 3
+   },
+   "call_log": [
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     92,
+     false,
+     0.0,
+     92
+    ],
+    [
+     "describe_toolsets",
+     14609,
+     false,
+     0.3,
+     14609
+    ],
+    [
+     "describe_tools",
+     42703,
+     false,
+     3.4,
+     28108
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetSystemSummary",
+     895,
+     false,
+     6.4,
+     895
+    ],
+    [
+     "describe_tools",
+     4944,
+     false,
+     9.3,
+     4944
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetScriptStackTopology",
+     6100,
+     false,
+     12.0,
+     6100
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetStackInputData",
+     91,
+     false,
+     15.8,
+     91
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.SetStackInputData",
+     90,
+     false,
+     19.1,
+     90
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetStackInputData",
+     90,
+     false,
+     23.6,
+     90
+    ],
+    [
+     "NiagaraToolsets.NiagaraToolset_System.GetSystemCompileState",
+     1518,
+     false,
+     23.9,
+     1518
+    ],
+    [
+     "describe_tools",
+     386,
+     false,
+     26.1,
+     386
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     28.6,
+     20
+    ]
+   ],
+   "turns": 11,
+   "context_after_tokens": 76731,
+   "context_added_tokens": 26579,
+   "cost_usd": 0.510528,
+   "cumulative_cost_usd": 1.835898
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 6,
+   "id": "guusb4",
+   "task": "t1-lava-instance",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 157,
+   "check_detail": "",
+   "calls": 13,
+   "errors": 0,
+   "result_chars": 3841,
+   "delivered_chars": 3841,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 25.6,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 12,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     64,
+     false,
+     0.0,
+     64
+    ],
+    [
+     "describe_tools",
+     3184,
+     false,
+     0.3,
+     3184
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.ListParameters",
+     164,
+     false,
+     2.7,
+     164
+    ],
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     18,
+     false,
+     5.2,
+     18
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.Create",
+     86,
+     false,
+     7.9,
+     86
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetVectorParameter",
+     95,
+     false,
+     11.9,
+     95
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetScalarParameter",
+     17,
+     false,
+     12.0,
+     17
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.SetVectorParameter",
+     20,
+     false,
+     16.1,
+     20
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.SetScalarParameter",
+     20,
+     false,
+     16.3,
+     20
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetVectorParameter",
+     59,
+     false,
+     20.6,
+     59
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetScalarParameter",
+     18,
+     false,
+     20.8,
+     18
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     21.0,
+     20
+    ],
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     76,
+     false,
+     23.4,
+     76
+    ]
+   ],
+   "turns": 9,
+   "context_after_tokens": 81421,
+   "context_added_tokens": 4690,
+   "cost_usd": 0.360579,
+   "cumulative_cost_usd": 2.196478
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 7,
+   "id": "k3ryf4",
+   "task": "t5-rifle-anim-count",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 232,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 0,
+   "result_chars": 6958,
+   "delivered_chars": 6958,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 15.5,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     3447,
+     false,
+     0.0,
+     3447
+    ],
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     3511,
+     false,
+     12.4,
+     3511
+    ]
+   ],
+   "turns": 3,
+   "context_after_tokens": 88591,
+   "context_added_tokens": 7170,
+   "cost_usd": 0.177,
+   "cumulative_cost_usd": 2.373478
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 8,
+   "id": "umrnn6",
+   "task": "t6-statetree-flank-wait",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 167,
+   "check_detail": "",
+   "calls": 37,
+   "errors": 0,
+   "result_chars": 60890,
+   "delivered_chars": 61031,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 41.3,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "list_toolsets": 1,
+    "more": 1,
+    "describe_toolsets": 1,
+    "call_tool": 34,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "list_toolsets",
+     35337,
+     false,
+     0.0,
+     35478
+    ],
+    [
+     "describe_toolsets",
+     9698,
+     false,
+     2.1,
+     9698
+    ],
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     84,
+     false,
+     6.9,
+     84
+    ],
+    [
+     "describe_tools",
+     9362,
+     false,
+     7.1,
+     9362
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.get_all_states",
+     3101,
+     false,
+     9.8,
+     3101
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     37,
+     false,
+     15.5,
+     37
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     37,
+     false,
+     15.9,
+     37
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     59,
+     false,
+     16.2,
+     59
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     40,
+     false,
+     16.5,
+     40
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     41,
+     false,
+     16.9,
+     41
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     44,
+     false,
+     17.2,
+     44
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     40,
+     false,
+     17.5,
+     40
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     42,
+     false,
+     17.8,
+     42
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     39,
+     false,
+     18.1,
+     39
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     41,
+     false,
+     18.3,
+     41
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     51,
+     false,
+     18.6,
+     51
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     54,
+     false,
+     18.9,
+     54
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     51,
+     false,
+     19.2,
+     51
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     49,
+     false,
+     19.5,
+     49
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     51,
+     false,
+     19.8,
+     51
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     51,
+     false,
+     20.1,
+     51
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     38,
+     false,
+     20.3,
+     38
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     52,
+     false,
+     20.5,
+     52
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     55,
+     false,
+     20.8,
+     55
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     49,
+     false,
+     21.0,
+     49
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     45,
+     false,
+     21.3,
+     45
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     52,
+     false,
+     21.5,
+     52
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     55,
+     false,
+     21.8,
+     55
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     49,
+     false,
+     22.1,
+     49
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     45,
+     false,
+     22.3,
+     45
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     47,
+     false,
+     22.5,
+     47
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.get_tasks",
+     1841,
+     false,
+     25.4,
+     1841
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.set_node_instance_data",
+     20,
+     false,
+     31.3,
+     20
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.get_node_instance_data",
+     145,
+     false,
+     34.8,
+     145
+    ],
+    [
+     "state_tree_toolset.state_tree.StateTreeToolset.compile",
+     47,
+     false,
+     35.1,
+     47
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     38.3,
+     20
+    ],
+    [
+     "EditorToolset.AssetToolset.IsDirty",
+     21,
+     false,
+     38.8,
+     21
+    ]
+   ],
+   "turns": 10,
+   "context_after_tokens": 106835,
+   "context_added_tokens": 18244,
+   "cost_usd": 0.515479,
+   "cumulative_cost_usd": 2.888956
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 9,
+   "id": "y4gtn7",
+   "task": "t4-struct-table",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 228,
+   "check_detail": "",
+   "calls": 21,
+   "errors": 1,
+   "result_chars": 26715,
+   "delivered_chars": 26715,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 44.2,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "describe_toolsets": 1,
+    "call_tool": 19,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "describe_toolsets",
+     23949,
+     false,
+     0.0,
+     23949
+    ],
+    [
+     "EditorToolset.DataTableToolset.SearchRowStructs",
+     18,
+     false,
+     6.8,
+     18
+    ],
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     42,
+     true,
+     7.1,
+     42
+    ],
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     18,
+     false,
+     7.4,
+     18
+    ],
+    [
+     "describe_tools",
+     1169,
+     false,
+     12.3,
+     1169
+    ],
+    [
+     "EditorToolset.AssetToolset.CreateFolder",
+     20,
+     false,
+     15.5,
+     20
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.Create",
+     66,
+     false,
+     15.7,
+     66
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.AddVariable",
+     20,
+     false,
+     20.2,
+     20
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.AddVariable",
+     20,
+     false,
+     20.5,
+     20
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.ListVariables",
+     506,
+     false,
+     20.8,
+     506
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.RemoveVariable",
+     20,
+     false,
+     24.6,
+     20
+    ],
+    [
+     "EditorToolset.UserDefinedStructToolset.ListVariables",
+     355,
+     false,
+     24.9,
+     355
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     29.1,
+     20
+    ],
+    [
+     "EditorToolset.DataTableToolset.Create",
+     68,
+     false,
+     29.4,
+     68
+    ],
+    [
+     "EditorToolset.DataTableToolset.GetSchema",
+     119,
+     false,
+     32.8,
+     119
+    ],
+    [
+     "EditorToolset.DataTableToolset.AddRows",
+     20,
+     false,
+     33.0,
+     20
+    ],
+    [
+     "EditorToolset.DataTableToolset.SetRows",
+     20,
+     false,
+     36.8,
+     20
+    ],
+    [
+     "EditorToolset.DataTableToolset.GetRows",
+     115,
+     false,
+     37.1,
+     115
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     40.9,
+     20
+    ],
+    [
+     "EditorToolset.DataTableToolset.ListRows",
+     33,
+     false,
+     41.2,
+     33
+    ],
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     97,
+     false,
+     41.5,
+     97
+    ]
+   ],
+   "turns": 11,
+   "context_after_tokens": 121686,
+   "context_added_tokens": 14851,
+   "cost_usd": 0.59007,
+   "cumulative_cost_usd": 3.479026
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 10,
+   "id": "2aqgwd",
+   "task": "t3-ramp-attach",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 197,
+   "check_detail": "",
+   "calls": 19,
+   "errors": 2,
+   "result_chars": 9901,
+   "delivered_chars": 9901,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 51.4,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 18,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "EditorToolset.LevelToolset.FindActors",
+     854,
+     false,
+     0.0,
+     854
+    ],
+    [
+     "EditorToolset.LevelToolset.FindActors",
+     841,
+     false,
+     0.2,
+     841
+    ],
+    [
+     "describe_tools",
+     4150,
+     false,
+     0.4,
+     4150
+    ],
+    [
+     "EditorToolset.ActorToolset.GetActorTransform",
+     160,
+     false,
+     5.4,
+     160
+    ],
+    [
+     "EditorToolset.ActorToolset.GetRootComponent",
+     167,
+     false,
+     5.6,
+     167
+    ],
+    [
+     "EditorToolset.ActorToolset.GetActorTransform",
+     162,
+     false,
+     5.8,
+     162
+    ],
+    [
+     "EditorToolset.ActorToolset.GetRootComponent",
+     167,
+     false,
+     6.0,
+     167
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     242,
+     true,
+     26.7,
+     242
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     242,
+     true,
+     26.9,
+     242
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     215,
+     false,
+     30.3,
+     215
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     232,
+     false,
+     30.5,
+     232
+    ],
+    [
+     "EditorToolset.ActorToolset.SetParentComponent",
+     20,
+     false,
+     34.4,
+     20
+    ],
+    [
+     "EditorToolset.ActorToolset.GetActorTransform",
+     162,
+     false,
+     39.6,
+     162
+    ],
+    [
+     "EditorToolset.ActorToolset.GetActorTransform",
+     162,
+     false,
+     39.9,
+     162
+    ],
+    [
+     "EditorToolset.ActorToolset.GetParentComponent",
+     167,
+     false,
+     40.0,
+     167
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     240,
+     false,
+     40.2,
+     240
+    ],
+    [
+     "EditorToolset.LevelToolset.SaveActor",
+     20,
+     false,
+     48.6,
+     20
+    ],
+    [
+     "EditorToolset.LevelToolset.SaveActor",
+     20,
+     false,
+     48.8,
+     20
+    ],
+    [
+     "EditorToolset.LevelToolset.FindActors",
+     1678,
+     false,
+     49.0,
+     1678
+    ]
+   ],
+   "turns": 8,
+   "context_after_tokens": 132074,
+   "context_added_tokens": 10388,
+   "cost_usd": 0.500381,
+   "cumulative_cost_usd": 3.979408
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 11,
+   "id": "ttyagf",
+   "task": "t2-skm-backpack-socket",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 150,
+   "check_detail": "",
+   "calls": 12,
+   "errors": 0,
+   "result_chars": 10299,
+   "delivered_chars": 10299,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 25.4,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 10,
+    "describe_toolsets": 1,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     88,
+     false,
+     0.0,
+     88
+    ],
+    [
+     "describe_toolsets",
+     5739,
+     false,
+     0.3,
+     5739
+    ],
+    [
+     "describe_tools",
+     3768,
+     false,
+     3.2,
+     3768
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.GetSocketNames",
+     93,
+     false,
+     7.0,
+     93
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.GetBoneParent",
+     26,
+     false,
+     7.3,
+     26
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.AddSocket",
+     119,
+     false,
+     11.3,
+     119
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.SetSocketTransform",
+     20,
+     false,
+     14.5,
+     20
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.GetSocketTransform",
+     140,
+     false,
+     19.2,
+     140
+    ],
+    [
+     "EditorToolset.SkeletalMeshToolset.GetSocketBone",
+     26,
+     false,
+     19.4,
+     26
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     239,
+     false,
+     19.6,
+     239
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     22.8,
+     20
+    ],
+    [
+     "EditorToolset.AssetToolset.IsDirty",
+     21,
+     false,
+     23.1,
+     21
+    ]
+   ],
+   "turns": 8,
+   "context_after_tokens": 139378,
+   "context_added_tokens": 7304,
+   "cost_usd": 0.4326,
+   "cumulative_cost_usd": 4.412007
+  },
+  {
+   "session": "znaj4w",
+   "arm": "stock",
+   "group": 2,
+   "part": 12,
+   "id": "t3v8u4",
+   "task": "t5-chamfer-cube-roughness",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 162,
+   "check_detail": "",
+   "calls": 8,
+   "errors": 0,
+   "result_chars": 2961,
+   "delivered_chars": 2961,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 17.3,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 7,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "EditorToolset.AssetToolset.FindAssets",
+     79,
+     false,
+     0.0,
+     79
+    ],
+    [
+     "EditorToolset.LevelToolset.FindActors",
+     18,
+     false,
+     0.2,
+     18
+    ],
+    [
+     "describe_tools",
+     1904,
+     false,
+     2.3,
+     1904
+    ],
+    [
+     "EditorToolset.StaticMeshToolset.GetMaterialSlots",
+     32,
+     false,
+     4.8,
+     32
+    ],
+    [
+     "EditorToolset.StaticMeshToolset.GetMaterial",
+     100,
+     false,
+     7.3,
+     100
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.ListParameters",
+     128,
+     false,
+     11.0,
+     128
+    ],
+    [
+     "EditorToolset.MaterialInstanceToolset.GetScalarParameter",
+     35,
+     false,
+     11.1,
+     35
+    ],
+    [
+     "EditorToolset.ObjectToolset.GetProperties",
+     665,
+     false,
+     14.7,
+     665
+    ]
+   ],
+   "turns": 8,
+   "context_after_tokens": 143092,
+   "context_added_tokens": 3714,
+   "cost_usd": 0.428933,
+   "cumulative_cost_usd": 4.84094
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 1,
+   "id": "knvr9m",
+   "task": "t6-seq-pillar-rise",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 242,
+   "check_detail": "",
+   "calls": 6,
+   "errors": 0,
+   "result_chars": 29215,
+   "delivered_chars": 29215,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 143.7,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 4,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "route",
+     5262,
+     false,
+     0.0,
+     5262
+    ],
+    [
+     "EditorToolset.LevelToolset.FindActors",
+     18034,
+     false,
+     7.7,
+     18034
+    ],
+    [
+     "describe_tools",
+     1375,
+     false,
+     12.5,
+     1375
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.read_me",
+     3725,
+     false,
+     15.1,
+     3725
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     591,
+     false,
+     133.7,
+     591
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     228,
+     false,
+     140.7,
+     228
+    ]
+   ],
+   "turns": 7,
+   "context_after_tokens": 37911,
+   "context_added_tokens": 37911,
+   "cost_usd": 0.870952,
+   "cumulative_cost_usd": 0.870952
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 2,
+   "id": "yzwjg8",
+   "task": "t2-pa-toe-body",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 197,
+   "check_detail": "",
+   "calls": 3,
+   "errors": 0,
+   "result_chars": 7063,
+   "delivered_chars": 7063,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 19.3,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "route",
+     4488,
+     false,
+     0.0,
+     4488
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     2030,
+     false,
+     7.5,
+     2030
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     545,
+     false,
+     14.7,
+     545
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 43863,
+   "context_added_tokens": 5952,
+   "cost_usd": 0.170136,
+   "cumulative_cost_usd": 1.041088
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 3,
+   "id": "23tvdq",
+   "task": "t3-stage-spotlight",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 167,
+   "check_detail": "",
+   "calls": 5,
+   "errors": 1,
+   "result_chars": 7020,
+   "delivered_chars": 7020,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 50.6,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 4
+   },
+   "call_log": [
+    [
+     "route",
+     5716,
+     false,
+     0.0,
+     5716
+    ],
+    [
+     "EditorToolset.LevelToolset.GetFolders",
+     478,
+     false,
+     16.9,
+     478
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     491,
+     false,
+     23.8,
+     491
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     153,
+     true,
+     42.4,
+     153
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     182,
+     false,
+     47.8,
+     182
+    ]
+   ],
+   "turns": 6,
+   "context_after_tokens": 52969,
+   "context_added_tokens": 9106,
+   "cost_usd": 0.310529,
+   "cumulative_cost_usd": 1.351617
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 4,
+   "id": "tj5cwc",
+   "task": "t4-bp-pickup",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 202,
+   "check_detail": "",
+   "calls": 5,
+   "errors": 1,
+   "result_chars": 10540,
+   "delivered_chars": 10540,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 37.3,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "describe_tools": 1,
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "route",
+     5427,
+     false,
+     0.0,
+     5427
+    ],
+    [
+     "describe_tools",
+     4320,
+     false,
+     4.4,
+     4320
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     314,
+     false,
+     18.0,
+     314
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     199,
+     true,
+     24.9,
+     199
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     280,
+     false,
+     33.8,
+     280
+    ]
+   ],
+   "turns": 6,
+   "context_after_tokens": 61819,
+   "context_added_tokens": 8850,
+   "cost_usd": 0.290561,
+   "cumulative_cost_usd": 1.642178
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 5,
+   "id": "sx5g8j",
+   "task": "t5-lumen-tracing-mode",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 158,
+   "check_detail": "",
+   "calls": 5,
+   "errors": 1,
+   "result_chars": 5425,
+   "delivered_chars": 5425,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 20.1,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 3,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "route",
+     2132,
+     false,
+     0.0,
+     2132
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     160,
+     true,
+     4.8,
+     160
+    ],
+    [
+     "describe_tools",
+     2737,
+     false,
+     8.3,
+     2737
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     348,
+     false,
+     12.0,
+     348
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     48,
+     false,
+     17.3,
+     48
+    ]
+   ],
+   "turns": 6,
+   "context_after_tokens": 66201,
+   "context_added_tokens": 4382,
+   "cost_usd": 0.231405,
+   "cumulative_cost_usd": 1.873583
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 6,
+   "id": "ge8t7t",
+   "task": "t4-tag-add",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 149,
+   "check_detail": "",
+   "calls": 5,
+   "errors": 0,
+   "result_chars": 8622,
+   "delivered_chars": 8622,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 24.7,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "describe_tools": 1,
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "route",
+     3222,
+     false,
+     0.0,
+     3222
+    ],
+    [
+     "describe_tools",
+     4042,
+     false,
+     4.3,
+     4042
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     803,
+     false,
+     8.7,
+     803
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     185,
+     false,
+     14.2,
+     185
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     370,
+     false,
+     22.3,
+     370
+    ]
+   ],
+   "turns": 6,
+   "context_after_tokens": 72651,
+   "context_added_tokens": 6450,
+   "cost_usd": 0.260026,
+   "cumulative_cost_usd": 2.133609
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 7,
+   "id": "pjwbgq",
+   "task": "t3-spawn-support",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 11,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 0,
+   "result_chars": 2306,
+   "delivered_chars": 2306,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 20.9,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 1
+   },
+   "call_log": [
+    [
+     "route",
+     1704,
+     false,
+     0.0,
+     1704
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     602,
+     false,
+     18.2,
+     602
+    ]
+   ],
+   "turns": 3,
+   "context_after_tokens": 76362,
+   "context_added_tokens": 3711,
+   "cost_usd": 0.15928,
+   "cumulative_cost_usd": 2.292888
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 8,
+   "id": "uybprg",
+   "task": "t6-imc-stick-scale",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 149,
+   "check_detail": "",
+   "calls": 3,
+   "errors": 0,
+   "result_chars": 5252,
+   "delivered_chars": 5252,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 19.8,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "route",
+     2734,
+     false,
+     0.0,
+     2734
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     55,
+     false,
+     9.5,
+     55
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     2463,
+     false,
+     16.3,
+     2463
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 81496,
+   "context_added_tokens": 5134,
+   "cost_usd": 0.196593,
+   "cumulative_cost_usd": 2.489482
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 9,
+   "id": "mk8wcm",
+   "task": "t2-sm-ramp-collision",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 133,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 0,
+   "result_chars": 2766,
+   "delivered_chars": 2766,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 8.1,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 1
+   },
+   "call_log": [
+    [
+     "route",
+     2587,
+     false,
+     0.0,
+     2587
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     179,
+     false,
+     5.5,
+     179
+    ]
+   ],
+   "turns": 3,
+   "context_after_tokens": 83744,
+   "context_added_tokens": 2248,
+   "cost_usd": 0.125663,
+   "cumulative_cost_usd": 2.615145
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 10,
+   "id": "sunebn",
+   "task": "t1-flatcol-specular",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 197,
+   "check_detail": "",
+   "calls": 6,
+   "errors": 1,
+   "result_chars": 7565,
+   "delivered_chars": 7565,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 39.2,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 5
+   },
+   "call_log": [
+    [
+     "route",
+     5102,
+     false,
+     0.0,
+     5102
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     613,
+     false,
+     7.5,
+     613
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     346,
+     true,
+     17.8,
+     346
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1106,
+     false,
+     24.2,
+     1106
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     365,
+     false,
+     33.1,
+     365
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     33,
+     false,
+     36.7,
+     33
+    ]
+   ],
+   "turns": 7,
+   "context_after_tokens": 91827,
+   "context_added_tokens": 8083,
+   "cost_usd": 0.36133,
+   "cumulative_cost_usd": 2.976475
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 11,
+   "id": "azs2ug",
+   "task": "t5-jump-context-controllers",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 289,
+   "check_detail": "",
+   "calls": 6,
+   "errors": 0,
+   "result_chars": 21451,
+   "delivered_chars": 21451,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 55.6,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 3,
+    "find_tools": 2
+   },
+   "call_log": [
+    [
+     "route",
+     2466,
+     false,
+     0.0,
+     2466
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1297,
+     false,
+     14.4,
+     1297
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1588,
+     false,
+     31.8,
+     1588
+    ],
+    [
+     "find_tools",
+     2933,
+     false,
+     38.8,
+     2933
+    ],
+    [
+     "find_tools",
+     3264,
+     false,
+     41.9,
+     3264
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     9903,
+     false,
+     48.3,
+     9903
+    ]
+   ],
+   "turns": 7,
+   "context_after_tokens": 108165,
+   "context_added_tokens": 16338,
+   "cost_usd": 0.443152,
+   "cumulative_cost_usd": 3.419627
+  },
+  {
+   "session": "u796gy",
+   "arm": "gateway",
+   "group": 1,
+   "part": 12,
+   "id": "x8qndp",
+   "task": "t1-normalmap-compression",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 137,
+   "check_detail": "",
+   "calls": 3,
+   "errors": 0,
+   "result_chars": 4726,
+   "delivered_chars": 4726,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 17.2,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "route": 1,
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "route",
+     4301,
+     false,
+     0.0,
+     4301
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     325,
+     false,
+     10.8,
+     325
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     100,
+     false,
+     14.8,
+     100
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 112263,
+   "context_added_tokens": 4098,
+   "cost_usd": 0.267807,
+   "cumulative_cost_usd": 3.687433
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 1,
+   "id": "53ut22",
+   "task": "t6-seq-pillar-rise",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 200,
+   "check_detail": "",
+   "calls": 5,
+   "errors": 0,
+   "result_chars": 13521,
+   "delivered_chars": 13521,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 88.9,
+   "hook_chars": 5251,
+   "calls_by_tool": {
+    "call_tool": 4,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "EditorToolset.LevelToolset.FindActors",
+     7655,
+     false,
+     0.0,
+     7655
+    ],
+    [
+     "describe_tools",
+     1375,
+     false,
+     10.0,
+     1375
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.read_me",
+     3725,
+     false,
+     14.7,
+     3725
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     302,
+     false,
+     77.9,
+     302
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     464,
+     false,
+     84.4,
+     464
+    ]
+   ],
+   "turns": 6,
+   "context_after_tokens": 39678,
+   "context_added_tokens": 39678,
+   "cost_usd": 0.74194,
+   "cumulative_cost_usd": 0.74194
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 2,
+   "id": "y9ndtq",
+   "task": "t2-pa-toe-body",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 160,
+   "check_detail": "",
+   "calls": 3,
+   "errors": 0,
+   "result_chars": 2485,
+   "delivered_chars": 2485,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 14.6,
+   "hook_chars": 4226,
+   "calls_by_tool": {
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1977,
+     false,
+     0.0,
+     1977
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     488,
+     false,
+     8.9,
+     488
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     12.0,
+     20
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 43671,
+   "context_added_tokens": 3993,
+   "cost_usd": 0.16249,
+   "cumulative_cost_usd": 0.90443
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 3,
+   "id": "j24wp4",
+   "task": "t3-stage-spotlight",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 173,
+   "check_detail": "",
+   "calls": 3,
+   "errors": 0,
+   "result_chars": 781,
+   "delivered_chars": 781,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 29.1,
+   "hook_chars": 5649,
+   "calls_by_tool": {
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "EditorToolset.LevelToolset.GetFolders",
+     465,
+     false,
+     0.0,
+     465
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     294,
+     false,
+     23.0,
+     294
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     22,
+     false,
+     26.8,
+     22
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 48444,
+   "context_added_tokens": 4773,
+   "cost_usd": 0.205217,
+   "cumulative_cost_usd": 1.109647
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 4,
+   "id": "cuejwf",
+   "task": "t4-bp-pickup",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 178,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 1,
+   "result_chars": 4935,
+   "delivered_chars": 4935,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 33.9,
+   "hook_chars": 5397,
+   "calls_by_tool": {
+    "describe_tools": 1,
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "describe_tools",
+     4320,
+     false,
+     0.0,
+     4320
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     197,
+     true,
+     18.4,
+     197
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     398,
+     false,
+     27.2,
+     398
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     31.7,
+     20
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 55047,
+   "context_added_tokens": 6603,
+   "cost_usd": 0.250577,
+   "cumulative_cost_usd": 1.360224
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 5,
+   "id": "b9ryxa",
+   "task": "t5-lumen-tracing-mode",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 92,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 1,
+   "result_chars": 1030,
+   "delivered_chars": 1030,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 9.8,
+   "hook_chars": 0,
+   "calls_by_tool": {
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     160,
+     true,
+     0.0,
+     160
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     870,
+     false,
+     6.7,
+     870
+    ]
+   ],
+   "turns": 3,
+   "context_after_tokens": 57865,
+   "context_added_tokens": 2818,
+   "cost_usd": 0.135923,
+   "cumulative_cost_usd": 1.496146
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 6,
+   "id": "fttq3r",
+   "task": "t4-tag-add",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 83,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 0,
+   "result_chars": 4919,
+   "delivered_chars": 4919,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 15.0,
+   "hook_chars": 3159,
+   "calls_by_tool": {
+    "describe_tools": 1,
+    "call_tool": 3
+   },
+   "call_log": [
+    [
+     "describe_tools",
+     2951,
+     false,
+     0.0,
+     2951
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1847,
+     false,
+     4.6,
+     1847
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     76,
+     false,
+     8.9,
+     76
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     45,
+     false,
+     12.9,
+     45
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 62221,
+   "context_added_tokens": 4356,
+   "cost_usd": 0.197585,
+   "cumulative_cost_usd": 1.693731
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 7,
+   "id": "j97fzv",
+   "task": "t3-spawn-support",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 11,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 1,
+   "result_chars": 904,
+   "delivered_chars": 904,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 12.3,
+   "hook_chars": 1442,
+   "calls_by_tool": {
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     176,
+     true,
+     0.0,
+     176
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     728,
+     false,
+     9.3,
+     728
+    ]
+   ],
+   "turns": 3,
+   "context_after_tokens": 66404,
+   "context_added_tokens": 4183,
+   "cost_usd": 0.174861,
+   "cumulative_cost_usd": 1.868592
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 8,
+   "id": "f68bju",
+   "task": "t6-imc-stick-scale",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 149,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 0,
+   "result_chars": 1910,
+   "delivered_chars": 1910,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 12.5,
+   "hook_chars": 2661,
+   "calls_by_tool": {
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     233,
+     false,
+     0.0,
+     233
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1677,
+     false,
+     6.5,
+     1677
+    ]
+   ],
+   "turns": 3,
+   "context_after_tokens": 70499,
+   "context_added_tokens": 4095,
+   "cost_usd": 0.16216,
+   "cumulative_cost_usd": 2.030752
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 9,
+   "id": "fs4fn6",
+   "task": "t2-sm-ramp-collision",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 133,
+   "check_detail": "",
+   "calls": 1,
+   "errors": 0,
+   "result_chars": 66,
+   "delivered_chars": 66,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 2.5,
+   "hook_chars": 2325,
+   "calls_by_tool": {
+    "call_tool": 1
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     66,
+     false,
+     0.0,
+     66
+    ]
+   ],
+   "turns": 2,
+   "context_after_tokens": 71397,
+   "context_added_tokens": 898,
+   "cost_usd": 0.080753,
+   "cumulative_cost_usd": 2.111505
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 10,
+   "id": "mnryv3",
+   "task": "t1-flatcol-specular",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 195,
+   "check_detail": "",
+   "calls": 4,
+   "errors": 1,
+   "result_chars": 1061,
+   "delivered_chars": 1061,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 22.5,
+   "hook_chars": 5042,
+   "calls_by_tool": {
+    "call_tool": 4
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     179,
+     false,
+     0.0,
+     179
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     344,
+     true,
+     8.1,
+     344
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     518,
+     false,
+     15.4,
+     518
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     19.9,
+     20
+    ]
+   ],
+   "turns": 5,
+   "context_after_tokens": 76275,
+   "context_added_tokens": 4878,
+   "cost_usd": 0.258311,
+   "cumulative_cost_usd": 2.369816
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 11,
+   "id": "asrc9g",
+   "task": "t5-jump-context-controllers",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 256,
+   "check_detail": "",
+   "calls": 7,
+   "errors": 0,
+   "result_chars": 34099,
+   "delivered_chars": 34099,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 75.6,
+   "hook_chars": 2572,
+   "calls_by_tool": {
+    "call_tool": 5,
+    "describe_toolsets": 1,
+    "describe_tools": 1
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1567,
+     false,
+     0.0,
+     1567
+    ],
+    [
+     "describe_toolsets",
+     18114,
+     false,
+     11.4,
+     18114
+    ],
+    [
+     "describe_tools",
+     7164,
+     false,
+     15.6,
+     7164
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     223,
+     false,
+     31.4,
+     223
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     2733,
+     false,
+     42.7,
+     2733
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     2719,
+     false,
+     53.2,
+     2719
+    ],
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     1579,
+     false,
+     67.3,
+     1579
+    ]
+   ],
+   "turns": 8,
+   "context_after_tokens": 103486,
+   "context_added_tokens": 27211,
+   "cost_usd": 0.63522,
+   "cumulative_cost_usd": 3.005036
+  },
+  {
+   "session": "mbpea7",
+   "arm": "hook",
+   "group": 1,
+   "part": 12,
+   "id": "8p4bu4",
+   "task": "t1-normalmap-compression",
+   "ran": true,
+   "passed": true,
+   "check_error": false,
+   "done_called": true,
+   "answer_chars": 115,
+   "check_detail": "",
+   "calls": 2,
+   "errors": 0,
+   "result_chars": 280,
+   "delivered_chars": 280,
+   "budget_cuts": 0,
+   "budget_cut_chars": 0,
+   "seconds": 4.8,
+   "hook_chars": 4269,
+   "calls_by_tool": {
+    "call_tool": 2
+   },
+   "call_log": [
+    [
+     "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+     260,
+     false,
+     0.0,
+     260
+    ],
+    [
+     "EditorToolset.AssetToolset.SaveAsset",
+     20,
+     false,
+     2.7,
+     20
+    ]
+   ],
+   "turns": 4,
+   "context_after_tokens": 105111,
+   "context_added_tokens": 1625,
+   "cost_usd": 0.202808,
+   "cumulative_cost_usd": 3.207845
+  }
+ ],
+ "split": "test"
+}

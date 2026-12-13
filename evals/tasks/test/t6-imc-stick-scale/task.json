@@ -1,0 +1,8 @@
+{
+  "id": "t6-imc-stick-scale",
+  "category": "input",
+  "request": "By what factor does IMC_Combat scale the gamepad left stick input for movement?",
+  "notes": "Question task. Likely tools: EditorToolset.ObjectToolset.GetProperties (on the mapping context, then on the scale modifier object the mapping references) or EditorToolset.ObjectToolset.ListProperties; editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python also works. Hard to discover: no toolset authors or reads Enhanced Input mapping contexts (InputToolset only drives input at runtime), the scale sits in an instanced modifier that a first property read shows only as a reference, and IMC_Default has the same mapping with a scale of 1, which is the wrong answer.",
+  "reference": {"answer": "50: the left stick's Move mapping has a Scalar modifier of X 50, Y 50, Z 1, applied after a 0.2 radial dead zone."},
+  "wrong": {"answer": "1: the left stick movement input is not scaled, only a 0.2 radial dead zone is applied."}
+}

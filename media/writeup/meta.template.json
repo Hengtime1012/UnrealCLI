@@ -1,0 +1,39 @@
+{
+  "slug": "unrealcli",
+  "title": "UnrealCLI: what it costs an AI agent to find the right tools among Unreal's {{C.tools}}",
+  "dek": "The Unreal Engine 5.9 Preview exposes {{C.tools}} editor tools to AI agents, and in my runs with its own tool search, {{T.stock.read_discovery_share}} of what an agent got back from tools per task was the catalog, not the project. I built a router that reads the request first and hands the agent a short list of candidate tools: on labeled requests it only tied a simple baseline, and on {{T.tasks}} held-out tasks, one per fresh session, its gateway cut the context a task adds by {{T.gateway.vs.tokens_cut}} on average against Unreal's tool search ({{T.arms}} setups, {{T.trials}} graded agent trials in all). Over one session of {{L.size_word}} tasks, the saving was {{L.gateway.vs.tokens_cut}}.",
+  "publishedAt": "2026-12-02",
+  "updatedAt": "2026-12-04",
+  "published": false,
+  "position": 1,
+  "github": "https://github.com/Hengtime1012/UnrealCLI",
+  "cover": {
+    "src": "/w/unrealcli/cover.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "UnrealCLI. The Unreal Engine 5.9 Preview ships {{C.tools}} tools for AI agents. With its own tool search, {{T.stock.read_discovery_share}} of what an agent got back per task was the catalog. {{T.gateway.vs.tokens_cut}} less context added per task on average with the UnrealCLI gateway, against Unreal's own tool search, on {{T.tasks}} held-out tasks, one per session, each graded inside the editor. Mean tokens a task added: Unreal's own tool search {{T.stock.tokens}}, UnrealCLI route call {{T.route.tokens}}, UnrealCLI prompt hook {{T.hook.tokens}}, UnrealCLI gateway {{T.gateway.tokens}}."
+  },
+  "og": {
+    "src": "/w/unrealcli/og.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "UnrealCLI. The Unreal Engine 5.9 Preview ships {{C.tools}} tools for AI agents. With its own tool search, {{T.stock.read_discovery_share}} of what an agent got back per task was the catalog. {{T.gateway.vs.tokens_cut}} less context added per task on average with the UnrealCLI gateway, against Unreal's own tool search, on {{T.tasks}} held-out tasks, one per session, each graded inside the editor. Mean tokens a task added: Unreal's own tool search {{T.stock.tokens}}, UnrealCLI route call {{T.route.tokens}}, UnrealCLI prompt hook {{T.hook.tokens}}, UnrealCLI gateway {{T.gateway.tokens}}."
+  },
+  "film": {
+    "src": "/w/unrealcli/film.mp4",
+    "poster": "/w/unrealcli/poster.webp",
+    "caption": "The film: {{V.opening_caption}}{{V.replay_lead}} replayed call by call from the logs, under Unreal's own tool search ({{T.replay.base.calls}} calls, {{T.replay.base.chars}} characters of results received) and through the UnrealCLI gateway ({{T.replay.arm.calls}} calls, {{T.replay.arm.chars}}), then the averages over {{T.tasks}} tasks and what one session of {{L.size}} tasks added and cost. The replayed task's saving in tokens is the closest to the mean ({{T.replay.saving}} tokens against a mean saving of {{T.replay.mean_saving}}); as a share it saved {{T.replay.change_cut}}, against {{T.gateway.vs.tokens_cut}} on average. It is also the one task where the gateway cut a reply to its {{G.max_result_chars}}-character limit. No sound.",
+    "title": "Film: one request, two real runs (no sound)",
+    "description": "<p>A short film with no sound, drawn from the run's logs.</p>{{V.opening_html}}<p>{{V.title_lead}}: the Unreal Engine 5.9 Preview ships {{C.tools}} tools for AI agents, in {{C.toolsets}} toolsets, and before an agent can use a tool, it has to find it. This is what finding costs, measured on real agent runs.</p><p>Then one request is replayed as two lists of tool calls, side by side: <q>{{T.replay.request}}</q> Each row is a call and the characters of its reply that reached the agent.</p><p>Under Unreal's own tool search: {{T.replay.base.calls}} calls, {{T.replay.base.chars}} characters received, and the task added {{T.replay.base.tokens}} tokens to the agent's context.</p>{{T.replay.base.calls_html}}<p>Through the UnrealCLI gateway: {{T.replay.arm.calls}} calls, {{T.replay.arm.chars}} characters received, and the task added {{T.replay.arm.tokens}} tokens.</p>{{T.replay.arm.calls_html}}<p>A label above both lists then gives the change for this task: {{T.replay.change}} tokens added.</p><p>Next, two bars for all {{T.tasks}} held-out tasks. Under Unreal's tool search an agent received {{T.stock.read}} characters of tool results per task on average, {{T.stock.read_discovery_share}} of them replies of the engine's discovery tools. Through the gateway it received {{T.gateway.read}}, {{T.gateway.read_discovery_share}} of them discovery.</p><p>Then one bar per setup for the mean tokens a task added, each with how many of its trials passed: {{T.stock.tokens}} under Unreal's tool search ({{T.stock.passed}} of {{T.stock.trials}} passed), {{T.python.tokens}} with the instructed Python path ({{T.python.passed}} of {{T.python.trials}}), {{T.map.tokens}} with the pinned name map ({{T.map.passed}} of {{T.map.trials}}), {{T.route.tokens}} with the route call ({{T.route.passed}} of {{T.route.trials}}), {{T.hook.tokens}} with the prompt hook ({{T.hook.passed}} of {{T.hook.trials}}), {{T.gateway.tokens}} through the gateway ({{T.gateway.passed}} of {{T.gateway.trials}}) and {{T.route0.tokens}} with the route call as it was before the fixes ({{T.route0.passed}} of {{T.route0.trials}}).</p><p>Then a card asks what happens in one session of {{L.size}} tasks, where one agent does {{L.size}} held-out tasks in a row ({{L.each}} sessions per setup, mean per session). Two groups of three bars answer. Tokens the session added: {{L.stock.tokens}} under Unreal's tool search, {{L.hook.tokens}} with the prompt hook ({{L.hook.vs.tokens}}) and {{L.gateway.tokens}} through the gateway ({{L.gateway.vs.tokens}}). Cost of the session at list prices: {{L.stock.cost}}, {{L.hook.cost}} ({{L.hook.vs.cost}}) and {{L.gateway.cost}} ({{L.gateway.vs.cost}}). A line under them says that {{L.passed}} of {{L.requests}} requests passed their check and that {{L.each}} sessions per setup are too few for an interval.</p><p>It closes with the limits: one model, one small project, one run of each, {{L.each}} long sessions per setup, tasks written by AI agents, and agents that reached the editor through a command-line client. Every number in the film is read from the result files in the repository, whose address ends the film.</p>",
+    "width": 1920,
+    "height": 1080
+  },
+  "keyNumbers": [
+    { "value": "{{C.tools}}", "label": "editor tools the Unreal Engine 5.9 Preview exposes to agents" },
+    { "value": "{{T.stock.read_discovery_share}}", "label": "of what came back per task under Unreal's tool search was catalog discovery (one task per session)" },
+    { "value": "{{T.gateway.vs.tokens}}", "label": "mean context added per task through the UnrealCLI gateway against Unreal's tool search, lower on {{T.gateway.vs.tokens_lower_on}} of {{T.tasks}} tasks (one task per session; route call {{T.route.vs.tokens}}, prompt hook {{T.hook.vs.tokens}}); {{T.passed}} of {{T.trials}} trials passed their check" },
+    { "value": "{{L.gateway.vs.tokens}}", "label": "context added over one session of {{L.size}} tasks through the gateway, and {{L.gateway.vs.cost}} in cost ({{L.each_word}} sessions per setup, so no interval; prompt hook {{L.hook.vs.tokens}} and {{L.hook.vs.cost}}); all {{L.requests}} requests passed" }
+  ],
+  "tags": ["Unreal Engine", "AI agents", "MCP", "Evals", "Open source"],
+  "shareText": "The Unreal Engine 5.9 Preview ships {{C.tools}} tools for AI agents. I measured what it costs an agent to find the right ones, on {{T.tasks}} held-out tasks."
+}

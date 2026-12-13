@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="345" viewBox="0 0 800 345" role="img" aria-labelledby="ucli-1267b69cd4-title ucli-1267b69cd4-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="ucli-1267b69cd4-title">Tool text in the model&#x27;s context, Unreal Engine 5.9</title>
+<desc id="ucli-1267b69cd4-desc">1,872 tools in 106 toolsets. Characters on a log scale: each gridline is 10× the one before. Every tool definition, up front: 1,605,392; Toolset listing (list_toolsets): 35,337; One toolset described (mean): 5,285; One tool described (mean): 1,595; UnrealCLI pack (mean): 3,225.</desc>
+<line x1="220.5" y1="83.4" x2="220.5" y2="283.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="371.5" y1="83.4" x2="371.5" y2="283.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="523.5" y1="83.4" x2="523.5" y2="283.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="674.5" y1="83.4" x2="674.5" y2="283.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<text x="220.93" y="298.5" font-size="11" fill="#78797d" text-anchor="middle">1,000</text>
+<text x="371.99" y="298.5" font-size="11" fill="#78797d" text-anchor="middle">10,000</text>
+<text x="523.04" y="298.5" font-size="11" fill="#78797d" text-anchor="middle">100,000</text>
+<text x="674.1" y="298.5" font-size="11" fill="#78797d" text-anchor="middle">1,000,000</text>
+<line x1="220.5" y1="83.4" x2="220.5" y2="283.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.9"/>
+<text x="208.93" y="107.96" font-size="13" fill="#78797d" text-anchor="end">Every tool definition, up front</text>
+<path d="M220.93 91.41H701.15A4 4 0 0 1 705.15 95.41V111.41A4 4 0 0 1 701.15 115.41H220.93Z" fill="#8b949e"/>
+<text x="711.15" y="107.61" font-size="12" fill="#78797d">1,605,392</text>
+<text x="208.93" y="147.98" font-size="13" fill="#78797d" text-anchor="end">Toolset listing (list_toolsets)</text>
+<path d="M220.93 131.43H450.8A4 4 0 0 1 454.8 135.43V151.43A4 4 0 0 1 450.8 155.43H220.93Z" fill="#8b949e"/>
+<text x="460.8" y="147.63" font-size="12" fill="#78797d">35,337</text>
+<text x="208.93" y="188" font-size="13" fill="#78797d" text-anchor="end">One toolset described (mean)</text>
+<path d="M220.93 171.45H326.15A4 4 0 0 1 330.15 175.45V191.45A4 4 0 0 1 326.15 195.45H220.93Z" fill="#8b949e"/>
+<text x="336.15" y="187.65" font-size="12" fill="#78797d">5,285</text>
+<text x="208.93" y="228.02" font-size="13" fill="#78797d" text-anchor="end">One tool described (mean)</text>
+<path d="M220.93 211.47H247.56A4 4 0 0 1 251.56 215.47V231.47A4 4 0 0 1 247.56 235.47H220.93Z" fill="#8b949e"/>
+<text x="257.56" y="227.67" font-size="12" fill="#78797d">1,595</text>
+<text x="208.93" y="268.04" font-size="13" fill="#78797d" text-anchor="end" font-weight="bold">UnrealCLI pack (mean)</text>
+<path d="M220.93 251.49H293.75A4 4 0 0 1 297.75 255.49V271.49A4 4 0 0 1 293.75 275.49H220.93Z" fill="#1a86d4"/>
+<text x="303.75" y="267.69" font-size="12" fill="#78797d" font-weight="bold">3,225</text>
+<text x="24" y="39" font-size="20" fill="#78797d" font-weight="bold">Tool text in the model&#x27;s context, Unreal Engine 5.9</text>
+<text x="24" y="61.4" font-size="14" fill="#78797d">1,872 tools in 106 toolsets. Characters on a log scale: each gridline is 10× the one before.</text>
+<text x="24" y="333" font-size="11.5" fill="#78797d">Source: evals/results/catalog_ue59.json, evals/results/routing_test.json</text>
+</svg>

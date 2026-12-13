@@ -1,0 +1,684 @@
+{
+  "version": 3,
+  "about": "Hand-written Unreal Engine vocabulary: the words people use, mapped to concepts. It adds synonyms that tool descriptions never contain (HUD, VFX, cutscene) and names the conventions the editor does not publish (asset prefixes). It is a prior, not a requirement: routing still works from the catalog text alone for toolsets this file has never heard of.",
+  "domains": {
+    "blueprint": {
+      "label": "Blueprint visual scripting",
+      "terms": ["blueprint", "blueprints", "bp", "event graph", "graph node", "pin", "pins", "construction script", "event dispatcher", "custom event", "function graph", "macro", "blueprint variable", "blueprint interface", "kismet", "visual script", "visual scripting", "node graph"],
+      "anchors": ["blueprint", "graph", "node", "pin"],
+      "toolsets": ["BlueprintToolsets.", "toolsets.blueprint", "blueprint_diff", "SequencerDirectorToolset"],
+      "classes": ["Blueprint", "EdGraph", "EdGraphNode", "BlueprintGeneratedClass"],
+      "prefixes": ["BP_", "BPI_", "BPC_", "BFL_", "BML_"],
+      "strong": ["blueprint", "blueprints", "bp", "kismet"]
+    },
+    "material": {
+      "label": "Materials and material instances",
+      "terms": ["material", "materials", "material instance", "material function", "shader", "surface", "roughness", "metallic", "base color", "basecolor", "emissive", "emission", "opacity", "translucent", "tint", "glow", "normal map", "specular", "scalar parameter", "vector parameter", "texture parameter", "material parameter", "pbr", "master material", "material graph"],
+      "anchors": ["material", "parameter", "instance"],
+      "toolsets": ["MaterialToolset", "MaterialInstanceToolset"],
+      "classes": ["Material", "MaterialInstanceConstant", "MaterialInterface", "MaterialFunction", "MaterialInstance", "MaterialParameterCollection"],
+      "prefixes": ["M_", "MI_", "MF_", "MPC_", "ML_"],
+      "strong": ["material", "materials", "shader", "roughness", "metallic", "emissive", "basecolor", "pbr"]
+    },
+    "texture": {
+      "label": "Textures and procedural texture graphs",
+      "terms": ["texture", "textures", "image", "png", "jpg", "tga", "pixel", "pixels", "texture graph", "gradient", "curve atlas", "color ramp", "resolution", "mip", "mipmap"],
+      "anchors": ["texture"],
+      "toolsets": ["TextureToolset", "TextureGraphToolset", "CurveAtlasToolset"],
+      "classes": ["Texture", "Texture2D", "TextureGraph", "CurveLinearColorAtlas", "TextureRenderTarget2D"],
+      "prefixes": ["T_", "TG_", "RT_", "TX_"],
+      "strong": ["texture", "textures", "mip", "mipmap"]
+    },
+    "niagara": {
+      "label": "Niagara visual effects",
+      "terms": ["niagara", "particle", "particles", "particle system", "vfx", "fx", "visual effect", "visual effects", "emitter", "emitters", "spark", "sparks", "smoke", "fire", "explosion", "trail", "burst", "spawn rate", "sprite renderer", "ribbon", "effect"],
+      "anchors": ["niagara", "emitter", "system"],
+      "toolsets": ["NiagaraToolsets."],
+      "classes": ["NiagaraSystem", "NiagaraEmitter", "NiagaraScript", "NiagaraComponent"],
+      "prefixes": ["NS_", "NE_", "NM_", "FX_", "VFX_"],
+      "strong": ["niagara", "particle", "particles", "vfx", "emitter", "emitters"]
+    },
+    "animation": {
+      "label": "Skeletal animation",
+      "terms": ["animation", "animations", "anim", "anims", "animate", "animating", "montage", "anim montage", "blend space", "blendspace", "anim blueprint", "animation blueprint", "anim graph", "state machine", "pose", "retarget", "retargeting", "notify", "anim notify", "root motion", "skeleton", "bone", "bones", "aim offset", "locomotion", "motion matching", "pose search", "anim sequence", "keyframe animation", "motion trail"],
+      "anchors": ["animation", "anim", "skeleton", "bone"],
+      "toolsets": ["SequencerAnimTools", "SkeletalMeshToolset"],
+      "classes": ["AnimSequence", "AnimMontage", "AnimBlueprint", "BlendSpace", "Skeleton", "AnimInstance", "AimOffsetBlendSpace", "PoseSearchDatabase"],
+      "prefixes": ["ABP_", "AM_", "AS_", "A_", "BS_", "AO_", "SKEL_", "RTG_", "IK_", "PSD_", "PSS_"],
+      "strong": ["animation", "animations", "anim", "anims", "montage", "blendspace", "retarget", "retargeting", "skeleton", "bone", "bones"]
+    },
+    "controlrig": {
+      "label": "Control Rig",
+      "terms": ["control rig", "controlrig", "rig", "rigging", "rig hierarchy", "rig control", "rig controls", "ik", "fk", "full body ik", "rig graph", "rigvm", "control shape"],
+      "anchors": ["control", "rig", "hierarchy"],
+      "toolsets": ["ControlRig", "controlrig"],
+      "classes": ["ControlRig", "ControlRigBlueprint", "RigVMGraph"],
+      "prefixes": ["CR_", "CTRL_"],
+      "strong": ["controlrig", "rig", "rigging", "rigvm"]
+    },
+    "sequencer": {
+      "label": "Sequencer and cinematics",
+      "terms": ["sequencer", "sequence", "sequences", "level sequence", "cinematic", "cinematics", "cutscene", "cutscenes", "cut scene", "camera cut", "camera cuts", "shot", "shots", "track", "tracks", "section", "keyframe", "keyframes", "key frame", "playback range", "frame rate", "fade track", "movie scene", "binding", "possessable", "spawnable", "subsequence", "time warp", "camera animation"],
+      "anchors": ["sequence", "track", "section", "binding", "key"],
+      "toolsets": ["LevelSequenceEditor.", "SequencerScripting", "SequenceValidator", "TemplateSequenceEditor", "SequencerDirectorToolset", "SequencerAnimTools", "WidgetAnimationToolset"],
+      "classes": ["LevelSequence", "MovieSceneSequence", "MovieSceneTrack", "MovieSceneSection", "MovieSceneFolder", "TemplateSequence"],
+      "prefixes": ["LS_", "SEQ_", "CIN_"],
+      "strong": ["sequencer", "cinematic", "cinematics", "cutscene", "cutscenes", "keyframe", "keyframes", "possessable", "spawnable", "subsequence"]
+    },
+    "level": {
+      "label": "Levels, actors and the editor viewport",
+      "terms": ["level", "levels", "map", "maps", "world", "actor", "actors", "spawn", "place", "placed", "outliner", "transform", "location", "rotation", "scale", "viewport", "selection", "selected", "select", "sublevel", "streaming level", "world partition", "data layer", "component", "components", "scene", "light", "lights", "lighting", "camera", "player start", "static mesh actor", "attach", "parent", "label", "folder in the outliner", "pie", "play in editor", "focus", "show flag", "show flags", "view mode", "outliner folder"],
+      "anchors": ["level", "actor", "component", "viewport"],
+      "toolsets": ["EditorToolset.LevelToolset", "EditorToolset.ActorToolset", "EditorToolset.EditorAppToolset", "EditorToolset.PrimitiveToolset"],
+      "classes": ["Actor", "World", "Level", "SceneComponent", "ActorComponent", "StaticMeshActor"],
+      "prefixes": ["L_", "LVL_", "Lvl_", "Map_", "MAP_"],
+      "strong": ["level", "levels", "actor", "actors", "outliner", "viewport", "sublevel", "pie"]
+    },
+    "asset": {
+      "label": "Asset management",
+      "terms": ["asset", "assets", "content browser", "content folder", "rename", "move", "duplicate", "copy", "delete", "reference", "references", "referencers", "referenced", "dependency", "dependencies", "depends", "redirector", "redirectors", "metadata", "asset tag", "save", "unsaved", "dirty", "exists", "where is", "used by", "uses", "unused"],
+      "anchors": ["asset", "folder", "path"],
+      "toolsets": ["EditorToolset.AssetToolset"],
+      "classes": [],
+      "prefixes": [],
+      "strong": ["asset", "assets", "redirector", "redirectors", "referencers"],
+      "weak": ["where is", "used by"]
+    },
+    "ui": {
+      "label": "UMG, Slate and UI",
+      "terms": ["ui", "hud", "widget", "widgets", "umg", "user interface", "menu", "main menu", "pause menu", "button", "buttons", "text block", "progress bar", "health bar", "life bar", "canvas panel", "layout", "slate", "user widget", "widget blueprint", "widget tree", "common ui", "commonui", "focus", "widget animation", "named slot", "anchor", "anchors"],
+      "anchors": ["widget", "umg", "slate"],
+      "toolsets": ["UMGEditor.", "CommonUIToolset", "WidgetAnimationToolset", "WidgetStaticAnalysisToolset", "WidgetFinder", "SlateInspectorToolset", "SlateDebugger"],
+      "classes": ["WidgetBlueprint", "UserWidget", "Widget", "WidgetAnimation"],
+      "prefixes": ["WBP_", "W_", "UI_", "HUD_"],
+      "strong": ["hud", "widget", "widgets", "umg", "slate", "commonui"]
+    },
+    "ai": {
+      "label": "AI: behavior trees, EQS, State Tree, navigation",
+      "terms": ["ai", "behavior tree", "behaviour tree", "blackboard", "eqs", "environment query", "state tree", "statetree", "navmesh", "nav mesh", "navigation", "pathfinding", "path finding", "npc", "enemy ai", "perception", "bt task", "decorator", "bt service", "nav area", "world condition", "patrol"],
+      "anchors": ["behavior", "tree", "blackboard", "query", "state", "navigation"],
+      "toolsets": ["AIModuleToolset.", "state_tree_toolset", "NavMeshToolset", "WorldConditionsToolset"],
+      "classes": ["BehaviorTree", "BlackboardData", "EnvQuery", "StateTree", "NavigationData"],
+      "prefixes": ["BT_", "BB_", "EQS_", "ST_", "BTT_", "BTS_", "BTD_", "EnvQuery_"],
+      "strong": ["blackboard", "eqs", "statetree", "navmesh", "pathfinding"]
+    },
+    "audio": {
+      "label": "Audio and MetaSounds",
+      "terms": ["audio", "sound", "sounds", "metasound", "meta sound", "sound cue", "sound wave", "music", "sfx", "attenuation", "wav", "reverb", "volume", "pitch", "voice", "footstep"],
+      "anchors": ["sound", "audio", "metasound"],
+      "toolsets": ["MetaSoundToolset.", "SoundWaveToolset"],
+      "classes": ["SoundWave", "SoundCue", "MetaSoundSource", "SoundBase"],
+      "prefixes": ["SW_", "SC_", "MS_", "MSS_", "SFX_", "S_"],
+      "strong": ["metasound", "sfx", "attenuation"]
+    },
+    "physics": {
+      "label": "Physics, collision and cloth",
+      "terms": ["physics", "collision", "physics asset", "ragdoll", "constraint", "constraints", "rigid body", "physics body", "simulate physics", "chaos", "cloth", "clothing", "destruction", "geometry collection", "dataflow", "flesh", "collision shape", "capsule", "convex hull", "collision hull", "collision hulls", "simulate"],
+      "anchors": ["physics", "collision", "cloth", "constraint"],
+      "toolsets": ["PhysicsToolsets.", "ChaosClothAssetToolset", "DataflowAgent", "DataflowEditor"],
+      "classes": ["PhysicsAsset", "ChaosClothAsset", "Dataflow", "PhysicalMaterial"],
+      "prefixes": ["PA_", "PHYS_", "PM_", "GC_"],
+      "strong": ["physics", "collision", "ragdoll", "cloth", "chaos"]
+    },
+    "pcg": {
+      "label": "Procedural Content Generation",
+      "terms": ["pcg", "procedural", "procedural content", "procedural generation", "scatter", "scattering", "pcg graph", "point data", "surface sampler", "foliage scatter", "generate points"],
+      "anchors": ["pcg", "graph", "node"],
+      "toolsets": ["PCGEditor.", "PCGToolset."],
+      "classes": ["PCGGraph", "PCGNode", "PCGComponent"],
+      "prefixes": ["PCG_"],
+      "strong": ["pcg"]
+    },
+    "mesh": {
+      "label": "Static and skeletal meshes",
+      "terms": ["mesh", "meshes", "static mesh", "skeletal mesh", "lod", "lods", "nanite", "uv", "uvs", "socket", "sockets", "fbx", "morph target", "import mesh", "collision mesh", "vertex", "vertices", "triangle", "triangles", "primitive", "cube", "sphere", "deformer", "deformer graph"],
+      "anchors": ["mesh", "lod", "static", "skeletal"],
+      "toolsets": ["StaticMeshToolset", "SkeletalMeshToolset", "PrimitiveToolset", "OptimusScripting"],
+      "classes": ["StaticMesh", "SkeletalMesh", "OptimusDeformer"],
+      "prefixes": ["SM_", "SK_", "SKM_", "S_"],
+      "strong": ["mesh", "meshes", "lod", "lods", "nanite", "uvs", "fbx"]
+    },
+    "data": {
+      "label": "Data tables, structs, enums and tags",
+      "terms": ["data table", "datatable", "curve table", "string table", "data asset", "struct", "structure", "enum", "enumeration", "csv", "row", "rows", "data registry", "localization", "curve", "user defined struct", "user defined enum", "structs", "enums"],
+      "anchors": ["table", "row", "struct", "enum", "data"],
+      "toolsets": ["DataTableToolset", "CurveTableToolset", "StringTableToolset", "DataAssetToolset", "UserDefinedEnumToolset", "UserDefinedStructToolset", "DataRegistryToolset", "CurveAtlasToolset"],
+      "classes": ["DataTable", "CurveTable", "StringTable", "DataAsset", "UserDefinedEnum", "UserDefinedStruct"],
+      "prefixes": ["DT_", "CT_", "DA_", "E_", "F_", "ENUM_", "STR_"],
+      "strong": ["datatable"]
+    },
+    "gas": {
+      "label": "Gameplay Ability System and gameplay tags",
+      "terms": ["gameplay ability", "ability system", "gas", "gameplay effect", "attribute set", "gameplay cue", "cooldown", "ability", "abilities", "gameplay tag", "gameplay tags", "tag source"],
+      "anchors": ["ability", "gameplay", "cue", "attribute", "tag"],
+      "toolsets": ["GASToolsets.", "GameplayTagsToolset"],
+      "classes": ["GameplayAbility", "AttributeSet", "AbilitySystemComponent"],
+      "prefixes": ["GA_", "GE_", "GC_"],
+      "strong": ["gas"]
+    },
+    "input": {
+      "label": "Input",
+      "terms": ["input", "enhanced input", "input action", "mapping context", "key binding", "keybinding", "controller", "gamepad", "keyboard", "key press", "press a key", "hold a key"],
+      "anchors": ["input", "action", "key"],
+      "toolsets": ["InputToolset", "DataAssetToolset"],
+      "classes": ["InputAction", "InputMappingContext"],
+      "prefixes": ["IA_", "IMC_"],
+      "strong": ["gamepad", "keybinding"]
+    },
+    "performance": {
+      "label": "Profiling and performance",
+      "terms": ["performance", "profile", "profiling", "profiler", "fps", "frame rate drop", "frame time", "slow", "optimize", "optimization", "gpu", "cpu", "stats", "hitch", "hitches", "csv profiler", "bottleneck", "draw calls", "render pass", "expensive"],
+      "anchors": ["profiler", "stats", "gpu", "frame"],
+      "toolsets": ["PerfToolset."],
+      "classes": [],
+      "prefixes": [],
+      "strong": ["fps", "gpu", "hitch", "hitches"],
+      "weak": ["frame rate drop"]
+    },
+    "debug": {
+      "label": "Logs, console, cheats, tests and debugging",
+      "terms": ["log", "logs", "output log", "error", "errors", "warning", "warnings", "crash", "console", "cvar", "console variable", "console command", "cheat", "debug", "debugging", "rewind debugger", "breakpoint", "verbosity", "automation test", "run tests", "unit test", "functional test", "test", "play session", "message log"],
+      "anchors": ["log", "console", "debugger", "test"],
+      "toolsets": ["ConsoleToolset.", "CheatsToolset", "RewindDebuggerToolset", "AutomationTestToolset", "UMGDebuggerSubsystem", "SlateDebugger"],
+      "classes": [],
+      "prefixes": [],
+      "strong": ["cvar", "cheat"],
+      "weak": ["run tests", "unit test"]
+    },
+    "project": {
+      "label": "Project settings, plugins and game features",
+      "terms": ["setting", "settings", "project settings", "config", "ini", "plugin", "plugins", "enable plugin", "game feature", "game features", "default game mode", "editor preferences", "preference", "preferences", "editor setting", "editor settings", "project setting"],
+      "anchors": ["config", "setting", "plugin"],
+      "toolsets": ["ConfigSettingsToolset", "PluginToolset", "GameFeaturesToolset"],
+      "classes": [],
+      "prefixes": [],
+      "strong": ["plugin", "plugins"]
+    },
+    "code": {
+      "label": "Python, C++ and files",
+      "terms": ["python", "script", "c++", "cpp", "compile", "recompile", "live coding", "hot reload", "source file", "header", "uproperty", "ufunction", "uclass", "build", "read file", "write file", "directory", "download"],
+      "anchors": ["python", "compile", "file"],
+      "toolsets": ["python_scripting", "LiveCodingToolset", "FileSystemToolset"],
+      "classes": [],
+      "prefixes": [],
+      "generic": true
+    },
+    "capture": {
+      "label": "Screenshots, recording and media",
+      "terms": ["screenshot", "screenshots", "capture", "record", "recording", "video", "thumbnail", "render a frame", "viewport capture", "mp4", "take a picture", "image of the viewport"],
+      "anchors": ["capture", "screenshot", "viewport", "record"],
+      "toolsets": ["SceneCaptureToolset", "MediaToolset"],
+      "classes": [],
+      "prefixes": [],
+      "strong": ["screenshot", "screenshots"]
+    },
+    "sourcecontrol": {
+      "label": "Source control",
+      "terms": ["source control", "revision control", "perforce", "p4", "git", "check out", "checkout", "submit", "revert", "changelist", "commit", "sync", "diff", "read only", "checked out", "check in", "file history", "revision history", "revisions", "who changed"],
+      "anchors": ["source", "control", "changelist", "revert"],
+      "toolsets": ["SourceControl."],
+      "classes": [],
+      "prefixes": [],
+      "generic": true
+    },
+    "properties": {
+      "label": "Generic object properties and classes",
+      "terms": ["property", "properties", "default value", "class default", "subclass", "subclasses", "derived class", "object property", "reflection"],
+      "anchors": ["property", "class", "object"],
+      "toolsets": ["EditorToolset.ObjectToolset"],
+      "classes": [],
+      "prefixes": [],
+      "generic": true
+    },
+    "history": {
+      "label": "Undo history",
+      "terms": ["undo", "redo", "undo history", "transaction", "what changed", "recent changes"],
+      "anchors": ["undo", "history", "transaction"],
+      "toolsets": ["UndoHistoryToolset"],
+      "classes": [],
+      "prefixes": [],
+      "generic": true
+    },
+    "marketplace": {
+      "label": "Fab marketplace",
+      "terms": ["fab", "marketplace", "quixel", "megascans", "asset store", "download an asset", "free assets"],
+      "anchors": ["fab", "listing"],
+      "toolsets": ["FabToolset"],
+      "classes": [],
+      "prefixes": [],
+      "strong": ["fab", "quixel", "megascans", "marketplace"]
+    },
+    "dialogue": {
+      "label": "Conversation graphs",
+      "terms": ["conversation", "dialogue", "dialog", "speaker", "conversation graph"],
+      "anchors": ["conversation"],
+      "toolsets": ["conversation_toolset"],
+      "classes": ["ConversationDatabase"],
+      "prefixes": []
+    },
+    "agent": {
+      "label": "Agent skills and assistant context",
+      "terms": ["skill", "skills", "agent skill", "assistant", "claude plugin", "agents.md"],
+      "anchors": ["skill", "capability"],
+      "toolsets": ["AgentSkillToolset", "AgentPluginToolset", "AIAssistantToolset"],
+      "classes": [],
+      "prefixes": [],
+      "generic": true
+    },
+    "terrain": {
+      "label": "Landscape, foliage and water",
+      "terms": ["landscape", "terrain", "heightmap", "height map", "foliage", "grass", "tree", "trees", "water", "ocean", "river", "lake", "sculpt"],
+      "anchors": ["landscape", "foliage", "water"],
+      "toolsets": [],
+      "classes": ["Landscape", "LandscapeProxy", "FoliageType", "WaterBody"],
+      "prefixes": [],
+      "strong": ["landscape", "terrain", "heightmap", "foliage"]
+    },
+    "mvvm": {
+      "label": "View models (MVVM)",
+      "terms": ["mvvm", "viewmodel", "view model", "view models", "field notify", "view binding", "view bindings"],
+      "anchors": ["view", "model", "binding"],
+      "toolsets": ["MVVMToolset"],
+      "classes": ["MVVMViewModel"],
+      "prefixes": ["VM_"],
+      "strong": ["mvvm", "viewmodel"]
+    }
+  },
+  "verbs": {
+    "create": ["create", "make", "add", "new", "spawn", "build", "generate", "insert", "construct", "set up", "setup", "place", "author", "import", "duplicate", "copy"],
+    "delete": ["delete", "remove", "destroy", "clear", "erase", "get rid of", "wipe"],
+    "modify": ["set", "change", "update", "edit", "modify", "rename", "move", "adjust", "tweak", "increase", "decrease", "raise", "lower", "enable", "disable", "toggle", "turn on", "turn off", "assign", "replace", "apply", "reparent", "swap", "resize", "bigger", "smaller", "faster", "slower", "brighter", "darker", "hide", "unhide", "rotate"],
+    "connect": ["connect", "link", "wire", "attach", "bind", "hook up", "plug"],
+    "disconnect": ["disconnect", "detach", "unbind", "unlink", "unplug", "break the link", "break the connection"],
+    "read": ["get", "show", "list", "find", "search", "read", "inspect", "describe", "check", "look up", "lookup", "count", "display", "print", "tell me", "what", "which", "where", "how many", "does", "is there", "are there", "who"],
+    "run": ["run", "execute", "play", "start", "stop", "simulate", "trigger", "call", "launch", "compile", "test", "record", "capture", "render", "export", "save", "validate", "profile", "take", "grab", "open", "close", "load", "reload", "undo", "redo", "select", "focus"]
+  },
+  "tool_verbs": {
+    "create": ["create", "add", "new", "spawn", "make", "insert", "duplicate", "import", "generate", "build", "place", "register"],
+    "delete": ["delete", "remove", "destroy", "clear", "unregister", "reset"],
+    "modify": ["set", "update", "rename", "move", "edit", "modify", "replace", "enable", "disable", "toggle", "assign", "apply", "reparent", "write", "wrap", "reorder", "change"],
+    "connect": ["connect", "attach", "bind", "link"],
+    "disconnect": ["disconnect", "detach", "unbind", "unlink", "break"],
+    "read": ["get", "list", "find", "search", "is", "has", "can", "read", "query", "describe", "does", "exists", "validate", "check", "count", "dump", "diff", "compare", "docs", "schema", "resolve", "trace", "snapshot", "inspect"],
+    "run": ["run", "execute", "play", "start", "stop", "compile", "capture", "record", "take", "launch", "simulate", "trigger", "wait", "save", "export", "load", "open", "close", "focus", "select", "press", "undo", "redo", "refresh", "reload", "sync", "submit", "revert", "check"]
+  },
+  "asset_prefixes": {
+    "BP_": "Blueprint",
+    "BPI_": "Blueprint",
+    "BPC_": "Blueprint",
+    "BFL_": "Blueprint",
+    "BML_": "Blueprint",
+    "WBP_": "WidgetBlueprint",
+    "W_": "WidgetBlueprint",
+    "UI_": "WidgetBlueprint",
+    "HUD_": "WidgetBlueprint",
+    "M_": "Material",
+    "MI_": "MaterialInstanceConstant",
+    "MF_": "MaterialFunction",
+    "MPC_": "MaterialParameterCollection",
+    "T_": "Texture2D",
+    "TX_": "Texture2D",
+    "RT_": "TextureRenderTarget2D",
+    "TG_": "TextureGraph",
+    "SM_": "StaticMesh",
+    "SK_": "SkeletalMesh",
+    "SKM_": "SkeletalMesh",
+    "SKEL_": "Skeleton",
+    "ABP_": "AnimBlueprint",
+    "AM_": "AnimMontage",
+    "AS_": "AnimSequence",
+    "A_": "AnimSequence",
+    "BS_": "BlendSpace",
+    "AO_": "AimOffsetBlendSpace",
+    "CR_": "ControlRigBlueprint",
+    "IK_": "IKRigDefinition",
+    "RTG_": "IKRetargeter",
+    "NS_": "NiagaraSystem",
+    "NE_": "NiagaraEmitter",
+    "FX_": "NiagaraSystem",
+    "VFX_": "NiagaraSystem",
+    "LS_": "LevelSequence",
+    "SEQ_": "LevelSequence",
+    "BT_": "BehaviorTree",
+    "BB_": "BlackboardData",
+    "EQS_": "EnvQuery",
+    "EnvQuery_": "EnvQuery",
+    "ST_": "StateTree",
+    "DT_": "DataTable",
+    "CT_": "CurveTable",
+    "DA_": "DataAsset",
+    "E_": "UserDefinedEnum",
+    "F_": "UserDefinedStruct",
+    "IA_": "InputAction",
+    "IMC_": "InputMappingContext",
+    "PA_": "PhysicsAsset",
+    "PHYS_": "PhysicsAsset",
+    "PM_": "PhysicalMaterial",
+    "SW_": "SoundWave",
+    "SC_": "SoundCue",
+    "MS_": "MetaSoundSource",
+    "MSS_": "MetaSoundSource",
+    "PCG_": "PCGGraph",
+    "GA_": "Blueprint",
+    "GE_": "Blueprint",
+    "GC_": "Blueprint",
+    "L_": "World",
+    "LVL_": "World",
+    "Lvl_": "World",
+    "Map_": "World",
+    "MAP_": "World",
+    "VM_": "MVVMViewModel",
+    "DG_": "OptimusDeformer"
+  },
+  "synonyms": {
+    "place": ["add", "scene", "spawn"],
+    "spawn": ["add", "scene"],
+    "put": ["add", "scene"],
+    "drop": ["add", "scene"],
+    "level": ["scene", "world"],
+    "map": ["level", "scene", "world"],
+    "world": ["scene", "level"],
+    "hud": ["widget", "umg"],
+    "menu": ["widget"],
+    "ui": ["widget", "umg"],
+    "particle": ["niagara", "emitter"],
+    "vfx": ["niagara"],
+    "effect": ["niagara"],
+    "cutscene": ["sequence", "sequencer"],
+    "cinematic": ["sequence", "sequencer"],
+    "roughness": ["scalar", "parameter"],
+    "metallic": ["scalar", "parameter"],
+    "opacity": ["scalar", "parameter"],
+    "tint": ["vector", "parameter", "color"],
+    "color": ["vector"],
+    "emissive": ["parameter"],
+    "rename": ["move", "label"],
+    "duplicate": ["copy"],
+    "copy": ["duplicate"],
+    "clone": ["duplicate", "copy"],
+    "delete": ["remove"],
+    "remove": ["delete"],
+    "erase": ["delete", "remove"],
+    "make": ["create", "add"],
+    "build": ["create"],
+    "new": ["create", "add"],
+    "show": ["get", "list"],
+    "find": ["search", "list", "get"],
+    "list": ["get", "find"],
+    "bigger": ["scale", "size"],
+    "smaller": ["scale", "size"],
+    "resize": ["scale", "size"],
+    "move": ["transform", "location"],
+    "rotate": ["transform", "rotation"],
+    "position": ["transform", "location"],
+    "screenshot": ["capture"],
+    "picture": ["capture", "screenshot"],
+    "record": ["capture", "recording"],
+    "error": ["log"],
+    "warning": ["log"],
+    "option": ["config", "setting"],
+    "music": ["sound", "audio"],
+    "anim": ["animation"],
+    "animation": ["anim"],
+    "reference": ["referencer", "dependency"],
+    "dependency": ["reference"],
+    "undo": ["transaction", "history"],
+    "hide": ["hidden"],
+    "visible": ["hidden", "visibility"],
+    "visibility": ["hidden"],
+    "open": ["load"],
+    "import": ["file"],
+    "character": ["actor"],
+    "enemy": ["actor"],
+    "player": ["actor"],
+    "variable": ["property"],
+    "property": ["variable"],
+    "field": ["property"],
+    "value": ["property"],
+    "struct": ["structure", "user", "defined"],
+    "enum": ["enumeration", "enumerator", "user", "defined"],
+    "swap": ["replace"],
+    "hull": ["convex", "collision"],
+    "play": ["pie", "start"],
+    "long": ["length", "duration"],
+    "longer": ["length", "duration"],
+    "shorter": ["length", "duration"],
+    "quick": ["length", "duration", "rate"]
+  },
+  "fallback_tools": ["EditorToolset.ObjectToolset.ListProperties", "EditorToolset.ObjectToolset.GetProperties", "EditorToolset.ObjectToolset.SetProperties", "editor_toolset.toolsets.python_scripting.PythonScriptingTools.search_symbols", "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python"],
+  "specific_tool_verbs": ["rename", "move", "replace", "reparent", "reorder", "merge", "duplicate", "import", "export", "reset", "clear", "remove", "delete", "destroy", "unregister", "revert", "submit", "sync", "break", "detach", "disconnect", "unbind", "unlink", "close", "reload", "unload", "discard", "purge", "wipe"],
+  "about_specific_tool_verbs": "A tool whose name starts with one of these verbs does one particular kind of change. It fits a request that names that change (the word, a synonym, or for delete and disconnect any word of that class), and is ranked down otherwise: adding a light is no reason to rename a folder.",
+  "chain_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+  "about_chain_tool": "The tool that runs a script which can call other tools. When a pack offers several steps, one line says they can go in one call.",
+  "class_name_words": {
+    "about": "Words that may stand for the last part of a class name when a request names a class in words: the editor's menus call SphereComponent 'Sphere Collision'.",
+    "component": ["component", "collision", "collider"]
+  },
+  "operations": {
+    "about": "Situations that call for particular tools whatever the topic, and steps a task of some shape needs besides its specialized tool. Each has regular expressions matched against the lowercased request, conditions on the decision ('when': intent, access, verbs, subjects, not_subjects, names ('unknown': the request uses a name the index does not know; 'placeable': such a name looks like the kind of asset the project's levels place actors from), and 'unled' meaning no specialized tool for the change clearly leads), or both, and the tools to offer: a list inside the list holds alternatives, preferred first. 'place' says where the step goes: 'first' before the best match, 'last' after it (the usual closing step). 'notes' are short hints per tool. Patterns are deliberately simple: no nested repetition.",
+    "open_asset": {
+      "why": "tells you which asset is open in the editor",
+      "patterns": [
+        "\\bi(?: have|'ve|ve)(?: got| currently)?(?: \\w+)? open\\b",
+        "\\b(?:that is|that's|which is|currently|already) open\\b",
+        "\\bi(?:'m| am) (?:looking at|working on|editing)\\b",
+        "\\b(?:in|on|to|from|of) the open (?:blueprint|widget|material|sequence|niagara system|system|graph|mesh|skeleton|asset|rig|montage|animation|data table|struct|enum|behavior tree|state tree|sound|texture|editor)\\b",
+        "\\b(?:this|the current|the open|the active) (?:blueprint|widget|material|sequence|niagara system|system|graph|mesh|skeleton|asset|rig|montage|animation|data table|struct|enum|behavior tree|state tree|sound|texture)\\b"
+      ],
+      "tools": ["EditorToolset.EditorAppToolset.GetOpenAssets"]
+    },
+    "selection": {
+      "why": "tells you what is selected",
+      "patterns": ["\\b(?:selected|selection)\\b", "\\bi(?: have|'ve|ve)(?: got)? (?:picked|highlighted)\\b"],
+      "tools": ["EditorToolset.EditorAppToolset.GetSelectedActors", "EditorToolset.EditorAppToolset.GetSelectedAssets"]
+    },
+    "current_level": {
+      "why": "tells you which level is loaded",
+      "patterns": [
+        "\\b(?:the current|the open|this|the loaded|the active) (?:level|map)\\b",
+        "\\b(?:level|map) (?:i have|i've got|ive got|that is|that's|which is|currently) (?:open|loaded)\\b"
+      ],
+      "tools": ["EditorToolset.LevelToolset.GetCurrentLevel"]
+    },
+    "find_assets": {
+      "why": "finds assets by name, class or folder; set the filter, since an empty one lists the whole project",
+      "patterns": [
+        "\\b(?:every|all|each|any)\\b[^.;?!]{0,80}\\b(?:in|across|throughout) (?:the |my |our )?(?:whole |entire )?(?:project|content browser|content folder|game)\\b",
+        "\\b(?:every|all|each|any)(?: of)?(?: the| my| our)? (?:\\w+ ){0,2}(?:assets|blueprints|materials|instances|textures|meshes|widgets|sequences|animations|montages|sounds|tables|systems|graphs|levels|maps)\\b(?! actors?)",
+        "\\bdo (?:we|i) (?:already |still )?have\\b",
+        "\\b(?:is|are) there (?:a|an|any|already)\\b"
+      ],
+      "tools": ["EditorToolset.AssetToolset.FindAssets"]
+    },
+    "where_used": {
+      "why": "lists what references an asset, live",
+      "patterns": [
+        "\\b(?:what|which|who|anything|something|anyone)\\b[^.;?!]{0,60}\\b(?:uses?|using|references?|referencing|refers? to|depends? on|relies on|points? to)\\b",
+        "\\b(?:used|referenced) by\\b|\\bin use\\b|\\breferencers?\\b|\\bstill (?:used|referenced)\\b",
+        "\\bwhat(?:'s| is| will| would| might)? (?:going to |gonna )?break",
+        "\\bwhat breaks\\b|\\b(?:will|would|could|does) (?:anything|something|it|that) break\\b",
+        "\\bsafe to (?:delete|remove)\\b|\\bcan i (?:safely )?(?:delete|remove)\\b"
+      ],
+      "tools": [["unrealcli.Router.where_used", "EditorToolset.AssetToolset.GetReferencers"]],
+      "notes": {"unrealcli.Router.where_used": "lists what references an asset, live; depth follows references several hops in one call"}
+    },
+    "depends_on": {
+      "why": "lists what an asset depends on, live",
+      "patterns": [
+        "\\bdoes\\b[^.;?!]{0,60}\\b(?:use|reference|depend on|need|require|rely on)\\b",
+        "\\bdependenc(?:y|ies) (?:of|for)\\b",
+        "\\bwhat (?:is|are)\\b[^.;?!]{0,40}\\b(?:made of|built from)\\b"
+      ],
+      "tools": [["unrealcli.Router.depends_on", "EditorToolset.AssetToolset.GetDependencies"]],
+      "notes": {"unrealcli.Router.depends_on": "lists what an asset depends on, live; depth follows dependencies several hops in one call"}
+    },
+    "python": {
+      "why": "runs a Python script in the editor",
+      "patterns": ["\\bpython\\b", "\\b(?:write|run|use|with) (?:a |an |some |the )?(?:editor |quick |little )?script\\b"],
+      "tools": ["editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python", "editor_toolset.toolsets.python_scripting.PythonScriptingTools.read_me"]
+    },
+    "add_component": {
+      "why": "adds a component to an actor or Blueprint",
+      "patterns": [
+        "\\b(?:add|attach|give|put|create|new)\\b[^.;?!]{0,50}\\bcomponent\\b",
+        "\\b(?:box|sphere|capsule) (?:collision|collider|trigger)\\b|\\b(?:collision|trigger) (?:box|sphere|capsule|volume)\\b"
+      ],
+      "tools": ["EditorToolset.ActorToolset.AddComponent"]
+    },
+    "console": {
+      "why": "runs a console command",
+      "patterns": [
+        "\\bconsole (?:command|variable)s?\\b|\\bcvars?\\b",
+        "\\bstat (?:unit|fps|gpu|game|memory|scenerendering|none)\\b",
+        "\\bslomo\\b|\\bslow[- ]?mo(?:tion)?\\b|\\btime dilation\\b|\\bgame speed\\b"
+      ],
+      "tools": ["ConsoleToolset.ConsoleToolset.RunConsoleCommand"]
+    },
+    "level_contents": {
+      "why": "lists the actors in the level, live; set the filter's name, actorType or tag, since an empty one returns every actor",
+      "patterns": [
+        "\\b(?:placed|sitting|spawned|used) in (?:the |my |this |our )?(?:\\w+ )?(?:level|map)\\b",
+        "\\bwhat(?:'s| is| are) in (?:the |my |this |our )?(?:\\w+ )?(?:level|map)\\b",
+        "\\b(?:actors?|instances?|copies) (?:are |of \\w+ )?(?:there )?in (?:the |my |this |our )?(?:\\w+ )?(?:level|map)\\b"
+      ],
+      "tools": ["EditorToolset.LevelToolset.FindActors"]
+    },
+    "save": {
+      "why": "saves an asset to disk",
+      "patterns": ["\\bsave (?:it|them|that|this|the|all|everything|my|both)\\b", "\\b(?:and|then) save\\b"],
+      "tools": ["EditorToolset.AssetToolset.SaveAsset"],
+      "place": "last"
+    },
+    "spawn": {
+      "why": "places a new actor in the level, from a class path or from an asset such as a Blueprint or a mesh",
+      "patterns": [
+        "\\b(?:add|place|put|spawn|drop|create|insert)\\b[^.;?!]{0,60}\\b(?:to|in|into|on|onto|at)\\s+(?:the |my |this |our |that )?(?:current |open |active |loaded |empty |new )?(?:level|map|scene|world)\\b",
+        "\\bspawn(?:s|ed|ing)? (?:a|an|the|another|one|two|three|some|\\d+)\\b",
+        "\\bplace (?:a|an|another|one|two|three|some|\\d+) "
+      ],
+      "when": {"access": ["write", "any"]},
+      "tools": ["EditorToolset.LevelToolset.AddToSceneFromClass", "EditorToolset.LevelToolset.AddToSceneFromAsset"],
+      "place": "first"
+    },
+    "find_actor_label": {
+      "why": "finds a placed actor by its label (filter.name): a name that is no asset may be an actor's",
+      "when": {"names": ["placeable"], "access": ["write", "any"], "intent": ["mutate", "build"]},
+      "tools": ["EditorToolset.LevelToolset.FindActors"],
+      "place": "first"
+    },
+    "spawn_class": {
+      "why": "places a new actor in the level, from a class path or from an asset such as a Blueprint or a mesh",
+      "when": {"access": ["write", "any"], "verbs": ["create"], "subjects": ["class"], "not_subjects": ["component", "asset", "blueprint"]},
+      "tools": ["EditorToolset.LevelToolset.AddToSceneFromClass", "EditorToolset.LevelToolset.AddToSceneFromAsset"],
+      "place": "first"
+    },
+    "change_properties": {
+      "why": "generic property tools, for a setting no specialized tool covers",
+      "when": {"access": ["write", "any"], "intent": ["mutate", "build"], "verbs": ["modify"], "unled": true},
+      "tools": ["EditorToolset.ObjectToolset.ListProperties", "EditorToolset.ObjectToolset.SetProperties", "EditorToolset.ObjectToolset.GetProperties"],
+      "notes": {
+        "EditorToolset.ObjectToolset.ListProperties": "finds a property's exact name: nameFilter is a regular expression",
+        "EditorToolset.ObjectToolset.SetProperties": "sets any property of an object: values is a JSON object as a string",
+        "EditorToolset.ObjectToolset.GetProperties": "reads values back, to check a change"
+      },
+      "place": "last"
+    },
+    "property_values": {
+      "why": "generic property tools, for a setting no specialized tool covers",
+      "patterns": ["\\b(?:of|to|=|at|is|be)\\s*-?\\d+(?:\\.\\d+)?\\b"],
+      "when": {"access": ["write", "any"], "intent": ["mutate", "build"], "unled": true},
+      "tools": ["EditorToolset.ObjectToolset.ListProperties", "EditorToolset.ObjectToolset.SetProperties", "EditorToolset.ObjectToolset.GetProperties"],
+      "notes": {
+        "EditorToolset.ObjectToolset.ListProperties": "finds a property's exact name: nameFilter is a regular expression",
+        "EditorToolset.ObjectToolset.SetProperties": "sets any property of an object: values is a JSON object as a string",
+        "EditorToolset.ObjectToolset.GetProperties": "reads values back, to check a change"
+      },
+      "place": "last"
+    },
+    "actor_components": {
+      "why": "lists an actor's components: a light's or a mesh's own settings are on one, addressed by the component's object path",
+      "when": {"access": ["write", "any"], "intent": ["mutate", "build"], "verbs": ["modify"], "subjects": ["actor", "level", "component"], "unled": true},
+      "tools": ["EditorToolset.ActorToolset.GetComponents"],
+      "place": "last"
+    },
+    "save_asset": {
+      "why": "the usual last step after creating or changing an asset: saves it to disk",
+      "when": {"access": ["write", "any"], "intent": ["mutate", "build"], "subjects": ["asset", "blueprint"]},
+      "tools": ["EditorToolset.AssetToolset.SaveAsset"],
+      "place": "last"
+    },
+    "compile_blueprint": {
+      "why": "the usual last step after changing a Blueprint's components, variables or graphs",
+      "patterns": ["\\b(?:components?|variables?|functions?|events?|nodes?|graphs?|pins?|parent|interfaces?|dispatchers?|macros?|defaults?|logic|timelines?)\\b"],
+      "when": {"access": ["write", "any"], "intent": ["mutate", "build"], "subjects": ["blueprint"]},
+      "tools": ["BlueprintToolsets.BlueprintToolset.CompileBlueprint"],
+      "place": "last"
+    },
+    "blueprint_defaults": {
+      "why": "returns a Blueprint's class default object: a variable's default value is set on it",
+      "patterns": ["\\bdefault(?:s|ing|ed)?\\b"],
+      "when": {"access": ["write", "any"], "intent": ["mutate", "build"], "subjects": ["blueprint"]},
+      "tools": ["BlueprintToolsets.BlueprintToolset.GetDefaultObject"],
+      "place": "last"
+    }
+  },
+  "asset_nouns": {
+    "about": "What people call a kind of asset -> its class. Longest phrase wins. Used to count and list assets, and to find the tool that makes a new one.",
+    "material instance": "MaterialInstanceConstant",
+    "material function": "MaterialFunction",
+    "material parameter collection": "MaterialParameterCollection",
+    "material": "Material",
+    "texture": "Texture2D",
+    "render target": "TextureRenderTarget2D",
+    "widget blueprint": "WidgetBlueprint",
+    "widget": "WidgetBlueprint",
+    "animation blueprint": "AnimBlueprint",
+    "anim blueprint": "AnimBlueprint",
+    "control rig": "ControlRigBlueprint",
+    "blueprint": "Blueprint",
+    "static mesh": "StaticMesh",
+    "skeletal mesh": "SkeletalMesh",
+    "skeleton": "Skeleton",
+    "level sequence": "LevelSequence",
+    "sequence": "LevelSequence",
+    "level": "World",
+    "map": "World",
+    "anim montage": "AnimMontage",
+    "montage": "AnimMontage",
+    "blend space": "BlendSpace",
+    "anim sequence": "AnimSequence",
+    "animation": "AnimSequence",
+    "niagara system": "NiagaraSystem",
+    "particle system": "NiagaraSystem",
+    "niagara emitter": "NiagaraEmitter",
+    "sound wave": "SoundWave",
+    "sound cue": "SoundCue",
+    "sound": "SoundWave",
+    "metasound": "MetaSoundSource",
+    "behavior tree": "BehaviorTree",
+    "blackboard": "BlackboardData",
+    "state tree": "StateTree",
+    "environment query": "EnvQuery",
+    "data table": "DataTable",
+    "curve table": "CurveTable",
+    "string table": "StringTable",
+    "data asset": "DataAsset",
+    "struct": "UserDefinedStruct",
+    "enum": "UserDefinedEnum",
+    "enumeration": "UserDefinedEnum",
+    "input action": "InputAction",
+    "mapping context": "InputMappingContext",
+    "physics asset": "PhysicsAsset",
+    "pcg graph": "PCGGraph",
+    "texture graph": "TextureGraph",
+    "curve atlas": "CurveLinearColorAtlas",
+    "gameplay ability": "GameplayAbility",
+    "gameplay effect": "GameplayEffect"
+  },
+  "generic_tools": {
+    "about": "The catalog's catch-all tools. Many tasks have one step no specialized tool covers (a collision preset, a default value), so these ride along at the end of a pack: with a change request both, with a read request only the reader.",
+    "write": ["EditorToolset.ObjectToolset.SetProperties", "EditorToolset.ObjectToolset.GetProperties"],
+    "read": ["EditorToolset.ObjectToolset.GetProperties"]
+  },
+  "about_grounding": "A request is tied to the Unreal editor by a project asset or content path, by a situation in the editor (an operation), or by an Unreal word. Unreal words are a domain's multi-word terms and the single words listed under its \"strong\". Everything else (\"test\", \"error\", \"rename\", \"python\") is ordinary developer vocabulary: it shapes the ranking but does not, alone, make the prompt hook speak. Domains marked \"generic\" never do."
+}

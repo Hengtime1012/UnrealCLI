@@ -1,0 +1,1956 @@
+{
+ "about": "Which commands of the legacy UE 5.7 bridge (evals/legacy/generated-registry.json) Unreal Engine 5.9's own toolsets now cover. Tool names are engine identifiers; notes are the reviewers' own words.",
+ "engine_version": "5.9.0-60738873",
+ "method": "Each command was compared with the engine's tool catalog by two language-model reviewers, half of the commands each. They read the full tool list and opened signatures where a match was not obvious. A script then checked that every command appears exactly once and that every engine tool named exists in the catalog. Nothing was verified by running the tools, and each command was seen by one reviewer only, so single rows can be wrong: treat the table as a reviewed starting point, not a proof.",
+ "gaps": [
+  "Animation asset authoring is the largest gap. No engine tool creates or edits montages, blend spaces, anim composites, pose assets, notifies or animation curves; montage sections and slots are not reachable at all.",
+  "Anim Blueprint graphs (state machines, states, transitions, Motion Matching nodes) have no tool.",
+  "Landscape and foliage editing is absent: creating landscapes, importing heightmaps or weightmaps, splines, layer info, painting or removing foliage.",
+  "Pose Search schemas and databases, Chooser tables and Movie Render Queue configs have no dedicated toolset; only generic data-asset creation, property edits and Python reach them.",
+  "Classic audio authoring is missing: Sound Cues, Sound Classes, Sound Mixes, attenuation, concurrency and reverb assets. Only MetaSound builders and SoundWave import and export exist.",
+  "Classic level streaming (adding, removing, showing or moving sublevels) has no tools; the level toolset targets World Partition, data layers and level instances.",
+  "Chaos destruction and the Water plugin have nothing beyond Dataflow asset creation and spawning by class.",
+  "Enhanced Input authoring (Input Actions, key mappings in a mapping context) and Skeleton-level editing (skeleton sockets, virtual bones) are not covered.",
+  "Everyday plumbing still needs Python or generic property setters: undo transactions, actor duplication and grouping, general asset export, and material blend mode, shading model and two-sided settings."
+ ],
+ "rows": [
+  {
+   "command": "ai.add_blackboard_key",
+   "status": "covered",
+   "engine_tool": "AIModuleToolset.BehaviorTreeToolset.AddBlackboardKey",
+   "note": ""
+  },
+  {
+   "command": "ai.add_bt_composite_node",
+   "status": "covered",
+   "engine_tool": "AIModuleToolset.BehaviorTreeToolset.AddComposite",
+   "note": "parent given as graph-node ref, not index"
+  },
+  {
+   "command": "ai.add_bt_decorator",
+   "status": "covered",
+   "engine_tool": "AIModuleToolset.BehaviorTreeToolset.AddDecorator",
+   "note": "owner given as graph-node ref, not index"
+  },
+  {
+   "command": "ai.add_bt_service",
+   "status": "covered",
+   "engine_tool": "AIModuleToolset.BehaviorTreeToolset.AddService",
+   "note": "owner given as graph-node ref, not index"
+  },
+  {
+   "command": "ai.add_bt_task",
+   "status": "covered",
+   "engine_tool": "AIModuleToolset.BehaviorTreeToolset.AddTask",
+   "note": "parent given as graph-node ref, not index"
+  },
+  {
+   "command": "ai.create_behavior_tree",
+   "status": "covered",
+   "engine_tool": "AIModuleToolset.BehaviorTreeToolset.CreateBehaviorTree",
+   "note": ""
+  },
+  {
+   "command": "ai.create_blackboard",
+   "status": "covered",
+   "engine_tool": "AIModuleToolset.BehaviorTreeToolset.CreateBlackboardData",
+   "note": ""
+  },
+  {
+   "command": "ai.create_eqs_query",
+   "status": "covered",
+   "engine_tool": "AIModuleToolset.EnvironmentQueryToolset.CreateEnvironmentQuery",
+   "note": ""
+  },
+  {
+   "command": "ai.list_bt_nodes",
+   "status": "partial",
+   "engine_tool": "AIModuleToolset.BehaviorTreeToolset.GetChildGraphNodes",
+   "note": "walk tree from GetRootGraphNode; no flat node list"
+  },
+  {
+   "command": "ai.set_behavior_tree_blackboard",
+   "status": "covered",
+   "engine_tool": "AIModuleToolset.BehaviorTreeToolset.SetBlackboard",
+   "note": ""
+  },
+  {
+   "command": "ai.set_blackboard_key_default_value",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set default on the key-type object via generic SetProperties"
+  },
+  {
+   "command": "animation.add_anim_bp_state",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no Anim Blueprint graph or state-machine tool"
+  },
+  {
+   "command": "animation.add_anim_bp_transition",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no Anim Blueprint graph or state-machine tool"
+  },
+  {
+   "command": "animation.add_anim_composite",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python using an AnimComposite factory"
+  },
+  {
+   "command": "animation.add_anim_curve_key",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (AnimationLibrary curve key functions)"
+  },
+  {
+   "command": "animation.add_anim_notify",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (AnimationLibrary notify functions)"
+  },
+  {
+   "command": "animation.add_anim_notify_state",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (AnimationLibrary notify state functions)"
+  },
+  {
+   "command": "animation.add_anim_to_pose_search_database",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "database animation list not exposed by any tool"
+  },
+  {
+   "command": "animation.add_blend_space_sample",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "append to SampleData via generic SetProperties"
+  },
+  {
+   "command": "animation.add_montage_blend_in",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set BlendIn.BlendTime via generic SetProperties"
+  },
+  {
+   "command": "animation.add_montage_blend_out",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set BlendOut.BlendTime via generic SetProperties"
+  },
+  {
+   "command": "animation.add_montage_section",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "montage sections are not exposed to any tool"
+  },
+  {
+   "command": "animation.add_motion_matching_node",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no Anim Blueprint graph tool for Motion Matching nodes"
+  },
+  {
+   "command": "animation.add_schema_channel",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python, creating an instanced channel subobject"
+  },
+  {
+   "command": "animation.create_anim_blueprint_asset",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (AnimBlueprintFactory with target skeleton)"
+  },
+  {
+   "command": "animation.create_anim_montage",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (AnimMontageFactory)"
+  },
+  {
+   "command": "animation.create_blend_space",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (blend space factory)"
+  },
+  {
+   "command": "animation.create_blend_space1_d",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (1D blend space factory)"
+  },
+  {
+   "command": "animation.create_montage_slot",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "montage slot tracks are not exposed to any tool"
+  },
+  {
+   "command": "animation.create_pose_asset",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python; CreateControlRigPoseAsset makes rig poses instead"
+  },
+  {
+   "command": "animation.create_pose_search_database",
+   "status": "partial",
+   "engine_tool": "EditorToolset.DataAssetToolset.Create",
+   "note": "Create with PoseSearchDatabase class, then set Schema"
+  },
+  {
+   "command": "animation.create_pose_search_schema",
+   "status": "partial",
+   "engine_tool": "EditorToolset.DataAssetToolset.Create",
+   "note": "Create with PoseSearchSchema class, then set skeleton"
+  },
+  {
+   "command": "animation.get_blend_space_sample_count",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.ListProperties",
+   "note": "SampleData occupancy via generic ListProperties"
+  },
+  {
+   "command": "animation.get_blend_space_sample_info",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.GetProperties",
+   "note": "read SampleData[i] via generic GetProperties"
+  },
+  {
+   "command": "animation.get_montage_notify_time",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (AnimationLibrary notify queries)"
+  },
+  {
+   "command": "animation.get_montage_section_time",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "montage section timing not exposed by any tool"
+  },
+  {
+   "command": "animation.list_montage_sections",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (montage section name functions)"
+  },
+  {
+   "command": "animation.list_montage_slots",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (montage slot name function)"
+  },
+  {
+   "command": "animation.list_pose_search_database_anims",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "database animation list not exposed by any tool"
+  },
+  {
+   "command": "animation.move_anim_bp_state",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no Anim Blueprint graph or state-machine tool"
+  },
+  {
+   "command": "animation.move_blend_space_sample",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "edit SampleData[i].SampleValue via generic SetProperties"
+  },
+  {
+   "command": "animation.move_montage_section",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "montage sections are not exposed to any tool"
+  },
+  {
+   "command": "animation.remove_anim_bp_state",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no Anim Blueprint graph or state-machine tool"
+  },
+  {
+   "command": "animation.remove_anim_bp_transition",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no Anim Blueprint graph or state-machine tool"
+  },
+  {
+   "command": "animation.remove_anim_curve_key",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (animation data controller)"
+  },
+  {
+   "command": "animation.remove_anim_from_pose_search_database",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "database animation list not exposed by any tool"
+  },
+  {
+   "command": "animation.remove_anim_notify",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (AnimationLibrary notify removal)"
+  },
+  {
+   "command": "animation.remove_blend_space_sample",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "rewrite SampleData array via generic SetProperties"
+  },
+  {
+   "command": "animation.remove_montage_section",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "montage sections are not exposed to any tool"
+  },
+  {
+   "command": "animation.remove_montage_slot",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "montage slot tracks are not exposed to any tool"
+  },
+  {
+   "command": "animation.rename_anim_bp_state",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no Anim Blueprint graph or state-machine tool"
+  },
+  {
+   "command": "animation.replace_blend_space_sample",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "edit SampleData[i].Animation via generic SetProperties"
+  },
+  {
+   "command": "animation.set_anim_curve",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (AnimationLibrary curve functions)"
+  },
+  {
+   "command": "animation.set_anim_property",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "generic SetProperties on the animation asset"
+  },
+  {
+   "command": "animation.set_blend_space_axis",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "edit BlendParameters[i] via generic SetProperties"
+  },
+  {
+   "command": "animation.set_montage_notify_state_duration",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "no setter; remove and re-add notify via execute_python"
+  },
+  {
+   "command": "animation.set_montage_notify_time",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "no setter; remove and re-add notify via execute_python"
+  },
+  {
+   "command": "animation.set_montage_section",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "montage section links are not exposed to any tool"
+  },
+  {
+   "command": "animation.set_montage_section_time",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "montage sections are not exposed to any tool"
+  },
+  {
+   "command": "animation.set_montage_slot",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "montage slot tracks are not exposed to any tool"
+  },
+  {
+   "command": "animation.set_pose_search_database_schema",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set Schema via generic SetProperties"
+  },
+  {
+   "command": "animation.set_pose_search_schema_data_padding",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set bAddDataPadding via generic SetProperties"
+  },
+  {
+   "command": "animation.set_pose_search_schema_preprocessor",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set DataPreprocessor via generic SetProperties"
+  },
+  {
+   "command": "animation.set_pose_search_schema_sample_rate",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set SampleRate via generic SetProperties"
+  },
+  {
+   "command": "asset.create_folder",
+   "status": "covered",
+   "engine_tool": "EditorToolset.AssetToolset.CreateFolder",
+   "note": ""
+  },
+  {
+   "command": "asset.delete_asset",
+   "status": "covered",
+   "engine_tool": "EditorToolset.AssetToolset.Delete",
+   "note": ""
+  },
+  {
+   "command": "asset.duplicate_asset",
+   "status": "covered",
+   "engine_tool": "EditorToolset.AssetToolset.Duplicate",
+   "note": "Takes the full new path instead of folder plus name."
+  },
+  {
+   "command": "asset.export_asset",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Only PNG and WAV exporters exist; general export needs Python."
+  },
+  {
+   "command": "asset.find_assets",
+   "status": "covered",
+   "engine_tool": "EditorToolset.AssetToolset.FindAssets",
+   "note": "Filter takes a name, asset class and folder."
+  },
+  {
+   "command": "asset.fixup_redirectors",
+   "status": "covered",
+   "engine_tool": "EditorToolset.AssetToolset.FixUpRedirectors",
+   "note": ""
+  },
+  {
+   "command": "asset.get_asset_class",
+   "status": "covered",
+   "engine_tool": "EditorToolset.AssetToolset.GetAssetClass",
+   "note": ""
+  },
+  {
+   "command": "asset.import_asset",
+   "status": "partial",
+   "engine_tool": "EditorToolset.StaticMeshToolset.ImportFile",
+   "note": "Per-type ImportFile tools (meshes, textures, sounds, tables); no generic import."
+  },
+  {
+   "command": "asset.rename_asset",
+   "status": "covered",
+   "engine_tool": "EditorToolset.AssetToolset.Move",
+   "note": "Move handles renames."
+  },
+  {
+   "command": "asset.save_asset",
+   "status": "covered",
+   "engine_tool": "EditorToolset.AssetToolset.SaveAsset",
+   "note": ""
+  },
+  {
+   "command": "audio.create_meta_sound_source",
+   "status": "partial",
+   "engine_tool": "MetaSoundToolset.MetaSoundAuthoringToolset.CreateSourceBuilder",
+   "note": "Two steps: CreateSourceBuilder, then BuildToAsset writes the asset."
+  },
+  {
+   "command": "audio.create_reverb_effect",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only via AssetTools.create_asset; no classic audio asset tools."
+  },
+  {
+   "command": "audio.create_sound_attenuation",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only via AssetTools.create_asset; no classic audio asset tools."
+  },
+  {
+   "command": "audio.create_sound_class",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only via AssetTools.create_asset; no classic audio asset tools."
+  },
+  {
+   "command": "audio.create_sound_concurrency",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only via AssetTools.create_asset; no classic audio asset tools."
+  },
+  {
+   "command": "audio.create_sound_cue",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only via AssetTools.create_asset; no Sound Cue tools."
+  },
+  {
+   "command": "audio.create_sound_mix",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only via AssetTools.create_asset; no classic audio asset tools."
+  },
+  {
+   "command": "blueprint.add_blueprint_component",
+   "status": "covered",
+   "engine_tool": "EditorToolset.ActorToolset.AddComponent",
+   "note": "No attach argument; reparent with SetParentComponent afterward."
+  },
+  {
+   "command": "blueprint.add_breakpoint",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "No Blueprint debugger or breakpoint tools in the catalog."
+  },
+  {
+   "command": "blueprint.add_call_function_node",
+   "status": "partial",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.CreateNode",
+   "note": "Generic CreateNode; look up the function's palette id first."
+  },
+  {
+   "command": "blueprint.add_collapse_node",
+   "status": "partial",
+   "engine_tool": "BlueprintToolsets.BlueprintDslToolset.Write",
+   "note": "No collapse tool; Graph DSL may express collapsed graphs."
+  },
+  {
+   "command": "blueprint.add_custom_event",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.AddEvent",
+   "note": "AddEvent accepts a new custom event name."
+  },
+  {
+   "command": "blueprint.add_delegate",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.AddEventDispatcher",
+   "note": ""
+  },
+  {
+   "command": "blueprint.add_enhanced_input_action_event",
+   "status": "partial",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.CreateNode",
+   "note": "Generic CreateNode using the input action event's palette id."
+  },
+  {
+   "command": "blueprint.add_enum_entry",
+   "status": "covered",
+   "engine_tool": "EditorToolset.UserDefinedEnumToolset.AddEnumerator",
+   "note": "No explicit value; enumerators are numbered in order."
+  },
+  {
+   "command": "blueprint.add_event_node",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.AddEvent",
+   "note": ""
+  },
+  {
+   "command": "blueprint.add_function_graph",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.AddFunctionGraph",
+   "note": ""
+  },
+  {
+   "command": "blueprint.add_input_mapping",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "No Enhanced Input tools; Python map_key or generic SetProperties."
+  },
+  {
+   "command": "blueprint.add_interface_to_blueprint",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.AddInterface",
+   "note": ""
+  },
+  {
+   "command": "blueprint.add_local_variable",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.AddVariable",
+   "note": "Local scope via the options graph field."
+  },
+  {
+   "command": "blueprint.add_macro_node",
+   "status": "partial",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.CreateNode",
+   "note": "CreateNode with a macro palette id like Utilities|FlowControl|ForLoop."
+  },
+  {
+   "command": "blueprint.add_struct_member",
+   "status": "covered",
+   "engine_tool": "EditorToolset.UserDefinedStructToolset.AddVariable",
+   "note": ""
+  },
+  {
+   "command": "blueprint.add_timeline",
+   "status": "partial",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.CreateNode",
+   "note": "No timeline tool; generic CreateNode, length via template properties."
+  },
+  {
+   "command": "blueprint.add_variable",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.AddVariable",
+   "note": ""
+  },
+  {
+   "command": "blueprint.add_variable_get_node",
+   "status": "partial",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.CreateNode",
+   "note": "Generic CreateNode with the variable getter's palette id."
+  },
+  {
+   "command": "blueprint.add_variable_set_node",
+   "status": "partial",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.CreateNode",
+   "note": "Generic CreateNode with the variable setter's palette id."
+  },
+  {
+   "command": "blueprint.compile_blueprint",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.CompileBlueprint",
+   "note": ""
+  },
+  {
+   "command": "blueprint.connect_pins",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.ConnectPins",
+   "note": "Pins addressed by node ref and pin index."
+  },
+  {
+   "command": "blueprint.create_blueprint",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.Create",
+   "note": ""
+  },
+  {
+   "command": "blueprint.create_blueprint_interface",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only; no Blueprint Interface creation tool."
+  },
+  {
+   "command": "blueprint.create_input_action",
+   "status": "partial",
+   "engine_tool": "EditorToolset.DataAssetToolset.Create",
+   "note": "DataAsset Create with InputAction class; ValueType via SetProperties."
+  },
+  {
+   "command": "blueprint.create_user_defined_enum",
+   "status": "covered",
+   "engine_tool": "EditorToolset.UserDefinedEnumToolset.Create",
+   "note": ""
+  },
+  {
+   "command": "blueprint.create_user_defined_struct",
+   "status": "covered",
+   "engine_tool": "EditorToolset.UserDefinedStructToolset.Create",
+   "note": ""
+  },
+  {
+   "command": "blueprint.delete_node",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.DeleteNode",
+   "note": ""
+  },
+  {
+   "command": "blueprint.list_functions",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.ListFunctions",
+   "note": ""
+  },
+  {
+   "command": "blueprint.list_variables",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.ListVariables",
+   "note": ""
+  },
+  {
+   "command": "blueprint.remove_breakpoint",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "No Blueprint debugger or breakpoint tools in the catalog."
+  },
+  {
+   "command": "blueprint.remove_variable",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.RemoveVariable",
+   "note": ""
+  },
+  {
+   "command": "blueprint.reparent_blueprint",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.SetParent",
+   "note": ""
+  },
+  {
+   "command": "blueprint.set_blueprint_component_property",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the component template object."
+  },
+  {
+   "command": "blueprint.set_node_comment",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.SetNodeNote",
+   "note": "Sets the node's comment bubble."
+  },
+  {
+   "command": "blueprint.set_variable_category",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.SetVariableCategory",
+   "note": ""
+  },
+  {
+   "command": "blueprint.set_variable_default_value",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Set the CDO value via GetDefaultObject, then SetProperties."
+  },
+  {
+   "command": "blueprint.set_variable_edit_condition",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "No tool edits Blueprint variable metadata such as EditCondition."
+  },
+  {
+   "command": "blueprint.set_variable_exposure",
+   "status": "partial",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.SetVariableReadOnly",
+   "note": "Covers read-only only; no tool sets Expose on Spawn."
+  },
+  {
+   "command": "blueprint.set_variable_rep_notify",
+   "status": "partial",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.SetVariableReplication",
+   "note": "RepNotify mode auto-creates OnRep_; custom function name unsupported."
+  },
+  {
+   "command": "blueprint.set_variable_replicated",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.SetVariableReplication",
+   "note": ""
+  },
+  {
+   "command": "blueprint.set_variable_tooltip",
+   "status": "covered",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.SetVariableTooltip",
+   "note": ""
+  },
+  {
+   "command": "chaos.create_field_system",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only via AssetTools.create_asset; no Chaos field tools."
+  },
+  {
+   "command": "chaos.create_geometry_collection",
+   "status": "covered",
+   "engine_tool": "DataflowAgent.DataflowAgentToolset.CreateDataflowCompatibleAsset",
+   "note": "className GeometryCollection; adds an empty embedded Dataflow graph."
+  },
+  {
+   "command": "chaos.list_geometry_collection_levels",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "No tool reads Geometry Collection cluster levels."
+  },
+  {
+   "command": "chaos.set_cluster_settings",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on Geometry Collection clustering fields."
+  },
+  {
+   "command": "chaos.set_damage_threshold",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the DamageThreshold array entry."
+  },
+  {
+   "command": "chaos.set_geometry_collection_material",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the Geometry Collection Materials array."
+  },
+  {
+   "command": "chooser.add_chooser_table_column",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "only via generic SetProperties on the instanced-struct column array"
+  },
+  {
+   "command": "chooser.add_chooser_table_row",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "append to results and every column via generic SetProperties"
+  },
+  {
+   "command": "chooser.create_chooser_table",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (Chooser Table asset factory)"
+  },
+  {
+   "command": "chooser.list_chooser_table_rows",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.GetProperties",
+   "note": "read results array via generic GetProperties"
+  },
+  {
+   "command": "chooser.set_chooser_table_result",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set ResultsStructs[i] via generic SetProperties"
+  },
+  {
+   "command": "controlrig.add_bone",
+   "status": "covered",
+   "engine_tool": "animation_toolset.toolsets.controlrig.ControlRigTools.add_bone",
+   "note": ""
+  },
+  {
+   "command": "controlrig.add_control",
+   "status": "covered",
+   "engine_tool": "animation_toolset.toolsets.controlrig.ControlRigTools.add_control",
+   "note": "control type is set through the settings struct"
+  },
+  {
+   "command": "controlrig.compile_control_rig",
+   "status": "partial",
+   "engine_tool": "BlueprintToolsets.BlueprintToolset.CompileBlueprint",
+   "note": "generic Blueprint compile; no rig-specific compile tool"
+  },
+  {
+   "command": "controlrig.create_control_rig",
+   "status": "partial",
+   "engine_tool": "animation_toolset.toolsets.controlrig.ControlRigTools.create",
+   "note": "create, then import_bones_from_asset from a skeletal mesh"
+  },
+  {
+   "command": "controlrig.list_bones",
+   "status": "covered",
+   "engine_tool": "animation_toolset.toolsets.controlrig.ControlRigTools.get_all_bones",
+   "note": ""
+  },
+  {
+   "command": "controlrig.list_controls",
+   "status": "covered",
+   "engine_tool": "animation_toolset.toolsets.controlrig.ControlRigTools.get_all_controls",
+   "note": ""
+  },
+  {
+   "command": "controlrig.set_control_parent",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "no reparent tool; RigHierarchyController via execute_python"
+  },
+  {
+   "command": "controlrig.set_control_value",
+   "status": "partial",
+   "engine_tool": "animation_toolset.toolsets.controlrig.ControlRigTools.set_local_transform",
+   "note": "transform controls only; other value types need execute_python"
+  },
+  {
+   "command": "data.add_data_table_row",
+   "status": "partial",
+   "engine_tool": "EditorToolset.DataTableToolset.AddRows",
+   "note": "AddRows then SetRows to fill the values"
+  },
+  {
+   "command": "data.create_data_table",
+   "status": "covered",
+   "engine_tool": "EditorToolset.DataTableToolset.Create",
+   "note": ""
+  },
+  {
+   "command": "data.import_data_table_csv",
+   "status": "covered",
+   "engine_tool": "EditorToolset.DataTableToolset.ImportFile",
+   "note": "bReplaceExisting refills an existing table in place"
+  },
+  {
+   "command": "data.list_data_table_rows",
+   "status": "covered",
+   "engine_tool": "EditorToolset.DataTableToolset.ListRows",
+   "note": ""
+  },
+  {
+   "command": "data.remove_data_table_row",
+   "status": "covered",
+   "engine_tool": "EditorToolset.DataTableToolset.RemoveRows",
+   "note": ""
+  },
+  {
+   "command": "foliage.create_foliage_type",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (foliage type factory)"
+  },
+  {
+   "command": "foliage.get_foliage_count_in_radius",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (FoliageStatistics sphere count)"
+  },
+  {
+   "command": "foliage.list_foliage_types",
+   "status": "partial",
+   "engine_tool": "EditorToolset.AssetToolset.FindAssets",
+   "note": "FindAssets by FoliageType class; level usage not exposed"
+  },
+  {
+   "command": "foliage.paint_foliage_at_location",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no foliage instance tools in the catalog"
+  },
+  {
+   "command": "foliage.remove_foliage_in_radius",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no foliage instance tools in the catalog"
+  },
+  {
+   "command": "foliage.set_foliage_density",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set Density via generic SetProperties"
+  },
+  {
+   "command": "health.audit_editor_capabilities",
+   "status": "partial",
+   "engine_tool": "PluginToolset.PluginToolset.ListEnabledPlugins",
+   "note": "Lists enabled plugins only; no editor capability audit."
+  },
+  {
+   "command": "health.begin_transaction",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only via SystemLibrary.begin_transaction; no transaction tools."
+  },
+  {
+   "command": "health.can_execute",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "Bridge precondition check; get_symbol only confirms a tool exists."
+  },
+  {
+   "command": "health.describe_object",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.GetPropertySchema",
+   "note": "Schema only; values need GetProperties, class needs GetClass."
+  },
+  {
+   "command": "health.dump_all_callable_functions",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.search_symbols",
+   "note": "Pattern search over tools and Python API, capped by max_results."
+  },
+  {
+   "command": "health.end_transaction",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only via SystemLibrary end_transaction or cancel_transaction."
+  },
+  {
+   "command": "health.get_version",
+   "status": "partial",
+   "engine_tool": "PluginToolset.PluginToolset.GetPluginInfo",
+   "note": "GetPluginInfo reports a named plugin's version."
+  },
+  {
+   "command": "health.is_plugin_loaded",
+   "status": "partial",
+   "engine_tool": "PluginToolset.PluginToolset.IsEnabled",
+   "note": "Checks whether a named plugin is enabled, not loaded."
+  },
+  {
+   "command": "health.list_all_commands",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.search_symbols",
+   "note": "search_symbols lists engine tools, not this bridge's commands."
+  },
+  {
+   "command": "health.list_functions_on_object",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.get_symbol",
+   "note": "get_symbol on the object's class lists its Python-exposed methods."
+  },
+  {
+   "command": "landscape.add_landscape_spline",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no landscape tools in the catalog"
+  },
+  {
+   "command": "landscape.create_landscape",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no landscape tools in the catalog"
+  },
+  {
+   "command": "landscape.create_landscape_grass_type",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (grass type factory)"
+  },
+  {
+   "command": "landscape.get_height_at_location",
+   "status": "partial",
+   "engine_tool": "EditorToolset.LevelToolset.TraceWorld",
+   "note": "vertical TraceWorld; hits any geometry, not landscape only"
+  },
+  {
+   "command": "landscape.import_heightmap",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no landscape tools in the catalog"
+  },
+  {
+   "command": "landscape.import_weightmap",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no landscape tools in the catalog"
+  },
+  {
+   "command": "landscape.set_landscape_material",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set LandscapeMaterial via generic SetProperties"
+  },
+  {
+   "command": "landscape.set_layer_info",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "no landscape layer tools in the catalog"
+  },
+  {
+   "command": "level.add_component",
+   "status": "covered",
+   "engine_tool": "EditorToolset.ActorToolset.AddComponent",
+   "note": ""
+  },
+  {
+   "command": "level.add_level_to_world",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only (EditorLevelUtils); no streaming sublevel tools."
+  },
+  {
+   "command": "level.assign_actor_to_data_layer",
+   "status": "covered",
+   "engine_tool": "EditorToolset.LevelToolset.AddActorsToDataLayer",
+   "note": "Takes the data layer asset path, not a name."
+  },
+  {
+   "command": "level.attach_actor_to_actor",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ActorToolset.SetParentComponent",
+   "note": "Attach root components: GetRootComponent, then SetParentComponent."
+  },
+  {
+   "command": "level.create_actor_folder",
+   "status": "partial",
+   "engine_tool": "EditorToolset.LevelToolset.SetActorFolder",
+   "note": "No empty folders; a folder appears when an actor is assigned."
+  },
+  {
+   "command": "level.create_data_layer",
+   "status": "covered",
+   "engine_tool": "EditorToolset.LevelToolset.CreateDataLayerAsset",
+   "note": ""
+  },
+  {
+   "command": "level.create_level_instance",
+   "status": "covered",
+   "engine_tool": "EditorToolset.LevelToolset.CreateLevelInstance",
+   "note": ""
+  },
+  {
+   "command": "level.create_new_level",
+   "status": "covered",
+   "engine_tool": "EditorToolset.LevelToolset.CreateLevel",
+   "note": ""
+  },
+  {
+   "command": "level.create_streaming_level",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only (EditorLevelUtils); no streaming sublevel tools."
+  },
+  {
+   "command": "level.delete_actor",
+   "status": "covered",
+   "engine_tool": "EditorToolset.LevelToolset.RemoveFromScene",
+   "note": ""
+  },
+  {
+   "command": "level.detach_actor",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ActorToolset.SetParentComponent",
+   "note": "Clear the root component's parent with SetParentComponent."
+  },
+  {
+   "command": "level.duplicate_actor",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only (EditorActorSubsystem); no actor duplicate tool."
+  },
+  {
+   "command": "level.get_current_level_name",
+   "status": "covered",
+   "engine_tool": "EditorToolset.LevelToolset.GetCurrentLevel",
+   "note": "Returns the level path; the name is its last segment."
+  },
+  {
+   "command": "level.get_streaming_level_state",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only; no streaming level state query."
+  },
+  {
+   "command": "level.group_actors",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only (ActorGroupingUtils); no actor grouping tool."
+  },
+  {
+   "command": "level.list_data_layers",
+   "status": "covered",
+   "engine_tool": "EditorToolset.LevelToolset.GetDataLayers",
+   "note": ""
+  },
+  {
+   "command": "level.open_level",
+   "status": "covered",
+   "engine_tool": "EditorToolset.LevelToolset.LoadLevel",
+   "note": ""
+  },
+  {
+   "command": "level.register_movement_mode",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "No Mover tools; Python or generic SetProperties on the component."
+  },
+  {
+   "command": "level.remove_component",
+   "status": "covered",
+   "engine_tool": "EditorToolset.ActorToolset.RemoveComponent",
+   "note": ""
+  },
+  {
+   "command": "level.remove_level_from_world",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only; no streaming sublevel tools."
+  },
+  {
+   "command": "level.rename_actor",
+   "status": "covered",
+   "engine_tool": "EditorToolset.ActorToolset.SetLabel",
+   "note": ""
+  },
+  {
+   "command": "level.save_current_level",
+   "status": "partial",
+   "engine_tool": "EditorToolset.AssetToolset.SaveAsset",
+   "note": "SaveAsset on the GetCurrentLevel path; external actors via SaveActor."
+  },
+  {
+   "command": "level.set_actor_folder",
+   "status": "covered",
+   "engine_tool": "EditorToolset.LevelToolset.SetActorFolder",
+   "note": ""
+  },
+  {
+   "command": "level.set_actor_mobility",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the root component's Mobility."
+  },
+  {
+   "command": "level.set_actor_scale",
+   "status": "covered",
+   "engine_tool": "EditorToolset.ActorToolset.SetActorTransform",
+   "note": ""
+  },
+  {
+   "command": "level.set_actor_tag",
+   "status": "covered",
+   "engine_tool": "EditorToolset.ActorToolset.AddTag",
+   "note": ""
+  },
+  {
+   "command": "level.set_default_game_mode",
+   "status": "partial",
+   "engine_tool": "ConfigSettingsToolset.ConfigSettingsToolset.SetSectionProperties",
+   "note": "Generic settings write to the Maps & Modes default GameMode."
+  },
+  {
+   "command": "level.set_level_bounds",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ActorToolset.SetActorTransform",
+   "note": "Move and scale the LevelBounds actor; no bounds tool."
+  },
+  {
+   "command": "level.set_level_visibility",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only (EditorLevelUtils.set_level_visibility); no level visibility tool."
+  },
+  {
+   "command": "level.set_streaming_level_transform",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only; no streaming level transform tool."
+  },
+  {
+   "command": "level.set_streaming_level_visibility",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only; no streaming level visibility tool."
+  },
+  {
+   "command": "level.set_world_gravity",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the WorldSettings gravity override."
+  },
+  {
+   "command": "level.unload_streaming_level",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "Python only; UnloadActors handles World Partition actors, not sublevels."
+  },
+  {
+   "command": "material.add_expression",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialToolset.AddExpression",
+   "note": ""
+  },
+  {
+   "command": "material.add_material_function_call",
+   "status": "partial",
+   "engine_tool": "EditorToolset.MaterialToolset.AddExpression",
+   "note": "AddExpression MaterialFunctionCall, then set its function via SetProperties."
+  },
+  {
+   "command": "material.add_scalar_parameter",
+   "status": "partial",
+   "engine_tool": "EditorToolset.MaterialToolset.AddExpression",
+   "note": "AddExpression ScalarParameter, then name and default via SetProperties."
+  },
+  {
+   "command": "material.add_texture_parameter",
+   "status": "partial",
+   "engine_tool": "EditorToolset.MaterialToolset.AddExpression",
+   "note": "AddExpression TextureSampleParameter2D, then name via SetProperties."
+  },
+  {
+   "command": "material.add_vector_parameter",
+   "status": "partial",
+   "engine_tool": "EditorToolset.MaterialToolset.AddExpression",
+   "note": "AddExpression VectorParameter, then name and color via SetProperties."
+  },
+  {
+   "command": "material.compile_material",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialToolset.Recompile",
+   "note": ""
+  },
+  {
+   "command": "material.connect_expression",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialToolset.ConnectExpressions",
+   "note": "Pins by name; ConnectToOutput wires material outputs."
+  },
+  {
+   "command": "material.create_material",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialToolset.CreateMaterial",
+   "note": ""
+  },
+  {
+   "command": "material.create_material_function",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialToolset.CreateFunction",
+   "note": ""
+  },
+  {
+   "command": "material.create_material_instance",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialInstanceToolset.Create",
+   "note": ""
+  },
+  {
+   "command": "material.delete_material_expression",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialToolset.DeleteExpression",
+   "note": ""
+  },
+  {
+   "command": "material.list_material_expressions",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialToolset.GetExpressions",
+   "note": ""
+  },
+  {
+   "command": "material.set_expression_param",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the expression object."
+  },
+  {
+   "command": "material.set_material_blend_mode",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the material's BlendMode."
+  },
+  {
+   "command": "material.set_material_instance_scalar_param",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialInstanceToolset.SetScalarParameter",
+   "note": ""
+  },
+  {
+   "command": "material.set_material_instance_texture_param",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialInstanceToolset.SetTextureParameter",
+   "note": ""
+  },
+  {
+   "command": "material.set_material_instance_vector_param",
+   "status": "covered",
+   "engine_tool": "EditorToolset.MaterialInstanceToolset.SetVectorParameter",
+   "note": ""
+  },
+  {
+   "command": "material.set_material_shading_model",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the material's ShadingModel."
+  },
+  {
+   "command": "material.set_material_two_sided",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the material's TwoSided flag."
+  },
+  {
+   "command": "niagara.add_emitter",
+   "status": "covered",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.AddEmitter",
+   "note": ""
+  },
+  {
+   "command": "niagara.create_niagara_system",
+   "status": "covered",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.CreateNiagaraSystem",
+   "note": "Requires a template system to base the new one on."
+  },
+  {
+   "command": "niagara.duplicate_emitter",
+   "status": "partial",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.AddEmitter",
+   "note": "No duplicate tool; AddEmitter copies a template emitter instead."
+  },
+  {
+   "command": "niagara.list_emitters",
+   "status": "covered",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.GetSystemSummary",
+   "note": "Summary includes one entry per emitter."
+  },
+  {
+   "command": "niagara.list_niagara_emitters",
+   "status": "covered",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.GetSystemSummary",
+   "note": "Summary includes one entry per emitter."
+  },
+  {
+   "command": "niagara.remove_emitter",
+   "status": "covered",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.RemoveEmitter",
+   "note": ""
+  },
+  {
+   "command": "niagara.set_emitter_enabled",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "GetEmitterSummary reads enabled state; no tool sets it."
+  },
+  {
+   "command": "niagara.set_emitter_property",
+   "status": "covered",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.SetEmitterData",
+   "note": ""
+  },
+  {
+   "command": "niagara.set_emitter_sim_target",
+   "status": "partial",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.SetEmitterData",
+   "note": "Generic SetEmitterData JSON; set its SimTarget field."
+  },
+  {
+   "command": "niagara.set_niagara_emitter_property",
+   "status": "covered",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.SetEmitterData",
+   "note": ""
+  },
+  {
+   "command": "niagara.set_niagara_system_fixed_bounds",
+   "status": "partial",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.SetSystemData",
+   "note": "Generic SetSystemData JSON with bFixedBounds and FixedBounds."
+  },
+  {
+   "command": "niagara.set_system_fixed_bounds",
+   "status": "partial",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.SetSystemData",
+   "note": "Generic SetSystemData JSON with bFixedBounds and FixedBounds."
+  },
+  {
+   "command": "niagara.set_system_property",
+   "status": "covered",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.SetSystemData",
+   "note": ""
+  },
+  {
+   "command": "niagara.set_system_warmup_time",
+   "status": "partial",
+   "engine_tool": "NiagaraToolsets.NiagaraToolset_System.SetSystemData",
+   "note": "Generic SetSystemData JSON with the WarmupTime field."
+  },
+  {
+   "command": "pcg.cleanup_pcg_component",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (PCG component cleanup)"
+  },
+  {
+   "command": "pcg.create_pcg_graph",
+   "status": "covered",
+   "engine_tool": "PCGToolset.PCGToolset.CreateGraph",
+   "note": ""
+  },
+  {
+   "command": "pcg.create_pcg_volume",
+   "status": "covered",
+   "engine_tool": "PCGToolset.PCGToolset.SpawnGraphInstance",
+   "note": "spawns the volume with a graph already assigned"
+  },
+  {
+   "command": "pcg.execute_pcg_component",
+   "status": "covered",
+   "engine_tool": "PCGToolset.PCGToolset.ExecuteGraphInstance",
+   "note": ""
+  },
+  {
+   "command": "pcg.list_pcg_nodes",
+   "status": "covered",
+   "engine_tool": "PCGToolset.PCGToolset.GetGraphStructure",
+   "note": ""
+  },
+  {
+   "command": "pcg.set_pcg_graph_on_volume",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "no set-graph tool; PCG component SetGraph via execute_python"
+  },
+  {
+   "command": "pcg.set_pcg_volume_size",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ActorToolset.SetActorTransform",
+   "note": "size via actor scale with SetActorTransform"
+  },
+  {
+   "command": "physics.add_physics_body",
+   "status": "partial",
+   "engine_tool": "PhysicsToolsets.PhysicsAssetToolset.AddBody",
+   "note": "AddBody makes an empty body; add shape with SetBox/SetCapsule/SetSphere"
+  },
+  {
+   "command": "physics.create_constraint",
+   "status": "covered",
+   "engine_tool": "PhysicsToolsets.PhysicsAssetToolset.AddConstraint",
+   "note": ""
+  },
+  {
+   "command": "physics.create_physical_material",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (physical material factory, then properties)"
+  },
+  {
+   "command": "physics.create_physics_asset",
+   "status": "covered",
+   "engine_tool": "PhysicsToolsets.PhysicsAssetToolset.CreateFromMesh",
+   "note": "fixed location: mesh folder with _PhysicsAsset suffix"
+  },
+  {
+   "command": "physics.delete_constraint",
+   "status": "covered",
+   "engine_tool": "PhysicsToolsets.PhysicsAssetToolset.RemoveConstraint",
+   "note": ""
+  },
+  {
+   "command": "physics.regenerate_physics_asset",
+   "status": "partial",
+   "engine_tool": "PhysicsToolsets.PhysicsAssetToolset.CreateFromMesh",
+   "note": "CreateFromMesh builds a new asset; no in-place regenerate"
+  },
+  {
+   "command": "physics.remove_physics_body",
+   "status": "covered",
+   "engine_tool": "PhysicsToolsets.PhysicsAssetToolset.RemoveBody",
+   "note": ""
+  },
+  {
+   "command": "physics.set_physics_body_collision_profile",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set body setup DefaultInstance profile via generic SetProperties"
+  },
+  {
+   "command": "physics.set_physics_body_mass",
+   "status": "partial",
+   "engine_tool": "PhysicsToolsets.PhysicsAssetToolset.SetBodyMassScale",
+   "note": "engine sets mass scale; kg override needs SetProperties"
+  },
+  {
+   "command": "physics.set_physics_body_shape",
+   "status": "partial",
+   "engine_tool": "PhysicsToolsets.PhysicsAssetToolset.SetBox",
+   "note": "per-type SetBox/SetCapsule/SetSphere; RemoveShape the old shape first"
+  },
+  {
+   "command": "physics.unweld_bodies",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "PhysicsAssetToolset has no weld or unweld operation"
+  },
+  {
+   "command": "physics.weld_bodies",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "PhysicsAssetToolset has no weld or unweld operation"
+  },
+  {
+   "command": "render.create_movie_render_config",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "no Movie Render Queue tools; only via execute_python"
+  },
+  {
+   "command": "render.list_render_configs",
+   "status": "partial",
+   "engine_tool": "EditorToolset.AssetToolset.FindAssets",
+   "note": "FindAssets filtered by MoviePipelinePrimaryConfig class"
+  },
+  {
+   "command": "render.set_render_anti_aliasing",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (MRQ anti-aliasing setting)"
+  },
+  {
+   "command": "render.set_render_output_format",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (MRQ output setting classes)"
+  },
+  {
+   "command": "render.set_render_resolution",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "only via execute_python (MRQ output setting)"
+  },
+  {
+   "command": "sequencer.add_audio_track",
+   "status": "partial",
+   "engine_tool": "SequencerScripting.MovieSceneSequenceExtensions.AddTrack",
+   "note": "AddTrack(audio), AddSection; sound via SetProperties"
+  },
+  {
+   "command": "sequencer.add_binding_track",
+   "status": "partial",
+   "engine_tool": "LevelSequenceEditor.LevelSequenceEditorSubsystem.AddActors",
+   "note": "needs sequence open in Sequencer; or AddEmptyBinding+AddActorsToBinding"
+  },
+  {
+   "command": "sequencer.add_camera_cut_section",
+   "status": "partial",
+   "engine_tool": "SequencerScripting.MovieSceneSectionExtensions.SetCameraCutBinding",
+   "note": "AddSection on camera-cut track, SetRange, then SetCameraCutBinding"
+  },
+  {
+   "command": "sequencer.add_camera_cut_track",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSequenceExtensions.AddTrack",
+   "note": "AddTrack with the camera-cut track class"
+  },
+  {
+   "command": "sequencer.add_event_track",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneBindingExtensions.AddTrack",
+   "note": "binding AddTrack with the event track class"
+  },
+  {
+   "command": "sequencer.add_fade_track",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSequenceExtensions.AddTrack",
+   "note": "AddTrack with the fade track class"
+  },
+  {
+   "command": "sequencer.add_keyframe",
+   "status": "partial",
+   "engine_tool": "SequencerScripting.MovieSceneSectionExtensions.AddDoubleKey",
+   "note": "one call per section channel, in frames not seconds"
+  },
+  {
+   "command": "sequencer.add_property_track",
+   "status": "partial",
+   "engine_tool": "SequencerScripting.MovieSceneBindingExtensions.AddTrack",
+   "note": "AddTrack of matching class, then SetPropertyNameAndPath"
+  },
+  {
+   "command": "sequencer.add_sub_sequence",
+   "status": "partial",
+   "engine_tool": "SequencerScripting.MovieSceneSequenceExtensions.AddTrack",
+   "note": "AddTrack(sub), AddSection, SetRange; sequence via SetProperties"
+  },
+  {
+   "command": "sequencer.add_transform_section",
+   "status": "partial",
+   "engine_tool": "SequencerScripting.MovieSceneBindingExtensions.AddTrack",
+   "note": "AddTrack(3D transform) then AddSection"
+  },
+  {
+   "command": "sequencer.add_visibility_track",
+   "status": "partial",
+   "engine_tool": "SequencerScripting.MovieSceneBindingExtensions.AddTrack",
+   "note": "AddTrack then SetPropertyNameAndPath for the hidden flag"
+  },
+  {
+   "command": "sequencer.create_level_sequence",
+   "status": "covered",
+   "engine_tool": "LevelSequenceEditor.LevelSequenceEditorBlueprintLibrary.CreateLevelSequence",
+   "note": ""
+  },
+  {
+   "command": "sequencer.get_key_count",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSectionExtensions.GetKeys",
+   "note": "count GetKeys results per section channel"
+  },
+  {
+   "command": "sequencer.get_key_interpolation",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSectionExtensions.GetChannelKeysByIndex",
+   "note": "key snapshot includes each key's interpolation"
+  },
+  {
+   "command": "sequencer.get_key_time",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSectionExtensions.GetKeyTime",
+   "note": "per section channel; returns frames, not seconds"
+  },
+  {
+   "command": "sequencer.list_bindings",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSequenceExtensions.GetBindings",
+   "note": ""
+  },
+  {
+   "command": "sequencer.list_sequence_tracks",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSequenceExtensions.GetTracks",
+   "note": "root tracks; binding tracks via binding GetTracks"
+  },
+  {
+   "command": "sequencer.remove_track",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSequenceExtensions.RemoveTrack",
+   "note": ""
+  },
+  {
+   "command": "sequencer.set_key_interpolation",
+   "status": "partial",
+   "engine_tool": "SequencerScripting.MovieSceneSectionExtensions.AddDoubleKey",
+   "note": "no setter; RemoveKey then re-add with inInterpolation"
+  },
+  {
+   "command": "sequencer.set_key_tangent",
+   "status": "partial",
+   "engine_tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+   "note": "no tangent tool in catalog; only via execute_python"
+  },
+  {
+   "command": "sequencer.set_key_time",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSectionExtensions.SetKeyTime",
+   "note": "per section channel; takes frames, not seconds"
+  },
+  {
+   "command": "sequencer.set_playback_range",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSequenceExtensions.SetPlaybackRange",
+   "note": "display-rate frames, not seconds"
+  },
+  {
+   "command": "sequencer.set_sequence_frame_rate",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneSequenceExtensions.SetDisplayRate",
+   "note": ""
+  },
+  {
+   "command": "sequencer.set_track_display_name",
+   "status": "covered",
+   "engine_tool": "SequencerScripting.MovieSceneTrackExtensions.SetDisplayName",
+   "note": ""
+  },
+  {
+   "command": "skeletalmesh.add_socket",
+   "status": "partial",
+   "engine_tool": "EditorToolset.SkeletalMeshToolset.AddSocket",
+   "note": "Adds SkeletalMesh sockets, not Skeleton; offset needs SetSocketTransform."
+  },
+  {
+   "command": "skeletalmesh.add_virtual_bone",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "No virtual bone tools in the catalog."
+  },
+  {
+   "command": "skeletalmesh.get_socket_bone",
+   "status": "partial",
+   "engine_tool": "EditorToolset.SkeletalMeshToolset.GetSocketBone",
+   "note": "Takes a SkeletalMesh, not a Skeleton asset."
+  },
+  {
+   "command": "skeletalmesh.list_sockets",
+   "status": "partial",
+   "engine_tool": "EditorToolset.SkeletalMeshToolset.GetSocketNames",
+   "note": "Lists sockets on a SkeletalMesh, not a Skeleton."
+  },
+  {
+   "command": "skeletalmesh.set_skeleton_preview_mesh",
+   "status": "unique",
+   "engine_tool": "",
+   "note": "No tool sets a Skeleton's preview mesh."
+  },
+  {
+   "command": "skeletalmesh.set_socket_transform",
+   "status": "partial",
+   "engine_tool": "EditorToolset.SkeletalMeshToolset.SetSocketTransform",
+   "note": "Edits sockets through a SkeletalMesh, not a Skeleton."
+  },
+  {
+   "command": "sourcecontrol.check_out_files",
+   "status": "covered",
+   "engine_tool": "SourceControl.SourceControlHelpers.CheckOut",
+   "note": ""
+  },
+  {
+   "command": "sourcecontrol.get_file_status",
+   "status": "covered",
+   "engine_tool": "SourceControl.SourceControlHelpers.QueryStates",
+   "note": ""
+  },
+  {
+   "command": "sourcecontrol.mark_for_add",
+   "status": "covered",
+   "engine_tool": "SourceControl.SourceControlHelpers.Add",
+   "note": ""
+  },
+  {
+   "command": "sourcecontrol.revert_files",
+   "status": "covered",
+   "engine_tool": "SourceControl.SourceControlHelpers.Revert",
+   "note": ""
+  },
+  {
+   "command": "staticmesh.generate_simple_collision",
+   "status": "partial",
+   "engine_tool": "EditorToolset.StaticMeshToolset.GenerateConvexCollisions",
+   "note": "Convex hulls only; no box, sphere, capsule or k-DOP."
+  },
+  {
+   "command": "staticmesh.get_lod_count",
+   "status": "covered",
+   "engine_tool": "EditorToolset.StaticMeshToolset.GetLodCount",
+   "note": ""
+  },
+  {
+   "command": "staticmesh.set_collision_complexity",
+   "status": "covered",
+   "engine_tool": "EditorToolset.StaticMeshToolset.SetCollisionComplexity",
+   "note": ""
+  },
+  {
+   "command": "staticmesh.set_lod_screen_size",
+   "status": "covered",
+   "engine_tool": "EditorToolset.StaticMeshToolset.SetLodThresholds",
+   "note": "Sets every LOD's threshold as one array."
+  },
+  {
+   "command": "staticmesh.set_nanite_enabled",
+   "status": "covered",
+   "engine_tool": "EditorToolset.StaticMeshToolset.SetNaniteEnabled",
+   "note": ""
+  },
+  {
+   "command": "staticmesh.set_static_mesh_material",
+   "status": "covered",
+   "engine_tool": "EditorToolset.StaticMeshToolset.SetMaterial",
+   "note": "Slot chosen by name, not index."
+  },
+  {
+   "command": "umg.add_widget",
+   "status": "covered",
+   "engine_tool": "UMGEditor.WidgetBlueprintEditorSubsystem.CreateAndAddWidget",
+   "note": ""
+  },
+  {
+   "command": "umg.add_widget_animation",
+   "status": "covered",
+   "engine_tool": "WidgetAnimationToolset.WidgetAnimationToolset.CreateWidgetAnimation",
+   "note": ""
+  },
+  {
+   "command": "umg.create_widget_blueprint",
+   "status": "covered",
+   "engine_tool": "UMGEditor.WidgetBlueprintEditorSubsystem.CreateWidgetBlueprint",
+   "note": ""
+  },
+  {
+   "command": "umg.list_widgets",
+   "status": "covered",
+   "engine_tool": "UMGEditor.WidgetBlueprintEditorSubsystem.GetWidgets",
+   "note": ""
+  },
+  {
+   "command": "umg.move_widget_to_index",
+   "status": "covered",
+   "engine_tool": "UMGEditor.WidgetBlueprintEditorSubsystem.MoveWidget",
+   "note": "MoveWidget to the same parent with a new childIndex"
+  },
+  {
+   "command": "umg.remove_widget",
+   "status": "covered",
+   "engine_tool": "UMGEditor.WidgetBlueprintEditorSubsystem.RemoveWidget",
+   "note": ""
+  },
+  {
+   "command": "umg.set_button_style",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set WidgetStyle tints via generic SetProperties"
+  },
+  {
+   "command": "umg.set_image_brush",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set Brush resource via generic SetProperties"
+  },
+  {
+   "command": "umg.set_progress_bar_percent",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set Percent via generic SetProperties"
+  },
+  {
+   "command": "umg.set_text_block_font",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set Font.Size via generic SetProperties"
+  },
+  {
+   "command": "umg.set_text_block_text",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set Text via generic SetProperties"
+  },
+  {
+   "command": "umg.set_widget_alignment",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set slot alignment via generic SetProperties"
+  },
+  {
+   "command": "umg.set_widget_anchors",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set slot anchors via generic SetProperties"
+  },
+  {
+   "command": "umg.set_widget_position",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set slot offsets via generic SetProperties"
+  },
+  {
+   "command": "umg.set_widget_property",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "generic SetProperties on the widget template object"
+  },
+  {
+   "command": "umg.set_widget_size",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set slot size via generic SetProperties"
+  },
+  {
+   "command": "umg.set_widget_visibility",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set Visibility via generic SetProperties"
+  },
+  {
+   "command": "umg.set_widget_z_order",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "set slot ZOrder via generic SetProperties"
+  },
+  {
+   "command": "water.create_water_body_lake",
+   "status": "partial",
+   "engine_tool": "EditorToolset.LevelToolset.AddToSceneFromClass",
+   "note": "Generic spawn by WaterBodyLake class; no dedicated water tools."
+  },
+  {
+   "command": "water.create_water_body_ocean",
+   "status": "partial",
+   "engine_tool": "EditorToolset.LevelToolset.AddToSceneFromClass",
+   "note": "Generic spawn by WaterBodyOcean class; no dedicated water tools."
+  },
+  {
+   "command": "water.create_water_body_river",
+   "status": "partial",
+   "engine_tool": "EditorToolset.LevelToolset.AddToSceneFromClass",
+   "note": "Generic spawn by WaterBodyRiver class; no dedicated water tools."
+  },
+  {
+   "command": "water.set_water_material",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the water body component's material."
+  },
+  {
+   "command": "water.set_wave_settings",
+   "status": "partial",
+   "engine_tool": "EditorToolset.ObjectToolset.SetProperties",
+   "note": "Generic SetProperties on the Gerstner wave generator object."
+  }
+ ]
+}

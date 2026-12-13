@@ -1,0 +1,50 @@
+{
+  "id": "mat-jumppad-glow",
+  "category": "material",
+  "request": "Make the SM_CircularBand mesh use MI_GlowNT as its material, and set MI_GlowNT's Color to orange: R 1, G 0.35, B 0.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.StaticMeshToolset",
+        "tool": "SetMaterial",
+        "arguments": {
+          "mesh": {"refPath": "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Meshes/SM_CircularBand.SM_CircularBand"},
+          "slotName": "Material_0",
+          "material": {"refPath": "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Materials/MI_GlowNT.MI_GlowNT"}
+        }
+      },
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "SetVectorParameter",
+        "arguments": {
+          "instance": {"refPath": "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Materials/MI_GlowNT.MI_GlowNT"},
+          "name": "Color",
+          "value": {"r": 1.0, "g": 0.35, "b": 0.0, "a": 1.0}
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.StaticMeshToolset",
+        "tool": "SetMaterial",
+        "arguments": {
+          "mesh": {"refPath": "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Meshes/SM_CircularGlow.SM_CircularGlow"},
+          "slotName": "Material_0",
+          "material": {"refPath": "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Materials/MI_GlowNT.MI_GlowNT"}
+        }
+      },
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "SetVectorParameter",
+        "arguments": {
+          "instance": {"refPath": "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Materials/MI_GlowNT.MI_GlowNT"},
+          "name": "Color",
+          "value": {"r": 1.0, "g": 0.35, "b": 0.0, "a": 1.0}
+        }
+      }
+    ]
+  },
+  "notes": "Two toolsets. Likely tools: EditorToolset.StaticMeshToolset.GetMaterialSlots, StaticMeshToolset.SetMaterial, EditorToolset.MaterialInstanceToolset.SetVectorParameter, optionally MaterialInstanceToolset.ListParameters. The request names no slot, so the agent has to look up the mesh's only slot (Material_0) and find tools in both the mesh and the material instance toolsets; the wrong solution puts the instance on the sibling mesh SM_CircularGlow."
+}

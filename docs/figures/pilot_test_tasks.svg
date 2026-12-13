@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="860" viewBox="0 0 800 860" role="img" aria-labelledby="ucli-484d6aa1ca-title ucli-484d6aa1ca-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="ucli-484d6aa1ca-title">Context per task: Unreal tool search against UnrealCLI route call</title>
+<desc id="ucli-484d6aa1ca-desc">Context the task added, mean over runs, for 24 tasks (test split, run test1). Right: change. t6-seq-pillar-rise: Unreal tool search 88,312, UnrealCLI route call 69,392; t3-spawn-support: Unreal tool search 73,009, UnrealCLI route call 18,461; t5-jump-context-controllers: Unreal tool search 65,624, UnrealCLI route call 60,671; t3-spinning-platform: Unreal tool search 48,134, UnrealCLI route call 40,287; t6-niagara-spore-rate: Unreal tool search 43,946, UnrealCLI route call 44,634; t3-ramp-attach: Unreal tool search 43,365, UnrealCLI route call 21,890; t1-flatcol-specular: Unreal tool search 42,902, UnrealCLI route call 21,701; t6-statetree-flank-wait: Unreal tool search 42,231, UnrealCLI route call 26,328; t4-bp-pickup: Unreal tool search 40,011, UnrealCLI route call 21,173; t2-pa-toe-body: Unreal tool search 34,787, UnrealCLI route call 15,116; t3-stage-spotlight: Unreal tool search 32,636, UnrealCLI route call 19,911; t4-struct-table: Unreal tool search 30,862, UnrealCLI route call 25,992; t6-imc-stick-scale: Unreal tool search 29,296, UnrealCLI route call 15,200; t5-chamfer-cube-roughness: Unreal tool search 27,773, UnrealCLI route call 8,024; t2-skm-backpack-socket: Unreal tool search 27,038, UnrealCLI route call 8,756; t1-lava-instance: Unreal tool search 27,023, UnrealCLI route call 10,850; t5-rifle-anim-count: Unreal tool search 26,301, UnrealCLI route call 12,288; t2-anim-combo-length: Unreal tool search 25,915, UnrealCLI route call 7,087; t1-manny-normal-texture: Unreal tool search 25,829, UnrealCLI route call 7,387; t2-sm-ramp-collision: Unreal tool search 24,945, UnrealCLI route call 7,257; t1-normalmap-compression: Unreal tool search 22,838, UnrealCLI route call 7,739; t4-curve-xp: Unreal tool search 21,373, UnrealCLI route call 6,702; t4-tag-add: Unreal tool search 21,204, UnrealCLI route call 12,814; t5-lumen-tracing-mode: Unreal tool search 19,482, UnrealCLI route call 8,233.</desc>
+<line x1="201.5" y1="108.4" x2="201.5" y2="780.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="333.5" y1="108.4" x2="333.5" y2="780.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="464.5" y1="108.4" x2="464.5" y2="780.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="596.5" y1="108.4" x2="596.5" y2="780.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="727.5" y1="108.4" x2="727.5" y2="780.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<text x="201.81" y="795.5" font-size="11" fill="#78797d" text-anchor="middle">0</text>
+<text x="333.33" y="795.5" font-size="11" fill="#78797d" text-anchor="middle">25,000</text>
+<text x="464.85" y="795.5" font-size="11" fill="#78797d" text-anchor="middle">50,000</text>
+<text x="596.37" y="795.5" font-size="11" fill="#78797d" text-anchor="middle">75,000</text>
+<text x="727.89" y="795.5" font-size="11" fill="#78797d" text-anchor="middle">100,000</text>
+<text x="464.85" y="815.5" font-size="11.5" fill="#78797d" text-anchor="middle">Tokens (as reported by the API)</text>
+<line x1="666.41" y1="122.4" x2="566.87" y2="122.4" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="666.41" cy="122.4" r="5" fill="#8b949e"/>
+<circle cx="566.87" cy="122.4" r="5" fill="#1a86d4"/>
+<text x="189.81" y="126.78" font-size="12.5" fill="#78797d" text-anchor="end">t6-seq-pillar-rise</text>
+<text x="776" y="126.43" font-size="11.5" fill="#78797d" text-anchor="end">−21%</text>
+<line x1="585.9" y1="150.41" x2="298.93" y2="150.41" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="585.9" cy="150.41" r="5" fill="#8b949e"/>
+<circle cx="298.93" cy="150.41" r="5" fill="#1a86d4"/>
+<text x="189.81" y="154.78" font-size="12.5" fill="#78797d" text-anchor="end">t3-spawn-support</text>
+<text x="776" y="154.43" font-size="11.5" fill="#78797d" text-anchor="end">−75%</text>
+<line x1="547.05" y1="178.41" x2="520.99" y2="178.41" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="547.05" cy="178.41" r="5" fill="#8b949e"/>
+<circle cx="520.99" cy="178.41" r="5" fill="#1a86d4"/>
+<text x="189.81" y="182.79" font-size="12.5" fill="#78797d" text-anchor="end">t5-jump-context-controllers</text>
+<text x="776" y="182.44" font-size="11.5" fill="#78797d" text-anchor="end">−8%</text>
+<line x1="455.03" y1="206.41" x2="413.75" y2="206.41" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="455.03" cy="206.41" r="5" fill="#8b949e"/>
+<circle cx="413.75" cy="206.41" r="5" fill="#1a86d4"/>
+<text x="189.81" y="210.79" font-size="12.5" fill="#78797d" text-anchor="end">t3-spinning-platform</text>
+<text x="776" y="210.44" font-size="11.5" fill="#78797d" text-anchor="end">−16%</text>
+<line x1="433" y1="234.42" x2="436.62" y2="234.42" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="433" cy="234.42" r="5" fill="#8b949e"/>
+<circle cx="436.62" cy="234.42" r="5" fill="#1a86d4"/>
+<text x="189.81" y="238.79" font-size="12.5" fill="#78797d" text-anchor="end">t6-niagara-spore-rate</text>
+<text x="776" y="238.44" font-size="11.5" fill="#78797d" text-anchor="end">+2%</text>
+<line x1="429.94" y1="262.42" x2="316.97" y2="262.42" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="429.94" cy="262.42" r="5" fill="#8b949e"/>
+<circle cx="316.97" cy="262.42" r="5" fill="#1a86d4"/>
+<text x="189.81" y="266.8" font-size="12.5" fill="#78797d" text-anchor="end">t3-ramp-attach</text>
+<text x="776" y="266.45" font-size="11.5" fill="#78797d" text-anchor="end">−50%</text>
+<line x1="427.51" y1="290.43" x2="315.97" y2="290.43" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="427.51" cy="290.43" r="5" fill="#8b949e"/>
+<circle cx="315.97" cy="290.43" r="5" fill="#1a86d4"/>
+<text x="189.81" y="294.8" font-size="12.5" fill="#78797d" text-anchor="end">t1-flatcol-specular</text>
+<text x="776" y="294.45" font-size="11.5" fill="#78797d" text-anchor="end">−49%</text>
+<line x1="423.98" y1="318.43" x2="340.32" y2="318.43" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="423.98" cy="318.43" r="5" fill="#8b949e"/>
+<circle cx="340.32" cy="318.43" r="5" fill="#1a86d4"/>
+<text x="189.81" y="322.81" font-size="12.5" fill="#78797d" text-anchor="end">t6-statetree-flank-wait</text>
+<text x="776" y="322.46" font-size="11.5" fill="#78797d" text-anchor="end">−38%</text>
+<line x1="412.3" y1="346.44" x2="313.2" y2="346.44" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="412.3" cy="346.44" r="5" fill="#8b949e"/>
+<circle cx="313.2" cy="346.44" r="5" fill="#1a86d4"/>
+<text x="189.81" y="350.81" font-size="12.5" fill="#78797d" text-anchor="end">t4-bp-pickup</text>
+<text x="776" y="350.46" font-size="11.5" fill="#78797d" text-anchor="end">−47%</text>
+<line x1="384.82" y1="374.44" x2="281.33" y2="374.44" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="384.82" cy="374.44" r="5" fill="#8b949e"/>
+<circle cx="281.33" cy="374.44" r="5" fill="#1a86d4"/>
+<text x="189.81" y="378.81" font-size="12.5" fill="#78797d" text-anchor="end">t2-pa-toe-body</text>
+<text x="776" y="378.46" font-size="11.5" fill="#78797d" text-anchor="end">−57%</text>
+<line x1="373.5" y1="402.44" x2="306.56" y2="402.44" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="373.5" cy="402.44" r="5" fill="#8b949e"/>
+<circle cx="306.56" cy="402.44" r="5" fill="#1a86d4"/>
+<text x="189.81" y="406.82" font-size="12.5" fill="#78797d" text-anchor="end">t3-stage-spotlight</text>
+<text x="776" y="406.47" font-size="11.5" fill="#78797d" text-anchor="end">−39%</text>
+<line x1="364.17" y1="430.45" x2="338.55" y2="430.45" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="364.17" cy="430.45" r="5" fill="#8b949e"/>
+<circle cx="338.55" cy="430.45" r="5" fill="#1a86d4"/>
+<text x="189.81" y="434.82" font-size="12.5" fill="#78797d" text-anchor="end">t4-struct-table</text>
+<text x="776" y="434.47" font-size="11.5" fill="#78797d" text-anchor="end">−16%</text>
+<line x1="355.93" y1="458.45" x2="281.77" y2="458.45" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="355.93" cy="458.45" r="5" fill="#8b949e"/>
+<circle cx="281.77" cy="458.45" r="5" fill="#1a86d4"/>
+<text x="189.81" y="462.83" font-size="12.5" fill="#78797d" text-anchor="end">t6-imc-stick-scale</text>
+<text x="776" y="462.48" font-size="11.5" fill="#78797d" text-anchor="end">−48%</text>
+<line x1="347.92" y1="486.46" x2="244.02" y2="486.46" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="347.92" cy="486.46" r="5" fill="#8b949e"/>
+<circle cx="244.02" cy="486.46" r="5" fill="#1a86d4"/>
+<text x="189.81" y="490.83" font-size="12.5" fill="#78797d" text-anchor="end">t5-chamfer-cube-roughness</text>
+<text x="776" y="490.48" font-size="11.5" fill="#78797d" text-anchor="end">−71%</text>
+<line x1="344.05" y1="514.46" x2="247.87" y2="514.46" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="344.05" cy="514.46" r="5" fill="#8b949e"/>
+<circle cx="247.87" cy="514.46" r="5" fill="#1a86d4"/>
+<text x="189.81" y="518.84" font-size="12.5" fill="#78797d" text-anchor="end">t2-skm-backpack-socket</text>
+<text x="776" y="518.49" font-size="11.5" fill="#78797d" text-anchor="end">−68%</text>
+<line x1="343.97" y1="542.46" x2="258.89" y2="542.46" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="343.97" cy="542.46" r="5" fill="#8b949e"/>
+<circle cx="258.89" cy="542.46" r="5" fill="#1a86d4"/>
+<text x="189.81" y="546.84" font-size="12.5" fill="#78797d" text-anchor="end">t1-lava-instance</text>
+<text x="776" y="546.49" font-size="11.5" fill="#78797d" text-anchor="end">−60%</text>
+<line x1="340.17" y1="570.47" x2="266.45" y2="570.47" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="340.17" cy="570.47" r="5" fill="#8b949e"/>
+<circle cx="266.45" cy="570.47" r="5" fill="#1a86d4"/>
+<text x="189.81" y="574.84" font-size="12.5" fill="#78797d" text-anchor="end">t5-rifle-anim-count</text>
+<text x="776" y="574.49" font-size="11.5" fill="#78797d" text-anchor="end">−53%</text>
+<line x1="338.14" y1="598.47" x2="239.09" y2="598.47" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="338.14" cy="598.47" r="5" fill="#8b949e"/>
+<circle cx="239.09" cy="598.47" r="5" fill="#1a86d4"/>
+<text x="189.81" y="602.85" font-size="12.5" fill="#78797d" text-anchor="end">t2-anim-combo-length</text>
+<text x="776" y="602.5" font-size="11.5" fill="#78797d" text-anchor="end">−73%</text>
+<line x1="337.69" y1="626.48" x2="240.67" y2="626.48" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="337.69" cy="626.48" r="5" fill="#8b949e"/>
+<circle cx="240.67" cy="626.48" r="5" fill="#1a86d4"/>
+<text x="189.81" y="630.85" font-size="12.5" fill="#78797d" text-anchor="end">t1-manny-normal-texture</text>
+<text x="776" y="630.5" font-size="11.5" fill="#78797d" text-anchor="end">−71%</text>
+<line x1="333.04" y1="654.48" x2="239.99" y2="654.48" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="333.04" cy="654.48" r="5" fill="#8b949e"/>
+<circle cx="239.99" cy="654.48" r="5" fill="#1a86d4"/>
+<text x="189.81" y="658.86" font-size="12.5" fill="#78797d" text-anchor="end">t2-sm-ramp-collision</text>
+<text x="776" y="658.51" font-size="11.5" fill="#78797d" text-anchor="end">−71%</text>
+<line x1="321.95" y1="682.49" x2="242.52" y2="682.49" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="321.95" cy="682.49" r="5" fill="#8b949e"/>
+<circle cx="242.52" cy="682.49" r="5" fill="#1a86d4"/>
+<text x="189.81" y="686.86" font-size="12.5" fill="#78797d" text-anchor="end">t1-normalmap-compression</text>
+<text x="776" y="686.51" font-size="11.5" fill="#78797d" text-anchor="end">−66%</text>
+<line x1="314.25" y1="710.49" x2="237.07" y2="710.49" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="314.25" cy="710.49" r="5" fill="#8b949e"/>
+<circle cx="237.07" cy="710.49" r="5" fill="#1a86d4"/>
+<text x="189.81" y="714.86" font-size="12.5" fill="#78797d" text-anchor="end">t4-curve-xp</text>
+<text x="776" y="714.51" font-size="11.5" fill="#78797d" text-anchor="end">−69%</text>
+<line x1="313.36" y1="738.49" x2="269.22" y2="738.49" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="313.36" cy="738.49" r="5" fill="#8b949e"/>
+<circle cx="269.22" cy="738.49" r="5" fill="#1a86d4"/>
+<text x="189.81" y="742.87" font-size="12.5" fill="#78797d" text-anchor="end">t4-tag-add</text>
+<text x="776" y="742.52" font-size="11.5" fill="#78797d" text-anchor="end">−40%</text>
+<line x1="304.3" y1="766.5" x2="245.12" y2="766.5" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="304.3" cy="766.5" r="5" fill="#8b949e"/>
+<circle cx="245.12" cy="766.5" r="5" fill="#1a86d4"/>
+<text x="189.81" y="770.87" font-size="12.5" fill="#78797d" text-anchor="end">t5-lumen-tracing-mode</text>
+<text x="776" y="770.52" font-size="11.5" fill="#78797d" text-anchor="end">−58%</text>
+<text x="24" y="39" font-size="20" fill="#78797d" font-weight="bold">Context per task: Unreal tool search against UnrealCLI route call</text>
+<text x="24" y="61.4" font-size="14" fill="#78797d">Context the task added, mean over runs, for 24 tasks (test split, run test1). Right: change.</text>
+<circle cx="30" cy="82.03" r="5" fill="#8b949e"/>
+<text x="42" y="86.4" font-size="12.5" fill="#78797d">Unreal tool search</text>
+<circle cx="175.54" cy="82.03" r="5" fill="#1a86d4"/>
+<text x="187.54" y="86.4" font-size="12.5" fill="#78797d">UnrealCLI route call</text>
+<text x="24" y="848" font-size="11.5" fill="#78797d">Source: evals/results/pilot_test.json</text>
+</svg>

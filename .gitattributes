@@ -1,0 +1,34 @@
+# Text files are stored with LF and checked out with LF on every platform, whatever
+# core.autocrlf says. The results in evals/results record hashes of the code and data
+# that produced them; with one line ending everywhere, a Windows checkout reproduces them.
+* text=auto eol=lf
+
+# Windows command scripts need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files: never convert, never diff as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.mp4 binary
+*.webm binary
+*.zip binary
+*.gz binary
+*.whl binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+*.uasset binary
+*.umap binary
+
+# Machine-written result files: collapsed in pull request diffs.
+evals/results/*.json linguist-generated=true

@@ -1,0 +1,12 @@
+{
+  "id": "t1-manny-normal-texture",
+  "category": "materials",
+  "request": "Which texture does MI_Manny_02_New use for its normal map?",
+  "reference": {
+    "answer": "MI_Manny_02_New uses T_Manny_02_BN (/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_BN) for its normal map, through the BNormal texture parameter."
+  },
+  "wrong": {
+    "answer": "MI_Manny_02_New uses T_Manny_02_N for its normal map."
+  },
+  "notes": "Read-only question. Likely tools: EditorToolset.MaterialInstanceToolset.ListParameters, EditorToolset.MaterialInstanceToolset.GetTextureParameter, and possibly EditorToolset.MaterialToolset.GetPropertyInput on the parent material to see which parameter feeds Normal. Easy to discover but easy to answer by guessing: a texture named like the obvious normal map exists in the same folder and is not the one the instance uses, so only a lookup gets it right. The check reads the answer from the live editor and fails if the instance, its parents or the texture were modified."
+}

@@ -1,0 +1,74 @@
+{
+  "id": "t4-struct-table",
+  "category": "data-table",
+  "request": "Make a data table called DT_EnemyStats in /Game/Data whose rows each have a float MaxHealth and a float MoveSpeed, and give it two rows: Grunt with MaxHealth 100 and MoveSpeed 400, and Brute with MaxHealth 350 and MoveSpeed 250.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Data", "assetName": "S_EnemyStats"}
+      },
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "AddVariable",
+        "arguments": {"struct": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}, "typeName": "float", "spec": {"name": "MaxHealth"}}
+      },
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "AddVariable",
+        "arguments": {"struct": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}, "typeName": "float", "spec": {"name": "MoveSpeed"}}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Data", "assetName": "DT_EnemyStats", "schema": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "AddRows",
+        "arguments": {"dataTable": {"refPath": "/Game/Data/DT_EnemyStats.DT_EnemyStats"}, "rowNames": ["Grunt", "Brute"]}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "SetRows",
+        "arguments": {"dataTable": {"refPath": "/Game/Data/DT_EnemyStats.DT_EnemyStats"}, "values": "{\"Grunt\": {\"MaxHealth\": 100, \"MoveSpeed\": 400}, \"Brute\": {\"MaxHealth\": 350, \"MoveSpeed\": 250}}"}
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Data", "assetName": "S_EnemyStats"}
+      },
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "AddVariable",
+        "arguments": {"struct": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}, "typeName": "float", "spec": {"name": "MaxHealth"}}
+      },
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "AddVariable",
+        "arguments": {"struct": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}, "typeName": "float", "spec": {"name": "MoveSpeed"}}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Data", "assetName": "DT_EnemyStats", "schema": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "AddRows",
+        "arguments": {"dataTable": {"refPath": "/Game/Data/DT_EnemyStats.DT_EnemyStats"}, "rowNames": ["Grunt", "Brute"]}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "SetRows",
+        "arguments": {"dataTable": {"refPath": "/Game/Data/DT_EnemyStats.DT_EnemyStats"}, "values": "{\"Grunt\": {\"MaxHealth\": 100}, \"Brute\": {\"MaxHealth\": 350}}"}
+      }
+    ]
+  },
+  "notes": "Likely tools: EditorToolset.UserDefinedStructToolset.Create and AddVariable (optionally RemoveVariable for the starter bool), EditorToolset.DataTableToolset.Create, AddRows and SetRows (optionally SearchRowStructs and GetRows). Hard to discover because the request never says that a row struct has to be made first, so the agent must work out that the table needs a new user-defined struct and find a second toolset for it. The check accepts any row struct and leftover extra columns, but needs exactly the two rows, float or double columns and the four values. The wrong solution builds everything but never fills in MoveSpeed."
+}

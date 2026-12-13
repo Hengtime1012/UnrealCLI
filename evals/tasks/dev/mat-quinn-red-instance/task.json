@@ -1,0 +1,68 @@
+{
+  "id": "mat-quinn-red-instance",
+  "category": "material",
+  "request": "Create a material instance named MI_Quinn_Red in /Game/Characters/Mannequins/Materials/Quinn with MI_Quinn_01 as its parent. Set its Paint Tint to R 0.8, G 0.05, B 0.05 and use T_Quinn_02_D as its Base Texture.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "Create",
+        "arguments": {
+          "folderPath": "/Game/Characters/Mannequins/Materials/Quinn",
+          "assetName": "MI_Quinn_Red",
+          "parent": {"refPath": "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_01.MI_Quinn_01"}
+        }
+      },
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "SetVectorParameter",
+        "arguments": {
+          "instance": {"refPath": "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_Red.MI_Quinn_Red"},
+          "name": "Paint Tint",
+          "value": {"r": 0.8, "g": 0.05, "b": 0.05, "a": 1.0}
+        }
+      },
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "SetTextureParameter",
+        "arguments": {
+          "instance": {"refPath": "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_Red.MI_Quinn_Red"},
+          "name": "Base Texture",
+          "value": {"refPath": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_D.T_Quinn_02_D"}
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "Create",
+        "arguments": {
+          "folderPath": "/Game/Characters/Mannequins/Materials/Quinn",
+          "assetName": "MI_Quinn_Red",
+          "parent": {"refPath": "/Game/Characters/Mannequins/Materials/M_Mannequin.M_Mannequin"}
+        }
+      },
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "SetVectorParameter",
+        "arguments": {
+          "instance": {"refPath": "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_Red.MI_Quinn_Red"},
+          "name": "Paint Tint",
+          "value": {"r": 0.8, "g": 0.05, "b": 0.05, "a": 1.0}
+        }
+      },
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "SetTextureParameter",
+        "arguments": {
+          "instance": {"refPath": "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_Red.MI_Quinn_Red"},
+          "name": "Base Texture",
+          "value": {"refPath": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_D.T_Quinn_02_D"}
+        }
+      }
+    ]
+  },
+  "notes": "Create and configure. Likely tools: EditorToolset.MaterialInstanceToolset.Create, MaterialInstanceToolset.ListParameters, MaterialInstanceToolset.SetVectorParameter, MaterialInstanceToolset.SetTextureParameter. Discovery is easy, but the parent is another instance rather than the base material, the parameter names contain spaces, and asset references need full object paths; the wrong solution parents the new instance to M_Mannequin."
+}

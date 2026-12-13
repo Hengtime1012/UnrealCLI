@@ -1,0 +1,64 @@
+{
+  "id": "t3-spinning-platform",
+  "category": "level",
+  "request": "Make SM_Cylinder, the round platform in the middle of the level, spin around its vertical axis at 45 degrees per second during play. Set it to movable so it can actually move.",
+  "notes": "Likely tools: EditorToolset.LevelToolset.FindActors, EditorToolset.ActorToolset.AddComponent, EditorToolset.ObjectToolset.SetProperties (twice: the rotation rate on the new component, the mobility on the mesh component), EditorToolset.ObjectToolset.GetProperties. The agent has to know which component class makes an actor spin, and that its default rate is not the one asked for; the wrong solution turns the platform about the wrong axis (roll 45 instead of yaw 45).",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.ActorToolset",
+        "tool": "AddComponent",
+        "arguments": {
+          "owner": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961937702"},
+          "componentType": {"refPath": "/Script/Engine.RotatingMovementComponent"},
+          "name": "Spinner"
+        }
+      },
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {
+          "instance": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961937702.Spinner"},
+          "values": "{\"RotationRate\": {\"pitch\": 0, \"yaw\": 45, \"roll\": 0}}"
+        }
+      },
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {
+          "instance": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961937702.StaticMeshComponent0"},
+          "values": "{\"Mobility\": \"Movable\"}"
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.ActorToolset",
+        "tool": "AddComponent",
+        "arguments": {
+          "owner": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961937702"},
+          "componentType": {"refPath": "/Script/Engine.RotatingMovementComponent"},
+          "name": "Spinner"
+        }
+      },
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {
+          "instance": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961937702.Spinner"},
+          "values": "{\"RotationRate\": {\"pitch\": 0, \"yaw\": 0, \"roll\": 45}}"
+        }
+      },
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {
+          "instance": {"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961937702.StaticMeshComponent0"},
+          "values": "{\"Mobility\": \"Movable\"}"
+        }
+      }
+    ]
+  }
+}

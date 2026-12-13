@@ -1,0 +1,32 @@
+{
+  "id": "t6-statetree-flank-wait",
+  "category": "ai",
+  "request": "In ST_CombatEnemy, make the Wait After Flank state wait 1.5 seconds, with a random deviation of 0.5 seconds.",
+  "notes": "Likely tools: state_tree_toolset.state_tree.StateTreeToolset.get_all_states, state_tree_toolset.state_tree.StateTreeToolset.get_tasks, state_tree_toolset.state_tree.StateTreeToolset.set_node_instance_data (get_node_instance_data to read it back, compile optional). Hard to discover: the state tree tools are a Python toolset with snake_case names, the delay lives in a task's instance struct addressed by node id, and writing only some fields of that struct resets the others to their defaults. The wrong solution changes the duration and leaves the deviation at 0.2.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "state_tree_toolset.state_tree.StateTreeToolset",
+        "tool": "set_node_instance_data",
+        "arguments": {
+          "state_tree": {"refPath": "/Game/Variant_Combat/Blueprints/AI/ST_CombatEnemy.ST_CombatEnemy"},
+          "node_id": "0AFDCBFC-4FEC-9B19-8F54-C08957D95619",
+          "instance_data": {"_structType": "/Script/StateTreeModule.StateTreeDelayTaskInstanceData", "duration": 1.5, "randomDeviation": 0.5, "bRunForever": false}
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "state_tree_toolset.state_tree.StateTreeToolset",
+        "tool": "set_node_instance_data",
+        "arguments": {
+          "state_tree": {"refPath": "/Game/Variant_Combat/Blueprints/AI/ST_CombatEnemy.ST_CombatEnemy"},
+          "node_id": "0AFDCBFC-4FEC-9B19-8F54-C08957D95619",
+          "instance_data": {"_structType": "/Script/StateTreeModule.StateTreeDelayTaskInstanceData", "duration": 1.5, "randomDeviation": 0.2, "bRunForever": false}
+        }
+      }
+    ]
+  }
+}

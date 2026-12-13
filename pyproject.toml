@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unrealcli"
+version = "0.3.0"
+description = "A decision engine and knowledge graph in front of Unreal Engine 5.9's MCP tools: a short list of candidate editor tools for each request, with its assets resolved (research prototype)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["unreal-engine", "mcp", "llm", "agents", "tool-retrieval", "knowledge-graph", "claude-code"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Games/Entertainment",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries",
+]
+# The core has no dependencies on purpose: it also runs on the Python inside the editor.
+dependencies = []
+
+[project.optional-dependencies]
+# Exact token counts through the Messages count_tokens endpoint (needs credentials).
+anthropic = ["anthropic"]
+
+[project.urls]
+Homepage = "https://github.com/Hengtime1012/UnrealCLI"
+Documentation = "https://github.com/Hengtime1012/UnrealCLI#readme"
+Issues = "https://github.com/Hengtime1012/UnrealCLI/issues"
+Changelog = "https://github.com/Hengtime1012/UnrealCLI/blob/main/CHANGELOG.md"
+
+[project.scripts]
+ucli = "ucli.cli:main"
+
+[tool.setuptools]
+# The package lives inside the Unreal plugin so the editor can import the same files. A
+# regular install copies only the package, so the rest of the plugin (what a headless
+# `ucli index` and `ucli sandbox` run in the editor) travels inside it as ucli/_plugin,
+# and ucli.paths.plugin_dir() puts the two back together in a per-user cache folder.
+package-dir = { "" = "plugin/UnrealCLI/Content/Python", "ucli._plugin" = "plugin/UnrealCLI" }
+packages = ["ucli", "ucli.bench", "ucli.data", "ucli.graph", "ucli.mcp", "ucli.ue", "ucli._plugin"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"ucli.data" = ["*.json"]
+# Every file of the plugin except the ucli package itself (tests check this list).
+"ucli._plugin" = [
+    "UnrealCLI.uplugin",
+    "Skills/**/*.md",
+    "Content/Python/init_unreal.py",
+    "Content/Python/unrealcli.py",
+    "Content/Python/unrealcli_editor/**/*.py",
+]
+
+[tool.ruff]
+line-length = 180
+target-version = "py311"
+# The end-to-end tasks are benchmark data that runs inside the editor: they stay as they
+# were when the published results were measured.
+extend-exclude = ["evals/tasks"]
+
+[tool.ruff.lint.per-file-ignores]
+# The published result files record digests of these files, so their unused imports stay
+# until the next full re-run of the results.
+"plugin/UnrealCLI/Content/Python/ucli/graph/query.py" = ["F401"]
+"plugin/UnrealCLI/Content/Python/ucli/router.py" = ["F401"]

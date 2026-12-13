@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ucli-461d1705e2-title ucli-461d1705e2-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="ucli-461d1705e2-title">Unreal Engine 5.9 ships 1,872 MCP tools. UnrealCLI hands the model a pack of about 9 per request.</title>
+<desc id="ucli-461d1705e2-desc">Unreal Engine 5.9 ships 1,872 MCP tools. UnrealCLI hands the model a pack of about 9 per request. 64% of a 1M-token context goes to tool definitions if all 1,872 are loaded up front (estimated). Characters of tool text, log scale (means): All definitions up front 1,605,392, Toolset listing 35,337, One toolset described 5,285, One tool described 1,595, UnrealCLI pack 3,225.</desc>
+<rect width="1200" height="630" fill="#101014"/>
+<rect x="64" y="64" width="64" height="6" fill="#13aff0" rx="3"/>
+<text x="64" y="130" font-size="40" fill="#d0d0d0" font-weight="bold">Unreal Engine 5.9 ships 1,872 MCP tools. UnrealCLI</text>
+<text x="64" y="178" font-size="40" fill="#d0d0d0" font-weight="bold">hands the model a pack of about 9 per request.</text>
+<text x="64" y="325.8" font-size="132" fill="#d0d0d0" font-weight="bold">64%</text>
+<text x="64" y="388.84" font-size="24" fill="#888888">of a 1M-token context goes to tool</text>
+<text x="64" y="420.04" font-size="24" fill="#888888">definitions if all 1,872 are loaded up front</text>
+<text x="64" y="451.24" font-size="24" fill="#888888">(estimated)</text>
+<text x="642.88" y="241.8" font-size="20" fill="#888888">Characters of tool text, log scale (means)</text>
+<line x1="836.5" y1="260.8" x2="836.5" y2="518" stroke="#4a4a55" stroke-width="1"/>
+<text x="820.42" y="292.44" font-size="16.9" fill="#d0d0d0" text-anchor="end">All definitions up front</text>
+<path d="M836.02 270.92H1041.47A5.2 5.2 0 0 1 1046.67 276.12V296.92A5.2 5.2 0 0 1 1041.47 302.12H836.02Z" fill="#6b6b75"/>
+<text x="1054.47" y="291.98" font-size="15.6" fill="#d0d0d0">1,605,392</text>
+<text x="820.42" y="343.88" font-size="16.9" fill="#d0d0d0" text-anchor="end">Toolset listing</text>
+<path d="M836.02 322.36H932.56A5.2 5.2 0 0 1 937.76 327.56V348.36A5.2 5.2 0 0 1 932.56 353.56H836.02Z" fill="#6b6b75"/>
+<text x="945.56" y="343.42" font-size="15.6" fill="#d0d0d0">35,337</text>
+<text x="820.42" y="395.31" font-size="16.9" fill="#d0d0d0" text-anchor="end">One toolset described</text>
+<path d="M836.02 373.8H878.33A5.2 5.2 0 0 1 883.53 379V399.8A5.2 5.2 0 0 1 878.33 405H836.02Z" fill="#6b6b75"/>
+<text x="891.33" y="394.86" font-size="15.6" fill="#d0d0d0">5,285</text>
+<text x="820.42" y="446.76" font-size="16.9" fill="#d0d0d0" text-anchor="end">One tool described</text>
+<path d="M836.02 425.24H844.14A5.2 5.2 0 0 1 849.34 430.44V451.24A5.2 5.2 0 0 1 844.14 456.44H836.02Z" fill="#6b6b75"/>
+<text x="857.14" y="446.3" font-size="15.6" fill="#d0d0d0">1,595</text>
+<text x="820.42" y="498.19" font-size="16.9" fill="#d0d0d0" text-anchor="end" font-weight="bold">UnrealCLI pack</text>
+<path d="M836.02 476.68H864.23A5.2 5.2 0 0 1 869.43 481.88V502.68A5.2 5.2 0 0 1 864.23 507.88H836.02Z" fill="#13aff0"/>
+<text x="877.23" y="497.74" font-size="15.6" fill="#d0d0d0" font-weight="bold">3,225</text>
+<line x1="64" y1="540.5" x2="1136" y2="540.5" stroke="#2a2a32" stroke-width="1"/>
+<text x="64" y="578" font-size="20" fill="#888888">UnrealCLI · numbers from evals/results/catalog_ue59.json, evals/results/routing_test.json</text>
+</svg>

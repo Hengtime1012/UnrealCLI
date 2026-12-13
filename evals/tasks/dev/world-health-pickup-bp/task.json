@@ -1,0 +1,86 @@
+{
+  "id": "world-health-pickup-bp",
+  "category": "blueprint",
+  "request": "Create an actor Blueprint at /Game/Blueprints/BP_HealthPickup with a sphere collision component named PickupRadius that has a radius of 150, and a float variable HealAmount that defaults to 25.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Blueprints", "assetName": "BP_HealthPickup", "assetType": {"refPath": "/Script/Engine.Actor"}}
+      },
+      {
+        "toolset": "EditorToolset.ActorToolset",
+        "tool": "AddComponent",
+        "arguments": {
+          "owner": {"refPath": "/Game/Blueprints/BP_HealthPickup.BP_HealthPickup"},
+          "componentType": {"refPath": "/Script/Engine.SphereComponent"},
+          "name": "PickupRadius"
+        }
+      },
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {
+          "instance": {"refPath": "/Game/Blueprints/BP_HealthPickup.BP_HealthPickup_C:PickupRadius_GEN_VARIABLE"},
+          "values": "{\"SphereRadius\": 150}"
+        }
+      },
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "AddVariable",
+        "arguments": {"blueprint": {"refPath": "/Game/Blueprints/BP_HealthPickup.BP_HealthPickup"}, "name": "HealAmount", "typeName": "float"}
+      },
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "CompileBlueprint",
+        "arguments": {"blueprint": {"refPath": "/Game/Blueprints/BP_HealthPickup.BP_HealthPickup"}}
+      },
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {
+          "instance": {"refPath": "/Game/Blueprints/BP_HealthPickup.Default__BP_HealthPickup_C"},
+          "values": "{\"HealAmount\": 25}"
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Blueprints", "assetName": "BP_HealthPickup", "assetType": {"refPath": "/Script/Engine.Actor"}}
+      },
+      {
+        "toolset": "EditorToolset.ActorToolset",
+        "tool": "AddComponent",
+        "arguments": {
+          "owner": {"refPath": "/Game/Blueprints/BP_HealthPickup.BP_HealthPickup"},
+          "componentType": {"refPath": "/Script/Engine.SphereComponent"},
+          "name": "PickupRadius"
+        }
+      },
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {
+          "instance": {"refPath": "/Game/Blueprints/BP_HealthPickup.BP_HealthPickup_C:PickupRadius_GEN_VARIABLE"},
+          "values": "{\"SphereRadius\": 150}"
+        }
+      },
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "AddVariable",
+        "arguments": {"blueprint": {"refPath": "/Game/Blueprints/BP_HealthPickup.BP_HealthPickup"}, "name": "HealAmount", "typeName": "float"}
+      },
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "CompileBlueprint",
+        "arguments": {"blueprint": {"refPath": "/Game/Blueprints/BP_HealthPickup.BP_HealthPickup"}}
+      }
+    ]
+  },
+  "notes": "Create and configure. Likely tools: BlueprintToolsets.BlueprintToolset.Create, EditorToolset.ActorToolset.AddComponent, EditorToolset.ObjectToolset.SetProperties (SphereRadius on the component template), BlueprintToolsets.BlueprintToolset.AddVariable, BlueprintToolsets.BlueprintToolset.CompileBlueprint, BlueprintToolsets.BlueprintToolset.GetDefaultObject, then EditorToolset.ObjectToolset.SetProperties on the class default object. Creating the asset and the variable is easy to find; the hard part is that AddVariable takes no default value, so the agent must compile and edit the class defaults, and that a Blueprint's component is edited on its template object. The wrong solution does everything except the default value, which stays 0."
+}

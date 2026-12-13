@@ -4,37 +4,135 @@ on:
   push:
     branches:
       - main
-      - "codex/**"
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  test:
+  tests:
+    name: tests (Python ${{ matrix.python-version }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        node-version: [20, 22, 23]
         os: [ubuntu-latest, windows-latest]
-    defaults:
-      run:
-        working-directory: mcp-server
+        # 3.11 is the Python inside Unreal Engine 5.9; the others are current CPython releases.
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: npm
-          cache-dependency-path: mcp-server/package-lock.json
-      - run: npm ci
-      - name: Audit dependencies
-        run: npm audit --audit-level=moderate
-        continue-on-error: true
-      - name: Lint
-        run: npm run lint
-        continue-on-error: true
-      - name: Typecheck
-        run: npm run typecheck
-      - run: npm run build
-      - name: Validate registry counts
-        run: npx tsx scripts/validate-registry.ts
-      - run: npm test
+          python-version: ${{ matrix.python-version }}
+      - name: Byte-compile
+        run: python -m compileall -q plugin/UnrealCLI/Content/Python tests
+      - name: Unit tests (no engine needed)
+        run: python -W error::ResourceWarning -m unittest discover -s tests -t . -v
+      - name: Doctests
+        run: python -m doctest plugin/UnrealCLI/Content/Python/ucli/text.py
+
+  lint:
+    name: ruff
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install ruff
+        run: python -m pip install "ruff==0.8.4"
+      - name: Lint (rules and exclusions come from pyproject.toml)
+        run: ruff check --output-format=github .
+
+  package:
+    name: wheel and smoke test (Python ${{ matrix.python-version }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.14"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Build the wheel
+        run: python -m pip wheel . --no-deps --wheel-dir dist
+      - name: Install the wheel
+        run: python -m pip install dist/*.whl
+      - name: The installed command runs
+        run: |
+          # Run from a folder outside the source package, so Python imports the installed copy.
+          mkdir installed-check
+          python -c "import json, sys; from tests import fixtures; json.dump(fixtures.snapshot(), open(sys.argv[1], 'w', encoding='utf-8'))" installed-check/snapshot.json
+          cd installed-check
+          python -c "import sys, ucli; sys.exit(0 if 'site-packages' in ucli.__file__ else 'not the installed copy: ' + ucli.__file__)"
+          expected="ucli $(python -c "import importlib.metadata as m; print(m.version('unrealcli'))" | tr -d '\r')"
+          actual="$(ucli --version | tr -d '\r')"
+          echo "$actual"
+          # The line also names the Python it runs on: "ucli 0.3.0 (Python 3.11.9)".
+          test "${actual%% (*}" = "$expected"
+      - name: Engine-free smoke test (invented catalog, no Unreal Engine)
+        working-directory: installed-check
+        run: |
+          ucli index --snapshot snapshot.json --db graph.db
+          ucli route --db graph.db "set the gloss on PT_Red to 0.8" > pack.txt
+          grep -q "PT_Red = /Game/Paints/PT_Red.PT_Red" pack.txt
+          grep -q "demo.PaintTools" pack.txt
+          ucli demo > demo.txt
+          grep -q "INVENTED catalog" demo.txt
+          grep -q "PT_Red = /Game/Paints/PT_Red.PT_Red" demo.txt
+      - name: Without an engine, index and sandbox stop with a clear message
+        working-directory: installed-check
+        run: |
+          echo '{"FileVersion": 3, "EngineAssociation": "0.0"}' > Fake.uproject
+          if ucli index --project Fake.uproject 2> index.txt; then exit 1; fi
+          grep -q -- "--engine" index.txt
+          if ucli sandbox --engine . --out sandbox 2> sandbox.txt; then exit 1; fi
+          grep -q -- "--engine" sandbox.txt
+          test ! -e sandbox
+      - name: Setup, doctor and uninstall from the installed copy (no engine)
+        working-directory: installed-check
+        run: |
+          # Relative cache folders: Git Bash would rewrite an absolute one on Windows; ucli makes them absolute.
+          mkdir Game
+          echo '{"FileVersion": 3, "EngineAssociation": "0.0"}' > Game/Game.uproject
+          cp Game/Game.uproject before.uproject
+          # A dry run writes nothing anywhere, the per-user plugin copy included.
+          UCLI_CACHE_DIR=dry-cache ucli setup --project Game/Game.uproject --dry-run > dry.txt
+          grep -q "would put the UnrealCLI plugin together" dry.txt
+          test ! -e dry-cache
+          test "$(ls -A Game)" = "Game.uproject"
+          # A real run puts the copy together and writes the hook, which the doctor then finds.
+          export UCLI_CACHE_DIR=cache
+          ucli setup --project Game/Game.uproject
+          test -f cache/plugin/UnrealCLI/UnrealCLI.uplugin
+          ucli doctor --project Game/Game.uproject --json > doctor.json || true
+          python -c "import json, sys; checks = {c['id']: c for c in json.load(open(sys.argv[1], encoding='utf-8'))['checks']}; sys.exit(0 if checks['hook']['status'] == 'ok' else str(checks['hook']))" doctor.json
+          # Uninstall puts the project back byte for byte and removes the copy no other project loads.
+          ucli uninstall --project Game/Game.uproject
+          cmp Game/Game.uproject before.uproject
+          test "$(ls -A Game)" = "Game.uproject"
+          test ! -e cache/plugin
+          test ! -e cache/plugin-projects.json
+      - name: A regular install without its plugin files refuses instead of guessing a folder
+        working-directory: installed-check
+        run: |
+          python -c "import os, shutil, ucli; shutil.rmtree(os.path.join(os.path.dirname(ucli.__file__), '_plugin'))"
+          if ucli index --project Fake.uproject 2> noplugin.txt; then exit 1; fi
+          grep -q "carries no copy of the Unreal plugin" noplugin.txt
+          if ucli sandbox --engine . --out sandbox 2> nosandbox.txt; then exit 1; fi
+          grep -q "carries no copy of the Unreal plugin" nosandbox.txt
+          test ! -e sandbox

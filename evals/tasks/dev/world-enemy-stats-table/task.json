@@ -1,0 +1,85 @@
+{
+  "id": "world-enemy-stats-table",
+  "category": "data",
+  "request": "Create a struct S_EnemyStats in /Game/Data with two float fields, Health and Speed, then a data table DT_Enemies in the same folder based on it, with two rows: Grunt (Health 100, Speed 300) and Brute (Health 400, Speed 150).",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Data", "assetName": "S_EnemyStats"}
+      },
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "AddVariable",
+        "arguments": {"struct": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}, "typeName": "float", "spec": {"name": "Health"}}
+      },
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "AddVariable",
+        "arguments": {"struct": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}, "typeName": "float", "spec": {"name": "Speed"}}
+      },
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "RemoveVariable",
+        "arguments": {"struct": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}, "variableName": "MemberVar_0"}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Data", "assetName": "DT_Enemies", "schema": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "AddRows",
+        "arguments": {"dataTable": {"refPath": "/Game/Data/DT_Enemies.DT_Enemies"}, "rowNames": ["Grunt", "Brute"]}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "SetRows",
+        "arguments": {
+          "dataTable": {"refPath": "/Game/Data/DT_Enemies.DT_Enemies"},
+          "values": "{\"Grunt\": {\"Health\": 100, \"Speed\": 300}, \"Brute\": {\"Health\": 400, \"Speed\": 150}}"
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Data", "assetName": "S_EnemyStats"}
+      },
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "AddVariable",
+        "arguments": {"struct": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}, "typeName": "float", "spec": {"name": "Health"}}
+      },
+      {
+        "toolset": "EditorToolset.UserDefinedStructToolset",
+        "tool": "AddVariable",
+        "arguments": {"struct": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}, "typeName": "float", "spec": {"name": "Speed"}}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Data", "assetName": "DT_Enemies", "schema": {"refPath": "/Game/Data/S_EnemyStats.S_EnemyStats"}}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "AddRows",
+        "arguments": {"dataTable": {"refPath": "/Game/Data/DT_Enemies.DT_Enemies"}, "rowNames": ["Grunt", "Brute"]}
+      },
+      {
+        "toolset": "EditorToolset.DataTableToolset",
+        "tool": "SetRows",
+        "arguments": {
+          "dataTable": {"refPath": "/Game/Data/DT_Enemies.DT_Enemies"},
+          "values": "{\"Grunt\": {\"Health\": 100, \"Speed\": 300}, \"Brute\": {\"Health\": 150, \"Speed\": 400}}"
+        }
+      }
+    ]
+  },
+  "notes": "Three or more tools across two toolsets. Likely tools: EditorToolset.UserDefinedStructToolset.Create, EditorToolset.UserDefinedStructToolset.AddVariable, optionally EditorToolset.UserDefinedStructToolset.RemoveVariable (the starter bool field may stay; the check ignores extra fields), EditorToolset.DataTableToolset.Create, EditorToolset.DataTableToolset.AddRows, EditorToolset.DataTableToolset.SetRows. Each step maps to a plainly named tool, so discovery is moderate; the work is finding two toolsets and feeding the new struct in as the table's schema. The wrong solution swaps Brute's Health and Speed."
+}

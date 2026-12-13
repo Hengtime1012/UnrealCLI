@@ -1,0 +1,35 @@
+{
+ "measured_at": "2026-12-02T02:40:48+00:00",
+ "server": {
+  "name": "unreal-mcp",
+  "title": "",
+  "version": "5.9.0-60738873"
+ },
+ "graph_built": "2026-12-02T02:23:35+00:00",
+ "assets_checked": 252,
+ "calls_that_failed": 0,
+ "scope": "one-hop edges between packages under /Game/",
+ "referencers": {
+  "assets_exact": 252,
+  "live_edges": 613,
+  "missing_in_graph": 0,
+  "extra_in_graph": 0,
+  "examples": []
+ },
+ "dependencies": {
+  "assets_exact": 252,
+  "live_edges": 526,
+  "missing_in_graph": 0,
+  "extra_in_graph": 0,
+  "examples": []
+ },
+ "level_own_placed_actors_left_out": 67,
+ "stale_references": {
+  "edges": 16,
+  "targets": 10,
+  "listed_by_the_live_tool": 0,
+  "checked_with_exists": true,
+  "confirmed_absent": 10,
+  "found_to_exist": 0
+ }
+}

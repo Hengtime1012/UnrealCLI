@@ -1,0 +1,20 @@
+{
+ "agreement": {
+  "double_labeled": 75,
+  "route_agreement": 1.0,
+  "tool_items": 66,
+  "any_gold_overlap": 0.848,
+  "b_first_choice_in_a_gold": 0.848,
+  "a_first_choice_in_b_gold": 0.939,
+  "mean_jaccard_gold_any": 0.695,
+  "no_native_tool_agreement": 0.947
+ },
+ "hashes": {
+  "dev": "b4b1faa1b1f97768",
+  "test": "6e33cc530e05c72d"
+ },
+ "items": 300,
+ "invalid_tool_names_dropped": 0,
+ "split_seed": 20261128,
+ "test_items_exposed": 12
+}

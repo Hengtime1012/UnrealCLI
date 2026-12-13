@@ -1,0 +1,30 @@
+{
+  "id": "t1-normalmap-compression",
+  "category": "materials",
+  "request": "T_Manny_02_N is a normal map, but it is still using Default compression. Change its compression setting to Normalmap.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {
+          "instance": {"refPath": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_N.T_Manny_02_N"},
+          "values": "{\"CompressionSettings\": \"TC_Normalmap\"}"
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {
+          "instance": {"refPath": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_N.T_Manny_02_N"},
+          "values": "{\"LODGroup\": \"TEXTUREGROUP_CharacterNormalMap\"}"
+        }
+      }
+    ]
+  },
+  "notes": "Likely tools: EditorToolset.AssetToolset.FindAssets, EditorToolset.ObjectToolset.GetProperties, EditorToolset.ObjectToolset.SetProperties. Single edit; hard to discover because the texture toolset has no setter for texture settings, so the agent has to see that a generic property edit on the texture asset does it. The wrong solution moves the texture into the character normal-map texture group but leaves its compression at Default."
+}

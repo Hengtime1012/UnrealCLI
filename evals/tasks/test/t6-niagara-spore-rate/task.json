@@ -1,0 +1,42 @@
+{
+  "id": "t6-niagara-spore-rate",
+  "category": "niagara",
+  "request": "In NS_JumpPad, lower the Spores emitter's spawn rate to 40 particles per second.",
+  "notes": "Likely tools: NiagaraToolsets.NiagaraToolset_System.GetSystemSummary, NiagaraToolsets.NiagaraToolset_System.GetEmitterTopology or NiagaraToolsets.NiagaraToolset_System.GetEmitterInputValues, then NiagaraToolsets.NiagaraToolset_System.SetStackInputData. One value to change, but finding it is the work: the input is addressed by emitter, script stack, module and input name inside a Niagara toolset, and the sibling Bands emitter has its own SpawnRate module. The wrong solution sets 40 on Bands.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "NiagaraToolsets.NiagaraToolset_System",
+        "tool": "SetStackInputData",
+        "arguments": {
+          "stackInputRef": {
+            "system": {"refPath": "/Game/LevelPrototyping/Interactable/JumpPad/Assets/NS_JumpPad.NS_JumpPad"},
+            "emitterName": "Spores",
+            "scriptName": "EmitterUpdateScript",
+            "moduleName": "SpawnRate",
+            "inputNameStack": ["SpawnRate"]
+          },
+          "inputData": {"struct": {"refPath": "/Script/Niagara.NiagaraFloat"}, "value": {"value": 40}}
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "NiagaraToolsets.NiagaraToolset_System",
+        "tool": "SetStackInputData",
+        "arguments": {
+          "stackInputRef": {
+            "system": {"refPath": "/Game/LevelPrototyping/Interactable/JumpPad/Assets/NS_JumpPad.NS_JumpPad"},
+            "emitterName": "Bands",
+            "scriptName": "EmitterUpdateScript",
+            "moduleName": "SpawnRate",
+            "inputNameStack": ["SpawnRate"]
+          },
+          "inputData": {"struct": {"refPath": "/Script/Niagara.NiagaraFloat"}, "value": {"value": 40}}
+        }
+      }
+    ]
+  }
+}

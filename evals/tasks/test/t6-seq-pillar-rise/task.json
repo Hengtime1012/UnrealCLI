@@ -1,0 +1,100 @@
+{
+  "id": "t6-seq-pillar-rise",
+  "category": "sequencer",
+  "request": "Create a level sequence called LS_PillarRise in /Game/Cinematics that raises the SM_Cylinder actor in the level from Z 200 to Z 600 over the first 3 seconds.",
+  "notes": "Likely tools: LevelSequenceEditor.LevelSequenceEditorBlueprintLibrary.CreateLevelSequence, LevelSequenceEditor.LevelSequenceEditorSubsystem.OpenLevelSequenceAsync, LevelSequenceEditor.LevelSequenceEditorSubsystem.AddActors, SequencerScripting.MovieSceneSectionExtensions.AddDoubleKey (plus SequencerScripting.MovieSceneBindingExtensions.AddTrack, SequencerScripting.MovieSceneTrackExtensions.AddSection and SequencerScripting.MovieSceneSectionExtensions.SetRange when the track is built by hand). Hard to discover: the work spans three Sequencer toolsets, binding a level actor needs the sequence open in Sequencer, keys are placed in display-rate frames rather than seconds, and a section added by hand starts with an empty range. The wrong solution keys frame 3 instead of 3 seconds.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "LevelSequenceEditor.LevelSequenceEditorBlueprintLibrary",
+        "tool": "CreateLevelSequence",
+        "arguments": {"packagePath": "/Game/Cinematics", "assetName": "LS_PillarRise"}
+      },
+      {
+        "toolset": "LevelSequenceEditor.LevelSequenceEditorSubsystem",
+        "tool": "OpenLevelSequenceAsync",
+        "arguments": {"sequence": {"refPath": "/Game/Cinematics/LS_PillarRise.LS_PillarRise"}}
+      },
+      {
+        "toolset": "LevelSequenceEditor.LevelSequenceEditorSubsystem",
+        "tool": "AddActors",
+        "arguments": {"actors": [{"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961937702"}]}
+      },
+      {
+        "toolset": "SequencerScripting.MovieSceneSectionExtensions",
+        "tool": "AddDoubleKey",
+        "arguments": {
+          "channel": {
+            "section": {"refPath": "/Game/Cinematics/LS_PillarRise.LS_PillarRise:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0"},
+            "channelType": "Double",
+            "channelIndex": 2,
+            "channelName": "Location.Z"
+          },
+          "inTime": {"value": 0},
+          "newValue": 200
+        }
+      },
+      {
+        "toolset": "SequencerScripting.MovieSceneSectionExtensions",
+        "tool": "AddDoubleKey",
+        "arguments": {
+          "channel": {
+            "section": {"refPath": "/Game/Cinematics/LS_PillarRise.LS_PillarRise:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0"},
+            "channelType": "Double",
+            "channelIndex": 2,
+            "channelName": "Location.Z"
+          },
+          "inTime": {"value": 90},
+          "newValue": 600
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "LevelSequenceEditor.LevelSequenceEditorBlueprintLibrary",
+        "tool": "CreateLevelSequence",
+        "arguments": {"packagePath": "/Game/Cinematics", "assetName": "LS_PillarRise"}
+      },
+      {
+        "toolset": "LevelSequenceEditor.LevelSequenceEditorSubsystem",
+        "tool": "OpenLevelSequenceAsync",
+        "arguments": {"sequence": {"refPath": "/Game/Cinematics/LS_PillarRise.LS_PillarRise"}}
+      },
+      {
+        "toolset": "LevelSequenceEditor.LevelSequenceEditorSubsystem",
+        "tool": "AddActors",
+        "arguments": {"actors": [{"refPath": "/Game/ThirdPerson/Lvl_ThirdPerson.Lvl_ThirdPerson:PersistentLevel.StaticMeshActor_UAID_F4A475FF15A3736A02_1961937702"}]}
+      },
+      {
+        "toolset": "SequencerScripting.MovieSceneSectionExtensions",
+        "tool": "AddDoubleKey",
+        "arguments": {
+          "channel": {
+            "section": {"refPath": "/Game/Cinematics/LS_PillarRise.LS_PillarRise:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0"},
+            "channelType": "Double",
+            "channelIndex": 2,
+            "channelName": "Location.Z"
+          },
+          "inTime": {"value": 0},
+          "newValue": 200
+        }
+      },
+      {
+        "toolset": "SequencerScripting.MovieSceneSectionExtensions",
+        "tool": "AddDoubleKey",
+        "arguments": {
+          "channel": {
+            "section": {"refPath": "/Game/Cinematics/LS_PillarRise.LS_PillarRise:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0"},
+            "channelType": "Double",
+            "channelIndex": 2,
+            "channelName": "Location.Z"
+          },
+          "inTime": {"value": 3},
+          "newValue": 600
+        }
+      }
+    ]
+  }
+}

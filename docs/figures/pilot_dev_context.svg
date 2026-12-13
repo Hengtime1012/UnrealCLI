@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="372" viewBox="0 0 800 372" role="img" aria-labelledby="ucli-0d59322114-title ucli-0d59322114-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="ucli-0d59322114-title">What the context holds at the last request</title>
+<desc id="ucli-0d59322114-desc">Mean tokens per trial as reported by the API (dev split, run devafter). The shared start is the same for every setup. Unreal tool search: Shared start (harness prompt, tools, bare request) 79,757, Added up front by the setup 0, Added while working 36,987 (total 116,744); UnrealCLI route call: Shared start (harness prompt, tools, bare request) 79,757, Added up front by the setup 124, Added while working 15,424 (total 95,306); UnrealCLI prompt hook: Shared start (harness prompt, tools, bare request) 79,757, Added up front by the setup 1,547, Added while working 13,371 (total 94,676); UnrealCLI gateway: Shared start (harness prompt, tools, bare request) 79,757, Added up front by the setup 1,214, Added while working 11,918 (total 92,889).</desc>
+<line x1="192.5" y1="107.6" x2="192.5" y2="292.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="367.5" y1="107.6" x2="367.5" y2="292.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="543.5" y1="107.6" x2="543.5" y2="292.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="719.5" y1="107.6" x2="719.5" y2="292.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<text x="192.01" y="307.5" font-size="11" fill="#78797d" text-anchor="middle">0</text>
+<text x="367.73" y="307.5" font-size="11" fill="#78797d" text-anchor="middle">50,000</text>
+<text x="543.45" y="307.5" font-size="11" fill="#78797d" text-anchor="middle">100,000</text>
+<text x="719.16" y="307.5" font-size="11" fill="#78797d" text-anchor="middle">150,000</text>
+<text x="455.59" y="327.5" font-size="11.5" fill="#78797d" text-anchor="middle">Tokens</text>
+<text x="180.01" y="135.26" font-size="13" fill="#78797d" text-anchor="end">Unreal tool search</text>
+<rect x="192.01" y="116.71" width="279.29" height="28" fill="#8b949e" rx="4"/>
+<text x="197.01" y="134.56" font-size="11" fill="#0b0b0b">79,757</text>
+<rect x="473.31" y="116.71" width="128.98" height="28" fill="#1a86d4" rx="4"/>
+<text x="478.31" y="134.56" font-size="11" fill="#0b0b0b">36,987</text>
+<text x="608.29" y="134.91" font-size="12" fill="#78797d">116,744</text>
+<text x="180.01" y="181.49" font-size="13" fill="#78797d" text-anchor="end" font-weight="bold">UnrealCLI route call</text>
+<rect x="192.01" y="162.94" width="279.29" height="28" fill="#8b949e" rx="4"/>
+<text x="197.01" y="180.79" font-size="11" fill="#0b0b0b">79,757</text>
+<rect x="473.74" y="162.94" width="53.2" height="28" fill="#1a86d4" rx="4"/>
+<text x="478.74" y="180.79" font-size="11" fill="#0b0b0b">15,424</text>
+<text x="532.95" y="181.14" font-size="12" fill="#78797d" font-weight="bold">95,306</text>
+<text x="180.01" y="227.71" font-size="13" fill="#78797d" text-anchor="end" font-weight="bold">UnrealCLI prompt hook</text>
+<rect x="192.01" y="209.16" width="279.29" height="28" fill="#8b949e" rx="4"/>
+<text x="197.01" y="227.01" font-size="11" fill="#0b0b0b">79,757</text>
+<rect x="473.31" y="209.16" width="3.44" height="28" fill="#c27a00" rx="1.72"/>
+<rect x="478.74" y="209.16" width="45.99" height="28" fill="#1a86d4" rx="4"/>
+<text x="530.74" y="227.36" font-size="12" fill="#78797d" font-weight="bold">94,676</text>
+<text x="180.01" y="273.94" font-size="13" fill="#78797d" text-anchor="end" font-weight="bold">UnrealCLI gateway</text>
+<rect x="192.01" y="255.39" width="279.29" height="28" fill="#8b949e" rx="4"/>
+<text x="197.01" y="273.24" font-size="11" fill="#0b0b0b">79,757</text>
+<rect x="473.31" y="255.39" width="2.27" height="28" fill="#c27a00" rx="1.13"/>
+<rect x="477.57" y="255.39" width="40.88" height="28" fill="#1a86d4" rx="4"/>
+<text x="524.46" y="273.59" font-size="12" fill="#78797d" font-weight="bold">92,889</text>
+<text x="24" y="39" font-size="20" fill="#78797d" font-weight="bold">What the context holds at the last request</text>
+<text x="24" y="60.6" font-size="13.5" fill="#78797d">Mean tokens per trial as reported by the API (dev split, run devafter). The shared start is the same for every setup.</text>
+<rect x="24" y="75.22" width="12" height="12" fill="#8b949e" rx="2"/>
+<text x="42" y="85.6" font-size="12.5" fill="#78797d">Shared start (harness prompt, tools, bare request)</text>
+<rect x="359.38" y="75.22" width="12" height="12" fill="#c27a00" rx="2"/>
+<text x="377.38" y="85.6" font-size="12.5" fill="#78797d">Added up front by the setup</text>
+<rect x="561.24" y="75.22" width="12" height="12" fill="#1a86d4" rx="2"/>
+<text x="579.24" y="85.6" font-size="12.5" fill="#78797d">Added while working</text>
+<text x="24" y="360" font-size="11.5" fill="#78797d">Source: evals/results/pilot_dev.json</text>
+</svg>

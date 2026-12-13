@@ -1,0 +1,59 @@
+{
+  "id": "t1-lava-instance",
+  "category": "materials",
+  "request": "Create a material instance of M_Lava called MI_Lava_Blue in /Game/Variant_Combat/Materials, with its Base Color set to R 0, G 0.2, B 1 and its Emissive set to 12.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "Create",
+        "arguments": {
+          "folderPath": "/Game/Variant_Combat/Materials",
+          "assetName": "MI_Lava_Blue",
+          "parent": {"refPath": "/Game/Variant_Combat/Materials/M_Lava.M_Lava"}
+        }
+      },
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "SetVectorParameter",
+        "arguments": {
+          "instance": {"refPath": "/Game/Variant_Combat/Materials/MI_Lava_Blue.MI_Lava_Blue"},
+          "name": "Base Color",
+          "value": {"r": 0, "g": 0.2, "b": 1, "a": 1}
+        }
+      },
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "SetScalarParameter",
+        "arguments": {
+          "instance": {"refPath": "/Game/Variant_Combat/Materials/MI_Lava_Blue.MI_Lava_Blue"},
+          "name": "Emissive",
+          "value": 12
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "Create",
+        "arguments": {
+          "folderPath": "/Game/Variant_Combat/Materials",
+          "assetName": "MI_Lava_Blue",
+          "parent": {"refPath": "/Game/Variant_Combat/Materials/M_Lava.M_Lava"}
+        }
+      },
+      {
+        "toolset": "EditorToolset.MaterialInstanceToolset",
+        "tool": "SetVectorParameter",
+        "arguments": {
+          "instance": {"refPath": "/Game/Variant_Combat/Materials/MI_Lava_Blue.MI_Lava_Blue"},
+          "name": "Base Color",
+          "value": {"r": 0, "g": 0.2, "b": 1, "a": 1}
+        }
+      }
+    ]
+  },
+  "notes": "Likely tools: EditorToolset.MaterialInstanceToolset.Create, EditorToolset.MaterialInstanceToolset.ListParameters, EditorToolset.MaterialInstanceToolset.SetVectorParameter, EditorToolset.MaterialInstanceToolset.SetScalarParameter. Three tools from one toolset whose name matches the request, so it is easy to discover; the work is in creating the asset at the right path and setting both overrides. The wrong solution creates the instance with the right color but leaves Emissive at the parent's default."
+}

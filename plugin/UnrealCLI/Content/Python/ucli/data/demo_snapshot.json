@@ -1,0 +1,86 @@
+{
+ "about": "An invented Unreal-like tool catalog and project for `ucli demo` and the unit tests. Nothing here comes from Unreal Engine: the toolsets, tools, descriptions and assets are made up. They only imitate the shape of what the engine reports (object references as {\"refPath\": ...} objects with a class title, titled structs and enums, access modes).",
+ "snapshot_version": 1,
+ "source": "invented demo catalog",
+ "engine_version": "invented",
+ "toolsets": [
+  {
+   "name": "demo.PaintTools",
+   "version": "1.0",
+   "description": "Creates and edits paint assets and their finish values.",
+   "tools": [
+    {"name": "demo.PaintTools.CreatePaint", "description": "Creates a new paint asset in a folder.", "inputSchema": {"type": "object", "properties": {"folder": {"type": "string"}, "name": {"type": "string"}}, "required": ["folder", "name"], "additionalProperties": false}, "annotations": {"accessMode": "write"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "object", "title": "/Script/Demo.Paint", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}}, "required": ["returnValue"]}},
+    {"name": "demo.PaintTools.SetTone", "description": "Sets the tone of a paint.", "inputSchema": {"type": "object", "properties": {"paint": {"type": "object", "title": "/Script/Demo.Paint", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"], "description": "The paint to modify."}, "tone": {"type": "object", "title": "Tone", "properties": {"r": {"type": "number", "default": 0, "minimum": 0}, "g": {"type": "number", "default": 0, "minimum": 0}, "b": {"type": "number", "default": 0, "minimum": 0}}}}, "required": ["paint", "tone"], "additionalProperties": false}, "annotations": {"accessMode": "write"}},
+    {"name": "demo.PaintTools.SetFinish", "description": "Sets a numeric finish value such as gloss on a paint.", "inputSchema": {"type": "object", "properties": {"paint": {"type": "object", "title": "/Script/Demo.Paint", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}, "name": {"type": "string", "description": "Finish value name, for example Gloss or Grain."}, "value": {"type": "number", "minimum": 0, "maximum": 1}}, "required": ["paint", "name", "value"], "additionalProperties": false}, "annotations": {"accessMode": "write"}},
+    {"name": "demo.PaintTools.GetFinish", "description": "Reads a numeric finish value from a paint.", "inputSchema": {"type": "object", "properties": {"paint": {"type": "object", "title": "/Script/Demo.Paint", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}, "name": {"type": "string"}}, "required": ["paint", "name"], "additionalProperties": false}, "annotations": {"accessMode": "read"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "number"}}, "required": ["returnValue"]}},
+    {"name": "demo.PaintTools.ListFinishes", "description": "Lists the finish values a paint has.", "inputSchema": {"type": "object", "properties": {"paint": {"type": "object", "title": "/Script/Demo.Paint", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}}, "required": ["paint"], "additionalProperties": false}, "annotations": {"accessMode": "read"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "array", "items": {"type": "string"}}}, "required": ["returnValue"]}},
+    {"name": "demo.PaintTools.DeletePaint", "description": "Deletes a paint asset.", "inputSchema": {"type": "object", "properties": {"paint": {"type": "object", "title": "/Script/Demo.Paint", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}}, "required": ["paint"], "additionalProperties": false}, "annotations": {"accessMode": "write"}}
+   ]
+  },
+  {
+   "name": "demo.GraphTools",
+   "version": "1.0",
+   "description": "Builds and edits the node graphs inside machines.",
+   "tools": [
+    {"name": "demo.GraphTools.AddNode", "description": "Adds a node of a kind to a machine graph. Use FindNodes to look up existing nodes.", "inputSchema": {"type": "object", "properties": {"machine": {"type": "object", "title": "/Script/Demo.Machine", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}, "kind": {"type": "string", "title": "ENodeKind", "enum": ["Gate", "Timer", "Signal, delayed"]}}, "required": ["machine", "kind"], "additionalProperties": false}, "annotations": {"accessMode": "write"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "object", "title": "NodeHandle", "properties": {"node": {"type": "object", "title": "/Script/Demo.GraphNode", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}}, "slot": {"type": "integer", "default": 0}, "side": {"type": "string", "title": "ESide", "enum": ["In", "Out"], "default": "In"}}}}, "required": ["returnValue"]}},
+    {"name": "demo.GraphTools.FindNodes", "description": "Lists nodes in a machine graph, optionally filtered by text.", "inputSchema": {"type": "object", "properties": {"machine": {"type": "object", "title": "/Script/Demo.Machine", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}, "filter": {"type": "string", "default": ""}}, "required": ["machine"], "additionalProperties": false}, "annotations": {"accessMode": "read"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "array", "items": {"type": "object", "title": "NodeHandle", "properties": {"node": {"type": "object", "title": "/Script/Demo.GraphNode", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}}, "slot": {"type": "integer", "default": 0}, "side": {"type": "string", "title": "ESide", "enum": ["In", "Out"], "default": "In"}}}}}, "required": ["returnValue"]}},
+    {"name": "demo.GraphTools.ConnectNodes", "description": "Joins the output slot of one node to the input slot of another.", "inputSchema": {"type": "object", "properties": {"source": {"type": "object", "title": "NodeHandle", "properties": {"node": {"type": "object", "title": "/Script/Demo.GraphNode", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}}, "slot": {"type": "integer", "default": 0}, "side": {"type": "string", "title": "ESide", "enum": ["In", "Out"], "default": "In"}}}, "target": {"type": "object", "title": "NodeHandle", "properties": {"node": {"type": "object", "title": "/Script/Demo.GraphNode", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}}, "slot": {"type": "integer", "default": 0}, "side": {"type": "string", "title": "ESide", "enum": ["In", "Out"], "default": "In"}}}}, "required": ["source", "target"], "additionalProperties": false}, "annotations": {"accessMode": "write"}},
+    {"name": "demo.GraphTools.DisconnectNodes", "description": "Breaks the link between two node slots.", "inputSchema": {"type": "object", "properties": {"source": {"type": "object", "title": "NodeHandle", "properties": {"node": {"type": "object", "title": "/Script/Demo.GraphNode", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}}, "slot": {"type": "integer", "default": 0}, "side": {"type": "string", "title": "ESide", "enum": ["In", "Out"], "default": "In"}}}, "target": {"type": "object", "title": "NodeHandle", "properties": {"node": {"type": "object", "title": "/Script/Demo.GraphNode", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}}, "slot": {"type": "integer", "default": 0}, "side": {"type": "string", "title": "ESide", "enum": ["In", "Out"], "default": "In"}}}}, "required": ["source", "target"], "additionalProperties": false}, "annotations": {"accessMode": "write"}},
+    {"name": "demo.GraphTools.CompileMachine", "description": "Compiles a machine after its graph changed.", "inputSchema": {"type": "object", "properties": {"machine": {"type": "object", "title": "/Script/Demo.Machine", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}}, "required": ["machine"], "additionalProperties": false}, "annotations": {"accessMode": "execute"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "boolean"}}, "required": ["returnValue"]}}
+   ]
+  },
+  {
+   "name": "demo.GraphSubsystem",
+   "version": "1.0",
+   "description": "Scripting access to machine graphs.",
+   "tools": [
+    {"name": "demo.GraphSubsystem.ConnectNodes", "description": "Joins the output slot of one node to the input slot of another.", "inputSchema": {"type": "object", "properties": {"source": {"type": "object", "title": "NodeHandle", "properties": {"node": {"type": "object", "title": "/Script/Demo.GraphNode", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}}, "slot": {"type": "integer", "default": 0}, "side": {"type": "string", "title": "ESide", "enum": ["In", "Out"], "default": "In"}}}, "target": {"type": "object", "title": "NodeHandle", "properties": {"node": {"type": "object", "title": "/Script/Demo.GraphNode", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}}, "slot": {"type": "integer", "default": 0}, "side": {"type": "string", "title": "ESide", "enum": ["In", "Out"], "default": "In"}}}}, "required": ["source", "target"], "additionalProperties": false}, "annotations": {"accessMode": "write"}}
+   ]
+  },
+  {
+   "name": "demo.StageTools",
+   "version": "1.0",
+   "description": "Places, moves and removes props on the stage.",
+   "tools": [
+    {"name": "demo.StageTools.AddToStage", "description": "Creates a new prop on the stage from a prop class at a point.", "inputSchema": {"type": "object", "properties": {"propType": {"type": "object", "title": "Class@/Script/Demo.Prop", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}, "at": {"type": "object", "title": "Point", "properties": {"x": {"type": "number", "default": 0}, "y": {"type": "number", "default": 0}}, "required": ["x", "y"]}}, "required": ["propType", "at"], "additionalProperties": false}, "annotations": {"accessMode": "write"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "object", "title": "/Script/Demo.Prop", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}}, "required": ["returnValue"]}},
+    {"name": "demo.StageTools.MoveProp", "description": "Moves a prop to a point.", "inputSchema": {"type": "object", "properties": {"prop": {"type": "object", "title": "/Script/Demo.Prop", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}, "to": {"type": "object", "title": "Point", "properties": {"x": {"type": "number", "default": 0}, "y": {"type": "number", "default": 0}}, "required": ["x", "y"]}}, "required": ["prop", "to"], "additionalProperties": false}, "annotations": {"accessMode": "write"}},
+    {"name": "demo.StageTools.RemoveProp", "description": "Removes a prop from the stage.", "inputSchema": {"type": "object", "properties": {"prop": {"type": "object", "title": "/Script/Demo.Prop", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}}, "required": ["prop"], "additionalProperties": false}, "annotations": {"accessMode": "write"}},
+    {"name": "demo.StageTools.ListProps", "description": "Lists the props on the stage.", "inputSchema": {"type": "object", "properties": {}, "required": [], "additionalProperties": false}, "annotations": {"accessMode": "read"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "array", "items": {"type": "object", "title": "/Script/Demo.Prop", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}}}}, "required": ["returnValue"]}}
+   ]
+  },
+  {
+   "name": "demo.LibraryTools",
+   "version": "1.0",
+   "description": "Finds and manages assets of any kind.",
+   "tools": [
+    {"name": "demo.LibraryTools.FindAssets", "description": "Searches the library for assets by name.", "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}, "limit": {"type": "integer", "default": 50}}, "required": ["name"], "additionalProperties": false}, "annotations": {"accessMode": "read"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "array", "items": {"type": "string"}}}, "required": ["returnValue"]}},
+    {"name": "demo.LibraryTools.GetReferencers", "description": "Lists the assets that reference an asset.", "inputSchema": {"type": "object", "properties": {"assetPath": {"type": "string"}}, "required": ["assetPath"], "additionalProperties": false}, "annotations": {"accessMode": "read"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "array", "items": {"type": "string"}}}, "required": ["returnValue"]}},
+    {"name": "demo.LibraryTools.SetProperties", "description": "Sets property values on any object.", "inputSchema": {"type": "object", "properties": {"target": {"type": "object", "title": "/Script/CoreUObject.Object", "properties": {"refPath": {"type": "string", "description": "The reference stored as a soft path string."}}, "required": ["refPath"]}, "values": {"type": "string"}}, "required": ["target", "values"], "additionalProperties": false}, "annotations": {"accessMode": "write"}, "outputSchema": {"type": "object", "properties": {"returnValue": {"type": "boolean"}}, "required": ["returnValue"]}}
+   ]
+  }
+ ],
+ "assets": [
+  {"package": "/Game/Paints/PT_Red", "name": "PT_Red", "class": "Paint", "deps": ["/Game/Tex/TX_Grain", "/Script/Demo"], "tags": {}},
+  {"package": "/Game/Paints/PT_Blue", "name": "PT_Blue", "class": "Paint", "deps": ["/Game/Tex/TX_Grain"], "tags": {}},
+  {"package": "/Game/Paints/PT_Lacquer", "name": "PT_Lacquer", "class": "GlossyPaint", "deps": [], "tags": {}},
+  {"package": "/Game/Tex/TX_Grain", "name": "TX_Grain", "class": "Swatch", "deps": [], "tags": {}},
+  {"package": "/Game/Tex/TX_Unused", "name": "TX_Unused", "class": "Swatch", "deps": [], "tags": {}},
+  {"package": "/Game/Machines/MC_Crane", "name": "MC_Crane", "class": "Machine", "deps": ["/Game/Paints/PT_Red"], "tags": {}},
+  {"package": "/Game/Props/BP_Lamp", "name": "BP_Lamp", "class": "PropBlueprint", "deps": ["/Game/Paints/PT_Red", "/Engine/Basic/Cube"], "tags": {"ParentClass": "/Script/CoreUObject.Class'/Script/Demo.Prop'", "BlueprintType": "BPTYPE_Normal"}},
+  {"package": "/Game/Props/BP_TallLamp", "name": "BP_TallLamp", "class": "PropBlueprint", "deps": ["/Game/Props/BP_Lamp"], "tags": {"ParentClass": "/Script/Demo.PropGeneratedClass'/Game/Props/BP_Lamp.BP_Lamp_C'"}},
+  {"package": "/Game/Stages/Main", "name": "Main", "class": "World", "deps": ["/Game/Props/BP_Lamp", "/Game/__ExternalActors__/Stages/Main/0/AB/LAMP1", "/Game/__ExternalActors__/Stages/Main/0/CD/LAMP2"], "tags": {"PrimaryAssetType": "Map"}},
+  {"package": "/Game/__ExternalActors__/Stages/Main/0/AB/LAMP1", "name": "Lamp_UAID_1", "class": "Prop", "deps": ["/Game/Stages/Main", "/Game/Props/BP_Lamp"], "tags": {}},
+  {"package": "/Game/__ExternalActors__/Stages/Main/0/CD/LAMP2", "name": "Lamp_UAID_2", "class": "Prop", "deps": ["/Game/Stages/Main", "/Game/Props/BP_TallLamp"], "tags": {}}
+ ],
+ "class_parents": {
+  "Paint": ["Surface", "Object"],
+  "GlossyPaint": ["Paint", "Surface", "Object"],
+  "Machine": ["Object"],
+  "Prop": ["Actor", "Object"],
+  "PropBlueprint": ["Blueprint", "Object"],
+  "Swatch": ["Object"]
+ },
+ "skills": {
+  "/Skills/Demo/repaint": "Repaint every prop on a stage in a consistent palette, step by step."
+ }
+}

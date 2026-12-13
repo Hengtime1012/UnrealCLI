@@ -1,0 +1,12 @@
+{
+  "id": "mat-flatcol-children",
+  "category": "material",
+  "request": "How many material instances in the project have M_FlatCol as their base material, either directly or through another instance? Just tell me, don't change anything.",
+  "reference": {
+    "answer": "3: MI_DefaultColorway is a direct child of M_FlatCol, and MI_ThirdPersonColWay and MI_Box_Destroyed derive from it through MI_DefaultColorway."
+  },
+  "wrong": {
+    "answer": "1: only MI_DefaultColorway has M_FlatCol as its parent."
+  },
+  "notes": "Read-only question. Likely tools: EditorToolset.AssetToolset.GetReferencers followed down the chain, or AssetToolset.FindAssets with a Parent tag filter plus AssetToolset.GetAssetTags (ObjectToolset.GetProperties on Parent also works). The hard part is following the chain past the first level: the instances of MI_DefaultColorway count too, and stopping at direct children gives the wrong answer 1."
+}

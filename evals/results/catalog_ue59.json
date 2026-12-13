@@ -1,0 +1,35 @@
+{
+ "engine_version": "5.9.0-60738873+++UE5+Release-5.9",
+ "toolsets": 106,
+ "tools": 1872,
+ "project_assets": 252,
+ "chars_per_token": 2.5,
+ "eager_definitions_chars": 1605392,
+ "eager_definitions_tokens_est": 642157,
+ "eager_share_of_1m_context": 0.642,
+ "all_descriptors_chars": 2805814,
+ "compact_signatures_chars": 561727,
+ "compact_vs_definitions": 2.86,
+ "static_name_map_chars": 40578,
+ "signature_round_trip": {
+  "tools": 1872,
+  "schema_tree_mismatches": 0,
+  "signature_text_mismatches": 0,
+  "parameters_printed_as_exact_json": 1
+ },
+ "tool_search_tools_list_chars": 2279,
+ "list_toolsets_chars": 35337,
+ "describe_toolsets_total_chars": 560165,
+ "describe_toolsets_mean_chars": 5285,
+ "describe_toolsets_max_chars": 73017,
+ "describe_tools_total_chars": 2985062,
+ "describe_tools_mean_chars": 1595,
+ "describe_tools_max_chars": 17882,
+ "compact_vs_describe_tools": 5.31,
+ "measured_on": {
+  "name": "unreal-mcp",
+  "title": "",
+  "version": "5.9.0-60738873"
+ },
+ "measured_at": "2026-12-02T02:40:37+00:00"
+}

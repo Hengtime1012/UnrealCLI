@@ -1,0 +1,30 @@
+{
+	"FileVersion": 3,
+	"Version": 3,
+	"VersionName": "0.3.0",
+	"FriendlyName": "UnrealCLI Router",
+	"Description": "Suggests candidate editor tools for a request, using a knowledge graph of the tool catalog and the project's assets, to help AI agents reach the right tool with fewer discovery calls (research prototype). Adds the unrealcli.Router toolset to the Toolset Registry.",
+	"Category": "AI",
+	"CreatedBy": "UnrealCLI contributors",
+	"CreatedByURL": "https://github.com/Hengtime1012/UnrealCLI",
+	"DocsURL": "https://github.com/Hengtime1012/UnrealCLI/blob/main/docs/unreal-plugin.md",
+	"MarketplaceURL": "",
+	"SupportURL": "https://github.com/Hengtime1012/UnrealCLI/issues",
+	"EditorOnly": true,
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": true,
+	"Installed": false,
+	"EnabledByDefault": true,
+	"Modules": [],
+	"Plugins": [
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true
+		},
+		{
+			"Name": "ToolsetRegistry",
+			"Enabled": true
+		}
+	]
+}

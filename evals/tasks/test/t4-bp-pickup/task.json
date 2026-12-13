@@ -1,0 +1,69 @@
+{
+  "id": "t4-bp-pickup",
+  "category": "blueprint",
+  "request": "Create an Actor Blueprint named BP_HealthPickup in /Game/Pickups with a sphere collision component called PickupRadius that has a radius of 120, and a float variable HealAmount whose default value is 25.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Pickups", "assetName": "BP_HealthPickup", "assetType": {"refPath": "/Script/Engine.Actor"}}
+      },
+      {
+        "toolset": "EditorToolset.ActorToolset",
+        "tool": "AddComponent",
+        "arguments": {"owner": {"refPath": "/Game/Pickups/BP_HealthPickup.BP_HealthPickup"}, "componentType": {"refPath": "/Script/Engine.SphereComponent"}, "name": "PickupRadius"}
+      },
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {"instance": {"refPath": "/Game/Pickups/BP_HealthPickup.BP_HealthPickup_C:PickupRadius_GEN_VARIABLE"}, "values": "{\"SphereRadius\": 120.0}"}
+      },
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "AddVariable",
+        "arguments": {"blueprint": {"refPath": "/Game/Pickups/BP_HealthPickup.BP_HealthPickup"}, "name": "HealAmount", "typeName": "float"}
+      },
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "CompileBlueprint",
+        "arguments": {"blueprint": {"refPath": "/Game/Pickups/BP_HealthPickup.BP_HealthPickup"}}
+      },
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {"instance": {"refPath": "/Game/Pickups/BP_HealthPickup.Default__BP_HealthPickup_C"}, "values": "{\"HealAmount\": 25.0}"}
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "Create",
+        "arguments": {"folderPath": "/Game/Pickups", "assetName": "BP_HealthPickup", "assetType": {"refPath": "/Script/Engine.Actor"}}
+      },
+      {
+        "toolset": "EditorToolset.ActorToolset",
+        "tool": "AddComponent",
+        "arguments": {"owner": {"refPath": "/Game/Pickups/BP_HealthPickup.BP_HealthPickup"}, "componentType": {"refPath": "/Script/Engine.SphereComponent"}, "name": "PickupRadius"}
+      },
+      {
+        "toolset": "EditorToolset.ObjectToolset",
+        "tool": "SetProperties",
+        "arguments": {"instance": {"refPath": "/Game/Pickups/BP_HealthPickup.BP_HealthPickup_C:PickupRadius_GEN_VARIABLE"}, "values": "{\"SphereRadius\": 120.0}"}
+      },
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "AddVariable",
+        "arguments": {"blueprint": {"refPath": "/Game/Pickups/BP_HealthPickup.BP_HealthPickup"}, "name": "HealAmount", "typeName": "float"}
+      },
+      {
+        "toolset": "BlueprintToolsets.BlueprintToolset",
+        "tool": "CompileBlueprint",
+        "arguments": {"blueprint": {"refPath": "/Game/Pickups/BP_HealthPickup.BP_HealthPickup"}}
+      }
+    ]
+  },
+  "notes": "Likely tools: BlueprintToolsets.BlueprintToolset.Create, EditorToolset.ActorToolset.AddComponent, EditorToolset.ObjectToolset.SetProperties (on the component template and on the class default object), BlueprintToolsets.BlueprintToolset.AddVariable and CompileBlueprint, optionally GetDefaultObject and GetProperties. Hard to discover because the component tool lives in the actor toolset rather than the Blueprint one, and the usual way to set a variable's default is on the class default object, which needs a compile first. The check compiles the Blueprint itself when the variable is not on the class yet, accepts any Actor parent and any component hierarchy, and reads the radius (or the scaled radius) from the component template. The wrong solution does everything but leaves HealAmount at 0."
+}

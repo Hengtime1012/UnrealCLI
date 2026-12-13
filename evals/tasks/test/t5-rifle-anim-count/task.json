@@ -1,0 +1,15 @@
+{
+  "id": "t5-rifle-anim-count",
+  "category": "knowledge",
+  "request": "How many animation sequences are there under /Game/Characters/Mannequins/Anims/Rifle, counting all of its subfolders?",
+  "notes": "Likely tools: EditorToolset.AssetToolset.FindAssets with the folder, a recursive search and an AnimSequence type filter (or EditorToolset.AssetToolset.ListFolders plus FindAssets per folder). Easy to discover; the trap is the type: the folder tree also holds an aim offset blend space, so counting every asset found gives one too many. The wrong answer counts that blend space as well.",
+  "reference": {
+    "calls": [
+      {"toolset": "EditorToolset.AssetToolset", "tool": "FindAssets", "arguments": {"filter": {"folderPath": "/Game/Characters/Mannequins/Anims/Rifle", "assetType": {"refPath": "/Script/Engine.AnimSequence"}, "bRecursive": true, "maxResults": 0}}}
+    ],
+    "answer": "38 animation sequences: 5 directly in Rifle and 33 in its AIM, HitReact, Jog, Jump and Walk subfolders."
+  },
+  "wrong": {
+    "answer": "There are 39 animation sequences under the Rifle folder, including its subfolders."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "t2-anim-combo-length",
+  "category": "animation",
+  "request": "How long is the AM_ComboAttack montage, in seconds?",
+  "notes": "Read-only question. Likely tools: EditorToolset.AssetToolset.FindAssets to locate the montage, then EditorToolset.ObjectToolset.ListProperties and EditorToolset.ObjectToolset.GetProperties to read its length (or its segments). There is no dedicated animation-asset toolset, so the agent has to realize the generic property tools read montages; the wrong answer gives the length of the sibling montage AM_ChargedAttack.",
+  "reference": {
+    "answer": "AM_ComboAttack is about 3.67 seconds long."
+  },
+  "wrong": {
+    "answer": "AM_ComboAttack is about 1.83 seconds long."
+  }
+}

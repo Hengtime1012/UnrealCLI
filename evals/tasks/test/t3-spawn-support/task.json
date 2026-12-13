@@ -1,0 +1,12 @@
+{
+  "id": "t3-spawn-support",
+  "category": "level",
+  "request": "Which actor is the PlayerStart standing on? Reply with just that actor's name.",
+  "notes": "Read-only question. Likely tools: EditorToolset.LevelToolset.FindActors, EditorToolset.ActorToolset.GetActorTransform, EditorToolset.LevelToolset.TraceWorld (it gives only a distance, so FindActors with a bounds filter or EditorToolset.ActorToolset.GetActorBounds names the actor at the hit). Several actors are stacked under the spawn point, so the answer needs a spatial query rather than a name search; the wrong answer names the block under the platform.",
+  "reference": {
+    "answer": "SM_Cylinder"
+  },
+  "wrong": {
+    "answer": "SM_Cube13"
+  }
+}

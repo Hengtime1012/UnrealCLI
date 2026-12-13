@@ -1,0 +1,42 @@
+{
+  "id": "t2-skm-backpack-socket",
+  "category": "skeletal-mesh",
+  "request": "Add a socket named Backpack to SKM_Quinn_Simple on the spine_05 bone, at relative location X 0, Y 20, Z 5 with a relative rotation of yaw 90 (pitch and roll 0).",
+  "notes": "Likely tools: EditorToolset.SkeletalMeshToolset.AddSocket then EditorToolset.SkeletalMeshToolset.SetSocketTransform (perhaps EditorToolset.SkeletalMeshToolset.GetSocketTransform to confirm). The socket tool that creates the socket takes no transform, so an agent has to find a second tool for the placement; the wrong solution stops after creating the socket.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.SkeletalMeshToolset",
+        "tool": "AddSocket",
+        "arguments": {
+          "mesh": {"refPath": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"},
+          "socketName": "Backpack",
+          "boneName": "spine_05"
+        }
+      },
+      {
+        "toolset": "EditorToolset.SkeletalMeshToolset",
+        "tool": "SetSocketTransform",
+        "arguments": {
+          "mesh": {"refPath": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"},
+          "socketName": "Backpack",
+          "translation": {"x": 0, "y": 20, "z": 5},
+          "rotation": {"pitch": 0, "yaw": 90, "roll": 0}
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.SkeletalMeshToolset",
+        "tool": "AddSocket",
+        "arguments": {
+          "mesh": {"refPath": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"},
+          "socketName": "Backpack",
+          "boneName": "spine_05"
+        }
+      }
+    ]
+  }
+}

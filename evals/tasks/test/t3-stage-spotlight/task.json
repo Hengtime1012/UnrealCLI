@@ -1,0 +1,40 @@
+{
+  "id": "t3-stage-spotlight",
+  "category": "level",
+  "request": "Add a spot light named StageSpot at X 0, Y 0, Z 600, pointing straight down, with an intensity of 50 and an outer cone angle of 30 degrees. Put it in the Lighting folder and tag it Stage.",
+  "notes": "Likely tools: EditorToolset.LevelToolset.AddToSceneFromClass, EditorToolset.ActorToolset.GetComponents, EditorToolset.ObjectToolset.SetProperties, EditorToolset.LevelToolset.SetActorFolder, EditorToolset.ActorToolset.AddTag (EditorToolset.ActorToolset.LookAt is another way to aim it). Seven requirements spread over three toolsets, and the light's settings live on its component rather than the actor; the wrong solution gets everything right but aims the light straight up (pitch +90).",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.LevelToolset",
+        "tool": "AddToSceneFromClass",
+        "arguments": {
+          "actorType": {"refPath": "/Script/Engine.SpotLight"},
+          "name": "StageSpot",
+          "xform": {
+            "translation": {"x": 0, "y": 0, "z": 600},
+            "rotation": {"pitch": -90, "yaw": 0, "roll": 0},
+            "scale3D": {"x": 1, "y": 1, "z": 1}
+          }
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.LevelToolset",
+        "tool": "AddToSceneFromClass",
+        "arguments": {
+          "actorType": {"refPath": "/Script/Engine.SpotLight"},
+          "name": "StageSpot",
+          "xform": {
+            "translation": {"x": 0, "y": 0, "z": 600},
+            "rotation": {"pitch": 90, "yaw": 0, "roll": 0},
+            "scale3D": {"x": 1, "y": 1, "z": 1}
+          }
+        }
+      }
+    ]
+  }
+}

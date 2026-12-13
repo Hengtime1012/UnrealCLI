@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="ucli-60ec8b5e7c-title ucli-60ec8b5e7c-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="ucli-60ec8b5e7c-title">Recall@K of the ranked tools, test split (not tuned on)</title>
+<desc id="ucli-60ec8b5e7c-desc">120 scored requests. The ranking before first-step tools and companions are added to the pack. UnrealCLI router: 1 18.3%, 3 40.0%, 5 42.5%, 8 52.5%, 10 53.3%, 15 58.3%; BM25 (text only): 1 10.0%, 3 20.8%, 5 28.3%, 8 40.0%, 10 42.5%, 15 47.5%.</desc>
+<line x1="62.38" y1="370.5" x2="662.22" y2="370.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.38" y1="311.5" x2="662.22" y2="311.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.38" y1="252.5" x2="662.22" y2="252.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.38" y1="193.5" x2="662.22" y2="193.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.38" y1="134.5" x2="662.22" y2="134.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="62.38" y1="370.5" x2="662.22" y2="370.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.9"/>
+<text x="54.38" y="374.35" font-size="11" fill="#78797d" text-anchor="end">0%</text>
+<text x="54.38" y="315.33" font-size="11" fill="#78797d" text-anchor="end">25%</text>
+<text x="54.38" y="256.3" font-size="11" fill="#78797d" text-anchor="end">50%</text>
+<text x="54.38" y="197.28" font-size="11" fill="#78797d" text-anchor="end">75%</text>
+<text x="54.38" y="138.25" font-size="11" fill="#78797d" text-anchor="end">100%</text>
+<text x="62.38" y="385.5" font-size="11" fill="#78797d" text-anchor="middle">1</text>
+<text x="148.07" y="385.5" font-size="11" fill="#78797d" text-anchor="middle">3</text>
+<text x="233.76" y="385.5" font-size="11" fill="#78797d" text-anchor="middle">5</text>
+<text x="362.3" y="385.5" font-size="11" fill="#78797d" text-anchor="middle">8</text>
+<text x="447.99" y="385.5" font-size="11" fill="#78797d" text-anchor="middle">10</text>
+<text x="662.22" y="385.5" font-size="11" fill="#78797d" text-anchor="middle">15</text>
+<text x="24" y="117.03" font-size="11.5" fill="#78797d">A correct tool is among the top K</text>
+<text x="362.3" y="405.5" font-size="11.5" fill="#78797d" text-anchor="middle">K, the number of ranked tools looked at</text>
+<path d="M62.38 327.22L148.07 276.06L233.76 270.16L362.3 246.55L447.99 244.59L662.22 232.78" fill="none" stroke="#1a86d4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62.38" cy="327.22" r="3.5" fill="#1a86d4"/>
+<circle cx="148.07" cy="276.06" r="3.5" fill="#1a86d4"/>
+<circle cx="233.76" cy="270.16" r="3.5" fill="#1a86d4"/>
+<circle cx="362.3" cy="246.55" r="3.5" fill="#1a86d4"/>
+<circle cx="447.99" cy="244.59" r="3.5" fill="#1a86d4"/>
+<circle cx="662.22" cy="232.78" r="3.5" fill="#1a86d4"/>
+<path d="M62.38 346.89L148.07 321.32L233.76 303.61L362.3 276.06L447.99 270.16L662.22 258.35" fill="none" stroke="#8b949e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62.38" cy="346.89" r="3.5" fill="#8b949e"/>
+<circle cx="148.07" cy="321.32" r="3.5" fill="#8b949e"/>
+<circle cx="233.76" cy="303.61" r="3.5" fill="#8b949e"/>
+<circle cx="362.3" cy="276.06" r="3.5" fill="#8b949e"/>
+<circle cx="447.99" cy="270.16" r="3.5" fill="#8b949e"/>
+<circle cx="662.22" cy="258.35" r="3.5" fill="#8b949e"/>
+<text x="672.22" y="237.16" font-size="12.5" fill="#78797d">UnrealCLI router</text>
+<text x="672.22" y="262.73" font-size="12.5" fill="#78797d">BM25 (text only)</text>
+<text x="24" y="39" font-size="20" fill="#78797d" font-weight="bold">Recall@K of the ranked tools, test split (not tuned on)</text>
+<text x="24" y="61.4" font-size="14" fill="#78797d">120 scored requests. The ranking before first-step tools and companions are added to the pack.</text>
+<line x1="24" y1="82.03" x2="38" y2="82.03" stroke="#1a86d4" stroke-width="2.5" stroke-linecap="round"/>
+<text x="44" y="86.4" font-size="12.5" fill="#78797d">UnrealCLI router</text>
+<line x1="161.78" y1="82.03" x2="175.78" y2="82.03" stroke="#8b949e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="181.78" y="86.4" font-size="12.5" fill="#78797d">BM25 (text only)</text>
+<text x="24" y="438" font-size="11.5" fill="#78797d">Source: evals/results/routing_test.json</text>
+</svg>

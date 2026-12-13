@@ -1,0 +1,82 @@
+UnrealCLI
+=========
+
+Copyright (c) 2026 Keo Heng. Released under the MIT License (see LICENSE).
+
+UnrealCLI is an independent project. It is not affiliated with, sponsored by or
+endorsed by Epic Games, Inc.
+
+"Unreal" and "Unreal Engine" are trademarks or registered trademarks of Epic Games,
+Inc. in the United States of America and elsewhere.
+
+Using UnrealCLI with Unreal Engine requires your own copy of Unreal Engine under Epic's
+license terms. Nothing in this repository grants any right to Unreal Engine.
+
+
+What this repository contains
+-----------------------------
+
+* Original source code, tests, documentation and evaluation data. The MIT License in
+  LICENSE covers this original work only.
+* Engine names, as identifiers only. The code, the vocabulary file
+  (plugin/UnrealCLI/Content/Python/ucli/data/lexicon.json), the evaluation sets and
+  result files in evals/, the reviewed legacy coverage table in evals/legacy/ and the
+  documentation name engine toolsets, tools, parameters, classes and types, for example
+  inside a one-line signature, next to original text. The evaluation sets, the
+  end-to-end tasks in evals/tasks/ and the README animation also name assets of the
+  engine's Third Person template by name and content path (for example
+  /Game/LevelPrototyping/Meshes/SM_Ramp); the assets themselves are not included.
+* Measurements in evals/results/: counts, character lengths, estimated token counts and
+  modeled costs, and for the end-to-end runs the token counts the API reported, costs
+  at list prices, the tools each trial called and each check's verdict. They hold no
+  tool description or schema.
+* An invented tool catalog and project for ucli demo and the tests
+  (plugin/UnrealCLI/Content/Python/ucli/data/demo_snapshot.json and tests/fixtures.py).
+  Its toolsets, tools, descriptions and assets were made up for this project; they
+  imitate only the shape of what the engine reports.
+
+The one exception to "no engine text": the code has to recognize engine output, so it
+contains two short strings exactly as the engine's MCP server prints them.
+
+* "The reference stored as a soft path string." is the description the engine's tool
+  schemas give every object-reference property. It appears in
+  plugin/UnrealCLI/Content/Python/ucli/signature.py (in the example schema of the
+  module docstring, and as REF_DESCRIPTION), and in the invented catalog
+  (plugin/UnrealCLI/Content/Python/ucli/data/demo_snapshot.json and tests/fixtures.py)
+  so that it has the same shape.
+* "Class@" is the prefix of class-reference titles. It appears in
+  plugin/UnrealCLI/Content/Python/ucli/signature.py (CLASS_MARKER) and
+  plugin/UnrealCLI/Content/Python/ucli/text.py, which recognize it, and in the invented
+  catalog and the tests, which imitate it.
+
+
+What this repository does not contain
+-------------------------------------
+
+* No Unreal Engine source code, headers, binaries, plugins, content or template assets.
+* No tool schemas, tool descriptions, server instructions or agent skills from the
+  engine, apart from the two strings above.
+* No knowledge graph (*.db), tool catalog snapshot (snapshot*.json) or catalog cards.
+  UnrealCLI builds these on your machine from your own engine install (ucli index,
+  ucli cards). They contain Epic's licensed material: do not redistribute them. The
+  .gitignore excludes them, and tests/test_repo_hygiene.py fails if one is tracked.
+* No sandbox project. Measurements used a project created locally from the Third Person
+  template that ships with the engine (ucli sandbox).
+
+
+Earlier versions
+----------------
+
+Versions 0.1.0 and 0.2.0 (git tags v0.1.0 and v0.2.0) were a C++ bridge plugin and a
+Node MCP server for Unreal Engine 5.7, written for this project. They left the main
+branch in 0.3.0 and remain in the git history. That history includes
+available_functions.json, a list of engine function names with their parameter names
+and types (identifiers only, no descriptions).
+
+
+Measurements
+------------
+
+Measurements in this repository were taken on Unreal Engine 5.9 Preview (branch
+Release-5.9, changelist 60738873). The engine's MCP server, Toolset Registry and
+toolsets are marked Experimental by Epic and may change.

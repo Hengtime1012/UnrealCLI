@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="ucli-1de8cf8be8-title ucli-1de8cf8be8-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="ucli-1de8cf8be8-title">Context per task: Unreal tool search against UnrealCLI route call</title>
+<desc id="ucli-1de8cf8be8-desc">Context the task added, mean over runs, for 9 tasks (dev split, run devafter). Right: change. world-quarter-cylinder-count: Unreal tool search 74,088, UnrealCLI route call 18,945; world-health-pickup-bp: Unreal tool search 50,458, UnrealCLI route call 25,220; mat-flatcol-children: Unreal tool search 39,094, UnrealCLI route call 15,737; world-hide-cube-in-game: Unreal tool search 31,960, UnrealCLI route call 12,221; world-enemy-stats-table: Unreal tool search 29,249, UnrealCLI route call 12,375; mat-jumppad-glow: Unreal tool search 29,179, UnrealCLI route call 17,229; mat-quinn-red-instance: Unreal tool search 27,790, UnrealCLI route call 13,327; light-key: Unreal tool search 26,371, UnrealCLI route call 15,284; mat-ramp-collision: Unreal tool search 24,693, UnrealCLI route call 9,595.</desc>
+<line x1="204.5" y1="108.4" x2="204.5" y2="360.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="334.5" y1="108.4" x2="334.5" y2="360.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="465.5" y1="108.4" x2="465.5" y2="360.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="596.5" y1="108.4" x2="596.5" y2="360.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="727.5" y1="108.4" x2="727.5" y2="360.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<text x="204.03" y="375.5" font-size="11" fill="#78797d" text-anchor="middle">0</text>
+<text x="335" y="375.5" font-size="11" fill="#78797d" text-anchor="middle">20,000</text>
+<text x="465.96" y="375.5" font-size="11" fill="#78797d" text-anchor="middle">40,000</text>
+<text x="596.93" y="375.5" font-size="11" fill="#78797d" text-anchor="middle">60,000</text>
+<text x="727.89" y="375.5" font-size="11" fill="#78797d" text-anchor="middle">80,000</text>
+<text x="465.96" y="395.5" font-size="11.5" fill="#78797d" text-anchor="middle">Tokens (as reported by the API)</text>
+<line x1="689.18" y1="122.41" x2="328.09" y2="122.41" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="689.18" cy="122.41" r="5" fill="#8b949e"/>
+<circle cx="328.09" cy="122.41" r="5" fill="#1a86d4"/>
+<text x="192.03" y="126.78" font-size="12.5" fill="#78797d" text-anchor="end">world-quarter-cylinder-count</text>
+<text x="776" y="126.43" font-size="11.5" fill="#78797d" text-anchor="end">−74%</text>
+<line x1="534.45" y1="150.42" x2="369.18" y2="150.42" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="534.45" cy="150.42" r="5" fill="#8b949e"/>
+<circle cx="369.18" cy="150.42" r="5" fill="#1a86d4"/>
+<text x="192.03" y="154.79" font-size="12.5" fill="#78797d" text-anchor="end">world-health-pickup-bp</text>
+<text x="776" y="154.44" font-size="11.5" fill="#78797d" text-anchor="end">−50%</text>
+<line x1="460.03" y1="178.43" x2="307.08" y2="178.43" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="460.03" cy="178.43" r="5" fill="#8b949e"/>
+<circle cx="307.08" cy="178.43" r="5" fill="#1a86d4"/>
+<text x="192.03" y="182.8" font-size="12.5" fill="#78797d" text-anchor="end">mat-flatcol-children</text>
+<text x="776" y="182.45" font-size="11.5" fill="#78797d" text-anchor="end">−60%</text>
+<line x1="413.32" y1="206.44" x2="284.06" y2="206.44" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="413.32" cy="206.44" r="5" fill="#8b949e"/>
+<circle cx="284.06" cy="206.44" r="5" fill="#1a86d4"/>
+<text x="192.03" y="210.81" font-size="12.5" fill="#78797d" text-anchor="end">world-hide-cube-in-game</text>
+<text x="776" y="210.46" font-size="11.5" fill="#78797d" text-anchor="end">−62%</text>
+<line x1="395.56" y1="234.45" x2="285.07" y2="234.45" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="395.56" cy="234.45" r="5" fill="#8b949e"/>
+<circle cx="285.07" cy="234.45" r="5" fill="#1a86d4"/>
+<text x="192.03" y="238.82" font-size="12.5" fill="#78797d" text-anchor="end">world-enemy-stats-table</text>
+<text x="776" y="238.47" font-size="11.5" fill="#78797d" text-anchor="end">−58%</text>
+<line x1="395.11" y1="262.46" x2="316.85" y2="262.46" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="395.11" cy="262.46" r="5" fill="#8b949e"/>
+<circle cx="316.85" cy="262.46" r="5" fill="#1a86d4"/>
+<text x="192.03" y="266.84" font-size="12.5" fill="#78797d" text-anchor="end">mat-jumppad-glow</text>
+<text x="776" y="266.49" font-size="11.5" fill="#78797d" text-anchor="end">−41%</text>
+<line x1="386.01" y1="290.47" x2="291.3" y2="290.47" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="386.01" cy="290.47" r="5" fill="#8b949e"/>
+<circle cx="291.3" cy="290.47" r="5" fill="#1a86d4"/>
+<text x="192.03" y="294.85" font-size="12.5" fill="#78797d" text-anchor="end">mat-quinn-red-instance</text>
+<text x="776" y="294.5" font-size="11.5" fill="#78797d" text-anchor="end">−52%</text>
+<line x1="376.72" y1="318.48" x2="304.12" y2="318.48" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="376.72" cy="318.48" r="5" fill="#8b949e"/>
+<circle cx="304.12" cy="318.48" r="5" fill="#1a86d4"/>
+<text x="192.03" y="322.86" font-size="12.5" fill="#78797d" text-anchor="end">light-key</text>
+<text x="776" y="322.51" font-size="11.5" fill="#78797d" text-anchor="end">−42%</text>
+<line x1="365.73" y1="346.49" x2="266.86" y2="346.49" stroke="#78797d" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="365.73" cy="346.49" r="5" fill="#8b949e"/>
+<circle cx="266.86" cy="346.49" r="5" fill="#1a86d4"/>
+<text x="192.03" y="350.87" font-size="12.5" fill="#78797d" text-anchor="end">mat-ramp-collision</text>
+<text x="776" y="350.52" font-size="11.5" fill="#78797d" text-anchor="end">−61%</text>
+<text x="24" y="39" font-size="20" fill="#78797d" font-weight="bold">Context per task: Unreal tool search against UnrealCLI route call</text>
+<text x="24" y="61.4" font-size="14" fill="#78797d">Context the task added, mean over runs, for 9 tasks (dev split, run devafter). Right: change.</text>
+<circle cx="30" cy="82.03" r="5" fill="#8b949e"/>
+<text x="42" y="86.4" font-size="12.5" fill="#78797d">Unreal tool search</text>
+<circle cx="175.54" cy="82.03" r="5" fill="#1a86d4"/>
+<text x="187.54" y="86.4" font-size="12.5" fill="#78797d">UnrealCLI route call</text>
+<text x="24" y="428" font-size="11.5" fill="#78797d">Source: evals/results/pilot_dev.json</text>
+</svg>

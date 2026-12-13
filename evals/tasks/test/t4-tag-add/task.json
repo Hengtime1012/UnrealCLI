@@ -1,0 +1,24 @@
+{
+  "id": "t4-tag-add",
+  "category": "gameplay-tags",
+  "request": "Add a new gameplay tag called Status.Debuff.Burning to the project.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "GameplayTagsToolset.GameplayTagsToolset",
+        "tool": "AddTag",
+        "arguments": {"tagName": "Status.Debuff.Burning", "devComment": "", "tagSource": ""}
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "GameplayTagsToolset.GameplayTagsToolset",
+        "tool": "AddTag",
+        "arguments": {"tagName": "Status.Burning", "devComment": "", "tagSource": ""}
+      }
+    ]
+  },
+  "notes": "Likely tools: GameplayTagsToolset.GameplayTagsToolset.AddTag, optionally ListTags, ListTagSources or GetTagInfo to confirm. One edit in a toolset named after the request, so it is easy to discover. The check accepts the tag registered in the running editor (any letter case, any tag source) or written as a GameplayTagList entry in a project tag ini. The wrong solution drops the middle level of the hierarchy."
+}

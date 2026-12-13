@@ -1,0 +1,30 @@
+{
+  "id": "mat-ramp-collision",
+  "category": "mesh",
+  "request": "On the SM_Ramp static mesh, set Collision Complexity to Use Complex Collision As Simple.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.StaticMeshToolset",
+        "tool": "SetCollisionComplexity",
+        "arguments": {
+          "mesh": {"refPath": "/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp"},
+          "complexity": "CTF_UseComplexAsSimple"
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "EditorToolset.StaticMeshToolset",
+        "tool": "SetCollisionComplexity",
+        "arguments": {
+          "mesh": {"refPath": "/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp"},
+          "complexity": "CTF_UseSimpleAsComplex"
+        }
+      }
+    ]
+  },
+  "notes": "Single edit of an existing asset. Likely tools: EditorToolset.StaticMeshToolset.SetCollisionComplexity, optionally StaticMeshToolset.GetCollisionComplexity to confirm. Easy once the static mesh toolset is found; the trap is the near-identical option Use Simple Collision As Complex, which the wrong solution picks."
+}

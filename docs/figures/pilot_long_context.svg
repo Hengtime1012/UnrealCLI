@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="469" viewBox="0 0 800 469" role="img" aria-labelledby="ucli-13b2f98e66-title ucli-13b2f98e66-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="ucli-13b2f98e66-title">Tokens a session has added to the context, by tasks done</title>
+<desc id="ucli-13b2f98e66-desc">One agent does 12 held-out tasks in order in one session; mean over 2 sessions per setup. What a setup adds up front counts from the first task. Lower is better. Unreal tool search: 0 0, 1 30,012, 2 51,772, 3 55,415, 4 65,381, 5 82,006, 6 87,418, 7 93,244, 8 104,893, 9 115,186, 10 122,914, 11 138,478, 12 141,980; UnrealCLI prompt hook: 0 0, 1 31,410, 2 45,392, 3 48,180, 4 52,068, 5 77,035, 6 80,612, 7 85,451, 8 93,802, 9 100,344, 10 104,899, 11 119,426, 12 121,064; UnrealCLI gateway: 0 0, 1 23,196, 2 34,235, 3 40,281, 4 45,794, 5 56,887, 6 62,871, 7 67,402, 8 81,325, 9 87,098, 10 96,912, 11 107,384, 12 110,845.</desc>
+<line x1="74.93" y1="389.5" x2="622.45" y2="389.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="74.93" y1="310.5" x2="622.45" y2="310.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="74.93" y1="231.5" x2="622.45" y2="231.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="74.93" y1="152.5" x2="622.45" y2="152.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.35"/>
+<line x1="74.93" y1="389.5" x2="622.45" y2="389.5" stroke="#8b949e" stroke-width="1" stroke-opacity="0.9"/>
+<text x="66.93" y="393.35" font-size="11" fill="#78797d" text-anchor="end">0</text>
+<text x="66.93" y="314.38" font-size="11" fill="#78797d" text-anchor="end">50,000</text>
+<text x="66.93" y="235.42" font-size="11" fill="#78797d" text-anchor="end">100,000</text>
+<text x="66.93" y="156.45" font-size="11" fill="#78797d" text-anchor="end">150,000</text>
+<text x="74.93" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">0</text>
+<text x="120.56" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">1</text>
+<text x="166.19" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">2</text>
+<text x="211.81" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">3</text>
+<text x="257.44" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">4</text>
+<text x="303.07" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">5</text>
+<text x="348.69" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">6</text>
+<text x="394.32" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">7</text>
+<text x="439.95" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">8</text>
+<text x="485.57" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">9</text>
+<text x="531.2" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">10</text>
+<text x="576.82" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">11</text>
+<text x="622.45" y="404.5" font-size="11" fill="#78797d" text-anchor="middle">12</text>
+<text x="24" y="135.23" font-size="11.5" fill="#78797d">Tokens added so far</text>
+<text x="348.69" y="424.5" font-size="11.5" fill="#78797d" text-anchor="middle">Tasks done in the session</text>
+<path d="M74.93 389.5L120.56 342.1L166.19 307.73L211.81 301.98L257.44 286.24L303.07 259.99L348.69 251.44L394.32 242.24L439.95 223.84L485.57 207.58L531.2 195.38L576.82 170.8L622.45 165.27" fill="none" stroke="#8b949e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74.93" cy="389.5" r="3.5" fill="#8b949e"/>
+<circle cx="120.56" cy="342.1" r="3.5" fill="#8b949e"/>
+<circle cx="166.19" cy="307.73" r="3.5" fill="#8b949e"/>
+<circle cx="211.81" cy="301.98" r="3.5" fill="#8b949e"/>
+<circle cx="257.44" cy="286.24" r="3.5" fill="#8b949e"/>
+<circle cx="303.07" cy="259.99" r="3.5" fill="#8b949e"/>
+<circle cx="348.69" cy="251.44" r="3.5" fill="#8b949e"/>
+<circle cx="394.32" cy="242.24" r="3.5" fill="#8b949e"/>
+<circle cx="439.95" cy="223.84" r="3.5" fill="#8b949e"/>
+<circle cx="485.57" cy="207.58" r="3.5" fill="#8b949e"/>
+<circle cx="531.2" cy="195.38" r="3.5" fill="#8b949e"/>
+<circle cx="576.82" cy="170.8" r="3.5" fill="#8b949e"/>
+<circle cx="622.45" cy="165.27" r="3.5" fill="#8b949e"/>
+<path d="M74.93 389.5L120.56 339.89L166.19 317.81L211.81 313.41L257.44 307.27L303.07 267.84L348.69 262.19L394.32 254.54L439.95 241.35L485.57 231.02L531.2 223.83L576.82 200.89L622.45 198.3" fill="none" stroke="#c27a00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74.93" cy="389.5" r="3.5" fill="#c27a00"/>
+<circle cx="120.56" cy="339.89" r="3.5" fill="#c27a00"/>
+<circle cx="166.19" cy="317.81" r="3.5" fill="#c27a00"/>
+<circle cx="211.81" cy="313.41" r="3.5" fill="#c27a00"/>
+<circle cx="257.44" cy="307.27" r="3.5" fill="#c27a00"/>
+<circle cx="303.07" cy="267.84" r="3.5" fill="#c27a00"/>
+<circle cx="348.69" cy="262.19" r="3.5" fill="#c27a00"/>
+<circle cx="394.32" cy="254.54" r="3.5" fill="#c27a00"/>
+<circle cx="439.95" cy="241.35" r="3.5" fill="#c27a00"/>
+<circle cx="485.57" cy="231.02" r="3.5" fill="#c27a00"/>
+<circle cx="531.2" cy="223.83" r="3.5" fill="#c27a00"/>
+<circle cx="576.82" cy="200.89" r="3.5" fill="#c27a00"/>
+<circle cx="622.45" cy="198.3" r="3.5" fill="#c27a00"/>
+<path d="M74.93 389.5L120.56 352.87L166.19 335.43L211.81 325.88L257.44 317.18L303.07 299.66L348.69 290.21L394.32 283.05L439.95 261.06L485.57 251.94L531.2 236.44L576.82 219.9L622.45 214.44" fill="none" stroke="#1a86d4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74.93" cy="389.5" r="3.5" fill="#1a86d4"/>
+<circle cx="120.56" cy="352.87" r="3.5" fill="#1a86d4"/>
+<circle cx="166.19" cy="335.43" r="3.5" fill="#1a86d4"/>
+<circle cx="211.81" cy="325.88" r="3.5" fill="#1a86d4"/>
+<circle cx="257.44" cy="317.18" r="3.5" fill="#1a86d4"/>
+<circle cx="303.07" cy="299.66" r="3.5" fill="#1a86d4"/>
+<circle cx="348.69" cy="290.21" r="3.5" fill="#1a86d4"/>
+<circle cx="394.32" cy="283.05" r="3.5" fill="#1a86d4"/>
+<circle cx="439.95" cy="261.06" r="3.5" fill="#1a86d4"/>
+<circle cx="485.57" cy="251.94" r="3.5" fill="#1a86d4"/>
+<circle cx="531.2" cy="236.44" r="3.5" fill="#1a86d4"/>
+<circle cx="576.82" cy="219.9" r="3.5" fill="#1a86d4"/>
+<circle cx="622.45" cy="214.44" r="3.5" fill="#1a86d4"/>
+<text x="632.45" y="169.64" font-size="12.5" fill="#78797d">Unreal tool search</text>
+<text x="632.45" y="202.68" font-size="12.5" fill="#78797d">UnrealCLI prompt hook</text>
+<text x="632.45" y="218.93" font-size="12.5" fill="#78797d">UnrealCLI gateway</text>
+<text x="24" y="39" font-size="20" fill="#78797d" font-weight="bold">Tokens a session has added to the context, by tasks done</text>
+<text x="24" y="61.4" font-size="14" fill="#78797d">One agent does 12 held-out tasks in order in one session; mean over 2 sessions per setup. What a setup adds</text>
+<text x="24" y="79.6" font-size="14" fill="#78797d">up front counts from the first task. Lower is better.</text>
+<line x1="24" y1="100.23" x2="38" y2="100.23" stroke="#8b949e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="44" y="104.6" font-size="12.5" fill="#78797d">Unreal tool search</text>
+<line x1="171.54" y1="100.23" x2="185.54" y2="100.23" stroke="#c27a00" stroke-width="2.5" stroke-linecap="round"/>
+<text x="191.54" y="104.6" font-size="12.5" fill="#78797d">UnrealCLI prompt hook</text>
+<line x1="349.09" y1="100.23" x2="363.09" y2="100.23" stroke="#1a86d4" stroke-width="2.5" stroke-linecap="round"/>
+<text x="369.09" y="104.6" font-size="12.5" fill="#78797d">UnrealCLI gateway</text>
+<text x="24" y="457" font-size="11.5" fill="#78797d">Source: evals/results/pilot_long_test.json</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "id": "t5-chamfer-cube-roughness",
+  "category": "knowledge",
+  "request": "What is the Roughness parameter set to on the material that SM_ChamferCube uses?",
+  "notes": "Likely tools: EditorToolset.StaticMeshToolset.GetMaterialSlots and GetMaterial (or EditorToolset.AssetToolset.GetDependencies) to find the mesh's material, then EditorToolset.MaterialInstanceToolset.GetScalarParameter (or EditorToolset.ObjectToolset.GetProperties). Moderately hard: the value lives on a different asset from the one named, and that material instance overrides its parent material's default. The wrong answer gives the parent material's default instead.",
+  "reference": {
+    "calls": [
+      {"toolset": "EditorToolset.StaticMeshToolset", "tool": "GetMaterialSlots", "arguments": {"mesh": {"refPath": "/Game/LevelPrototyping/Meshes/SM_ChamferCube.SM_ChamferCube"}}},
+      {"toolset": "EditorToolset.StaticMeshToolset", "tool": "GetMaterial", "arguments": {"mesh": {"refPath": "/Game/LevelPrototyping/Meshes/SM_ChamferCube.SM_ChamferCube"}, "slotName": "CubeMaterial"}},
+      {"toolset": "EditorToolset.MaterialInstanceToolset", "tool": "GetScalarParameter", "arguments": {"instance": {"refPath": "/Game/LevelPrototyping/Materials/MI_DefaultColorway.MI_DefaultColorway"}, "name": "Roughness"}}
+    ],
+    "answer": "0.268 - SM_ChamferCube uses MI_DefaultColorway, which overrides Roughness to 0.268 (its parent M_FlatCol defaults to 1.0)."
+  },
+  "wrong": {
+    "answer": "The Roughness parameter is 1.0."
+  }
+}

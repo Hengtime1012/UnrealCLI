@@ -1,0 +1,18 @@
+{
+  "id": "t5-jump-context-controllers",
+  "category": "knowledge",
+  "request": "Which player controller Blueprints in this project add an input mapping context that includes the IA_Jump action?",
+  "notes": "Likely tools: EditorToolset.AssetToolset.GetReferencers on IA_Jump and then on each mapping context it returns; optionally EditorToolset.ObjectToolset.GetProperties or BlueprintToolsets.BlueprintDslToolset.Read to confirm. Hard to discover because the answer is two reference hops from the named asset and the first hop also returns the character Blueprints that bind the action directly. The wrong answer lists every player controller, including the one whose contexts lack the action.",
+  "reference": {
+    "calls": [
+      {"toolset": "EditorToolset.AssetToolset", "tool": "GetReferencers", "arguments": {"assetPath": "/Game/Input/Actions/IA_Jump"}},
+      {"toolset": "EditorToolset.AssetToolset", "tool": "GetReferencers", "arguments": {"assetPath": "/Game/Input/IMC_Default"}},
+      {"toolset": "EditorToolset.AssetToolset", "tool": "GetReferencers", "arguments": {"assetPath": "/Game/Variant_Platforming/Input/IMC_Platforming"}},
+      {"toolset": "EditorToolset.AssetToolset", "tool": "GetReferencers", "arguments": {"assetPath": "/Game/Variant_SideScroller/Input/IMC_SideScroller"}}
+    ],
+    "answer": "BP_ThirdPersonPlayerController, BP_PlatformingPlayerController and BP_SideScrollingPlayerController (through IMC_Default, IMC_Platforming and IMC_SideScroller); BP_CombatPlayerController only adds IMC_Combat and IMC_MouseLook, which have no IA_Jump."
+  },
+  "wrong": {
+    "answer": "All four: BP_ThirdPersonPlayerController, BP_CombatPlayerController, BP_PlatformingPlayerController and BP_SideScrollingPlayerController."
+  }
+}

@@ -1,0 +1,26 @@
+# When a release is tagged, update "version" and add "date-released: YYYY-MM-DD".
+cff-version: 1.2.0
+message: "If you use UnrealCLI in your work, please cite it as below."
+type: software
+title: "UnrealCLI: a decision engine and knowledge graph in front of Unreal Engine's MCP tools"
+abstract: >-
+  UnrealCLI reads a request to an AI agent working in the Unreal Engine 5.9 editor,
+  ranks the engine's own MCP tools for it, grounds the assets, actors and
+  classes it names in a local knowledge graph of the tool catalog and the project, and
+  hands the model a short list of candidate tool signatures. It reaches agents through an
+  in-editor toolset, a Claude Code prompt hook and an MCP gateway. It is a research
+  prototype, measured with a routing benchmark against simple baselines and an end-to-end
+  pilot in which agents do editor tasks graded inside the editor.
+authors:
+  - given-names: Keo
+    family-names: Heng
+version: 0.3.0
+date-released: 2026-12-13
+license: MIT
+repository-code: "https://github.com/Hengtime1012/UnrealCLI"
+keywords:
+  - unreal-engine
+  - model-context-protocol
+  - llm-agents
+  - tool-retrieval
+  - knowledge-graph

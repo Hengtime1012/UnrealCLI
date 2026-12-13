@@ -1,0 +1,61 @@
+{
+  "id": "t2-pa-toe-body",
+  "category": "physics-asset",
+  "request": "In PA_Mannequin, add a body for the ball_l bone whose only collision is a sphere of radius 4 centered on the bone, and connect it to the foot_l body with a constraint.",
+  "notes": "Likely tools: PhysicsToolsets.PhysicsAssetToolset.AddBody, PhysicsToolsets.PhysicsAssetToolset.SetSphere and PhysicsToolsets.PhysicsAssetToolset.AddConstraint (perhaps PhysicsToolsets.PhysicsAssetToolset.GetBodyNames, PhysicsToolsets.PhysicsAssetToolset.GetBodyShapes or PhysicsToolsets.PhysicsAssetToolset.GetConstraints to confirm). Three separate tools in one toolset; the sphere tool needs the body to exist first and the constraint is easy to forget, which is what the wrong solution does.",
+  "reference": {
+    "calls": [
+      {
+        "toolset": "PhysicsToolsets.PhysicsAssetToolset",
+        "tool": "AddBody",
+        "arguments": {
+          "physicsAsset": {"refPath": "/Game/Characters/Mannequins/Rigs/PA_Mannequin.PA_Mannequin"},
+          "boneName": "ball_l"
+        }
+      },
+      {
+        "toolset": "PhysicsToolsets.PhysicsAssetToolset",
+        "tool": "SetSphere",
+        "arguments": {
+          "physicsAsset": {"refPath": "/Game/Characters/Mannequins/Rigs/PA_Mannequin.PA_Mannequin"},
+          "boneName": "ball_l",
+          "shapeName": "ToeSphere",
+          "center": {"x": 0, "y": 0, "z": 0},
+          "radius": 4
+        }
+      },
+      {
+        "toolset": "PhysicsToolsets.PhysicsAssetToolset",
+        "tool": "AddConstraint",
+        "arguments": {
+          "physicsAsset": {"refPath": "/Game/Characters/Mannequins/Rigs/PA_Mannequin.PA_Mannequin"},
+          "bone1Name": "ball_l",
+          "bone2Name": "foot_l"
+        }
+      }
+    ]
+  },
+  "wrong": {
+    "calls": [
+      {
+        "toolset": "PhysicsToolsets.PhysicsAssetToolset",
+        "tool": "AddBody",
+        "arguments": {
+          "physicsAsset": {"refPath": "/Game/Characters/Mannequins/Rigs/PA_Mannequin.PA_Mannequin"},
+          "boneName": "ball_l"
+        }
+      },
+      {
+        "toolset": "PhysicsToolsets.PhysicsAssetToolset",
+        "tool": "SetSphere",
+        "arguments": {
+          "physicsAsset": {"refPath": "/Game/Characters/Mannequins/Rigs/PA_Mannequin.PA_Mannequin"},
+          "boneName": "ball_l",
+          "shapeName": "ToeSphere",
+          "center": {"x": 0, "y": 0, "z": 0},
+          "radius": 4
+        }
+      }
+    ]
+  }
+}

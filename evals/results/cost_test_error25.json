@@ -1,0 +1,794 @@
+{
+ "arms": {
+  "epic-oracle": {
+   "1": {
+    "added_chars_per_task": 51839,
+    "added_tokens_per_task_est": 20735,
+    "discovery_turns_per_task": 3.28,
+    "requests_per_task": 5.2,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.252636,
+      "uncached": 0.768443
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.126318,
+      "uncached": 0.384222
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.007049,
+      "uncached": 0.019211
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 24413,
+    "added_tokens_per_task_est": 9765,
+    "discovery_turns_per_task": 2.462,
+    "requests_per_task": 4.386,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.130439,
+      "uncached": 0.960122
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.065219,
+      "uncached": 0.480061
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.004815,
+      "uncached": 0.027303
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 15806,
+    "added_tokens_per_task_est": 6322,
+    "discovery_turns_per_task": 2.026,
+    "requests_per_task": 3.95,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.131644,
+      "uncached": 1.63173
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.065822,
+      "uncached": 0.815865
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.018541,
+      "uncached": 0.15257
+     }
+    }
+   }
+  },
+  "epic-scripted": {
+   "1": {
+    "added_chars_per_task": 82584,
+    "added_tokens_per_task_est": 33034,
+    "discovery_turns_per_task": 4.813,
+    "requests_per_task": 6.733,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.340469,
+      "uncached": 1.235004
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.170235,
+      "uncached": 0.617502
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.00976,
+      "uncached": 0.030875
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 45882,
+    "added_tokens_per_task_est": 18353,
+    "discovery_turns_per_task": 3.546,
+    "requests_per_task": 5.47,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.215284,
+      "uncached": 1.755227
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.107642,
+      "uncached": 0.877614
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.017979,
+      "uncached": 0.121028
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 24164,
+    "added_tokens_per_task_est": 9666,
+    "discovery_turns_per_task": 2.386,
+    "requests_per_task": 4.31,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.196407,
+      "uncached": 2.580316
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.098203,
+      "uncached": 1.290158
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.035217,
+      "uncached": 0.295787
+     }
+    }
+   }
+  },
+  "listing-pinned": {
+   "1": {
+    "added_chars_per_task": 54665,
+    "added_tokens_per_task_est": 21866,
+    "discovery_turns_per_task": 2.36,
+    "requests_per_task": 4.28,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.251054,
+      "uncached": 0.693952
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.125527,
+      "uncached": 0.346976
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.006915,
+      "uncached": 0.017349
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 24413,
+    "added_tokens_per_task_est": 9765,
+    "discovery_turns_per_task": 2.262,
+    "requests_per_task": 4.186,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.128813,
+      "uncached": 0.941884
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.064406,
+      "uncached": 0.470942
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.004747,
+      "uncached": 0.026789
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 15806,
+    "added_tokens_per_task_est": 6322,
+    "discovery_turns_per_task": 1.976,
+    "requests_per_task": 3.9,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.131155,
+      "uncached": 1.625523
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.065577,
+      "uncached": 0.812762
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.018489,
+      "uncached": 0.152152
+     }
+    }
+   }
+  },
+  "static-map": {
+   "1": {
+    "added_chars_per_task": 45152,
+    "added_tokens_per_task_est": 18061,
+    "discovery_turns_per_task": 1.44,
+    "requests_per_task": 3.36,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.220653,
+      "uncached": 0.516937
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.110327,
+      "uncached": 0.258469
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.005957,
+      "uncached": 0.012923
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 12554,
+    "added_tokens_per_task_est": 5022,
+    "discovery_turns_per_task": 1.428,
+    "requests_per_task": 3.352,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.085067,
+      "uncached": 0.581909
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.042533,
+      "uncached": 0.290955
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.002793,
+      "uncached": 0.014548
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 6119,
+    "added_tokens_per_task_est": 2448,
+    "discovery_turns_per_task": 1.302,
+    "requests_per_task": 3.227,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.067988,
+      "uncached": 0.782237
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.033994,
+      "uncached": 0.391118
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.002674,
+      "uncached": 0.019795
+     }
+    }
+   }
+  },
+  "router-hook": {
+   "1": {
+    "added_chars_per_task": 35830,
+    "added_tokens_per_task_est": 14332,
+    "discovery_turns_per_task": 2.367,
+    "requests_per_task": 4.287,
+    "miss_rate": 0.6232,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.209823,
+      "uncached": 0.592108
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.104911,
+      "uncached": 0.296054
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.005795,
+      "uncached": 0.014803
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 21347,
+    "added_tokens_per_task_est": 8539,
+    "discovery_turns_per_task": 1.908,
+    "requests_per_task": 3.832,
+    "miss_rate": 0.6039,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.113307,
+      "uncached": 0.774774
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.056654,
+      "uncached": 0.387387
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.003963,
+      "uncached": 0.021158
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 14519,
+    "added_tokens_per_task_est": 5808,
+    "discovery_turns_per_task": 1.557,
+    "requests_per_task": 3.482,
+    "miss_rate": 0.5575,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.11245,
+      "uncached": 1.330732
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.056225,
+      "uncached": 0.665366
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.014348,
+      "uncached": 0.115586
+     }
+    }
+   }
+  },
+  "router-hook-scripted": {
+   "1": {
+    "added_chars_per_task": 54755,
+    "added_tokens_per_task_est": 21902,
+    "discovery_turns_per_task": 3.28,
+    "requests_per_task": 5.2,
+    "miss_rate": 0.6232,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.263765,
+      "uncached": 0.879059
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.131883,
+      "uncached": 0.439529
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.00746,
+      "uncached": 0.021976
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 36295,
+    "added_tokens_per_task_est": 14518,
+    "discovery_turns_per_task": 2.653,
+    "requests_per_task": 4.577,
+    "miss_rate": 0.6039,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.169415,
+      "uncached": 1.269726
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.084708,
+      "uncached": 0.634863
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.011157,
+      "uncached": 0.071509
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 22361,
+    "added_tokens_per_task_est": 8944,
+    "discovery_turns_per_task": 1.962,
+    "requests_per_task": 3.887,
+    "miss_rate": 0.5575,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.168261,
+      "uncached": 2.116856
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.084131,
+      "uncached": 1.058428
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.028502,
+      "uncached": 0.23501
+     }
+    }
+   }
+  },
+  "router-tool": {
+   "1": {
+    "added_chars_per_task": 35335,
+    "added_tokens_per_task_est": 14134,
+    "discovery_turns_per_task": 3.213,
+    "requests_per_task": 5.133,
+    "miss_rate": 0.6087,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.215432,
+      "uncached": 0.662843
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.107716,
+      "uncached": 0.331421
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.00602,
+      "uncached": 0.016571
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 21391,
+    "added_tokens_per_task_est": 8556,
+    "discovery_turns_per_task": 2.789,
+    "requests_per_task": 4.713,
+    "miss_rate": 0.5916,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.124436,
+      "uncached": 0.932827
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.062218,
+      "uncached": 0.466413
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.004514,
+      "uncached": 0.025713
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 14577,
+    "added_tokens_per_task_est": 5831,
+    "discovery_turns_per_task": 2.405,
+    "requests_per_task": 4.329,
+    "miss_rate": 0.5344,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.132332,
+      "uncached": 1.665634
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.066166,
+      "uncached": 0.832817
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.017672,
+      "uncached": 0.146351
+     }
+    }
+   }
+  },
+  "router-hook+map": {
+   "1": {
+    "added_chars_per_task": 46167,
+    "added_tokens_per_task_est": 18467,
+    "discovery_turns_per_task": 1.22,
+    "requests_per_task": 3.14,
+    "miss_rate": 0.6232,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.220585,
+      "uncached": 0.492286
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.110292,
+      "uncached": 0.246143
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.005923,
+      "uncached": 0.012307
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 13614,
+    "added_tokens_per_task_est": 5445,
+    "discovery_turns_per_task": 1.168,
+    "requests_per_task": 3.092,
+    "miss_rate": 0.6039,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.084828,
+      "uncached": 0.555009
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.042414,
+      "uncached": 0.277504
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.002753,
+      "uncached": 0.013875
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 7184,
+    "added_tokens_per_task_est": 2874,
+    "discovery_turns_per_task": 1.044,
+    "requests_per_task": 2.969,
+    "miss_rate": 0.5575,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.068502,
+      "uncached": 0.770035
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.034251,
+      "uncached": 0.385017
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.002804,
+      "uncached": 0.020626
+     }
+    }
+   }
+  },
+  "router-json": {
+   "1": {
+    "added_chars_per_task": 42351,
+    "added_tokens_per_task_est": 16940,
+    "discovery_turns_per_task": 2.813,
+    "requests_per_task": 4.733,
+    "miss_rate": 0.7464,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.228008,
+      "uncached": 0.673544
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.114004,
+      "uncached": 0.336772
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.006336,
+      "uncached": 0.016839
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 23747,
+    "added_tokens_per_task_est": 9499,
+    "discovery_turns_per_task": 2.167,
+    "requests_per_task": 4.091,
+    "miss_rate": 0.7006,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.123784,
+      "uncached": 0.873654
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.061892,
+      "uncached": 0.436827
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.004639,
+      "uncached": 0.025569
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 16056,
+    "added_tokens_per_task_est": 6422,
+    "discovery_turns_per_task": 1.856,
+    "requests_per_task": 3.781,
+    "miss_rate": 0.6608,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.129117,
+      "uncached": 1.583681
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.064559,
+      "uncached": 0.791841
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.018372,
+      "uncached": 0.150757
+     }
+    }
+   }
+  },
+  "bm25-pack": {
+   "1": {
+    "added_chars_per_task": 46808,
+    "added_tokens_per_task_est": 18723,
+    "discovery_turns_per_task": 3.393,
+    "requests_per_task": 5.313,
+    "miss_rate": 0.8551,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.242688,
+      "uncached": 0.754585
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.121344,
+      "uncached": 0.377293
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.006793,
+      "uncached": 0.018865
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 24445,
+    "added_tokens_per_task_est": 9778,
+    "discovery_turns_per_task": 2.585,
+    "requests_per_task": 4.509,
+    "miss_rate": 0.7915,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.131809,
+      "uncached": 0.9775
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.065905,
+      "uncached": 0.48875
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.004965,
+      "uncached": 0.028083
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 16151,
+    "added_tokens_per_task_est": 6460,
+    "discovery_turns_per_task": 2.055,
+    "requests_per_task": 3.98,
+    "miss_rate": 0.7177,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.133146,
+      "uncached": 1.646404
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.066573,
+      "uncached": 0.823202
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.018742,
+      "uncached": 0.15391
+     }
+    }
+   }
+  },
+  "oracle-pack": {
+   "1": {
+    "added_chars_per_task": 1288,
+    "added_tokens_per_task_est": 515,
+    "discovery_turns_per_task": 0.0,
+    "requests_per_task": 1.92,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.11369,
+      "uncached": 0.164868
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.056845,
+      "uncached": 0.082434
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.002937,
+      "uncached": 0.004122
+     }
+    }
+   },
+   "5": {
+    "added_chars_per_task": 1250,
+    "added_tokens_per_task_est": 500,
+    "discovery_turns_per_task": 0.0,
+    "requests_per_task": 1.924,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.038172,
+      "uncached": 0.180065
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.019086,
+      "uncached": 0.090033
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.001148,
+      "uncached": 0.004502
+     }
+    }
+   },
+   "20": {
+    "added_chars_per_task": 1146,
+    "added_tokens_per_task_est": 458,
+    "discovery_turns_per_task": 0.0,
+    "requests_per_task": 1.925,
+    "miss_rate": 0.0,
+    "usd_per_task": {
+     "claude-opus-5-5": {
+      "cached": 0.026364,
+      "uncached": 0.233681
+     },
+     "claude-sonnet-5-5": {
+      "cached": 0.013182,
+      "uncached": 0.11684
+     },
+     "claude-haiku-5-5": {
+      "cached": 0.000934,
+      "uncached": 0.005842
+     }
+    }
+   }
+  }
+ },
+ "tool_map_chars": 40578,
+ "tasks_in_pool": 150,
+ "sessions": {
+  "sampled_per_size": 300,
+  "seed": 7,
+  "hook_session_cap_chars": 60000
+ },
+ "pool": {
+  "tool_tasks": 138,
+  "multi_step": 74,
+  "no_tool_requests": 12,
+  "skipped_no_scorable_label": []
+ },
+ "meta": {
+  "generated_at": "2026-12-02T02:53:19+00:00",
+  "eval_file": "test.jsonl",
+  "eval_hash": "6e33cc530e05c72d",
+  "split": "test",
+  "eval": {
+   "items": 150,
+   "scored_for_retrieval": 120,
+   "exposed": 12,
+   "no_native_tool": 20,
+   "slices": {
+    "conceptual": 10,
+    "debug": 8,
+    "inspect": 12,
+    "lookup": 16,
+    "multi": 20,
+    "negation": 6,
+    "non_english": 4,
+    "off_topic": 2,
+    "single": 72
+   },
+   "expected_routes": {
+    "graph": 16,
+    "none": 12,
+    "tools": 122
+   }
+  },
+  "engine_version": "5.9.0-60738873+++UE5+Release-5.9",
+  "payload_sizes_measured_at": "2026-12-02T02:40:37+00:00",
+  "assumptions": {
+   "chars_per_token": 2.5,
+   "prefix_tokens": 20000,
+   "output_tokens_per_turn": 150,
+   "result_tokens": 150,
+   "scripted_batch": 2,
+   "scripted_rounds": 3,
+   "warm_prefix": false,
+   "selection_error": 0.25
+  },
+  "prices": "Anthropic list prices as published in the Claude API reference, cached 2026-11-03",
+  "produced_by": {
+   "ucli_version": "0.3.0",
+   "lexicon_version": 3,
+   "lexicon_sha256_16": "b0fe5d626b80f57f",
+   "rules_sha256_16": {
+    "decision.py": "633901b7f628b494",
+    "router.py": "5fe00a4571ec3543",
+    "pack.py": "65210327be534709",
+    "answers.py": "f46bf1e7f14f454a"
+   },
+   "measurement_sha256_16": {
+    "bench/routing.py": "917c3f978fff3678",
+    "bench/costmodel.py": "046f68da9f94d7d5",
+    "bench/evalset.py": "df303d1320fdf382",
+    "graph/build.py": "0b1359643c37eb41",
+    "graph/query.py": "2c944cc68c2117b8",
+    "hook.py": "9899f9dc979de20f",
+    "cost.py": "83c9a3378d9b0778"
+   }
+  },
+  "note": "Modeled, not measured: scripted discovery, estimated tokens (characters / ratio), list prices. No model was called."
+ }
+}

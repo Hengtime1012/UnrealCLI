@@ -1,0 +1,6 @@
+{
+  "id": "t1-flatcol-specular",
+  "category": "materials",
+  "request": "M_FlatCol has nothing plugged into Specular. Add a scalar parameter named Specular with a default value of 0.3 to it and connect it to the material's Specular input.",
+  "notes": "Likely tools: EditorToolset.MaterialToolset.ListExpressionClasses, EditorToolset.MaterialToolset.AddExpression, EditorToolset.ObjectToolset.SetProperties (ParameterName and DefaultValue on the new node), EditorToolset.MaterialToolset.ConnectToOutput, EditorToolset.MaterialToolset.GetPropertyInput to verify; EditorToolset.MaterialToolset.Recompile reports an error in a renderless editor, and the check does not need it. Needs three or more tools across two toolsets: the node is added with the material toolset but named and given its default with the generic property tool, which is the step agents miss. The reference is Python because the new node's path from one call feeds the next; the wrong solution adds and connects the parameter but leaves its default at 0."
+}

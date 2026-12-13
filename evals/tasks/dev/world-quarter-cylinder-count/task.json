@@ -1,0 +1,12 @@
+{
+  "id": "world-quarter-cylinder-count",
+  "category": "question",
+  "request": "How many actors in the Lvl_ThirdPerson level use the SM_QuarterCylinder static mesh?",
+  "reference": {
+    "answer": "20 actors use SM_QuarterCylinder: SM_QuarterCylinder to SM_QuarterCylinder12, plus SM_Cylinder2 to SM_Cylinder9."
+  },
+  "wrong": {
+    "answer": "12 actors use it (SM_QuarterCylinder through SM_QuarterCylinder12)."
+  },
+  "notes": "Read-only question. Likely tools: EditorToolset.AssetToolset.GetReferencers on the mesh (one call), or EditorToolset.LevelToolset.FindActors with EditorToolset.ObjectToolset.GetProperties, or a Python query. Hard because the labels mislead: eight actors labeled SM_Cylinder2 to SM_Cylinder9 also use SM_QuarterCylinder, so counting labels gives the wrong answer of 12; the agent has to look at the meshes. The check counts the mesh users in the live level (or in the asset registry if another level is open) and fails if any package was modified."
+}

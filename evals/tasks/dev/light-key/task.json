@@ -1,0 +1,8 @@
+{
+  "id": "light-key",
+  "category": "level",
+  "request": "Add a point light called KeyLight to the level at X 0, Y 0, Z 500 and set its intensity to 8000.",
+  "reference": {},
+  "wrong": {},
+  "notes": "One actor to spawn, a label and one component property. The wrong solution places the light correctly but leaves the default intensity."
+}

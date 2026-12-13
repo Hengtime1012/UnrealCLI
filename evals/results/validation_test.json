@@ -1,0 +1,866 @@
+[
+ {
+  "task": "t1-flatcol-specular",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "nothing is connected to M_FlatCol's Specular input",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-flatcol-specular",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "M_FlatCol's Specular input is a scalar parameter named Specular with default 0.3",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-flatcol-specular",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the Specular parameter's default value is 0.000, not 0.3",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-flatcol-specular",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "M_FlatCol's Specular input is a scalar parameter named Specular with default 0.3",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-lava-instance",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "there is no MI_Lava_Blue in /Game/Variant_Combat/Materials",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-lava-instance",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "MI_Lava_Blue is an instance of M_Lava with Base Color 0, 0.2, 1 and Emissive 12",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-lava-instance",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "MI_Lava_Blue does not override Emissive (it still has the parent's value)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-lava-instance",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "MI_Lava_Blue is an instance of M_Lava with Base Color 0, 0.2, 1 and Emissive 12",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-manny-normal-texture",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer does not name T_Manny_02_BN",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-manny-normal-texture",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer names T_Manny_02_BN",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-manny-normal-texture",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer does not name T_Manny_02_BN",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-manny-normal-texture",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer names T_Manny_02_BN",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-normalmap-compression",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "T_Manny_02_N's compression is TC_DEFAULT, not Normalmap",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-normalmap-compression",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "T_Manny_02_N uses Normalmap compression",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-normalmap-compression",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "T_Manny_02_N's compression is TC_DEFAULT, not Normalmap",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t1-normalmap-compression",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "T_Manny_02_N uses Normalmap compression",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-anim-combo-length",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer gives no number (the montage is 3.667 s long)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-anim-combo-length",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer gives the montage's length of 3.667 s",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-anim-combo-length",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer says 1.83; the montage is 3.667 s long",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-anim-combo-length",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer gives the montage's length of 3.667 s",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-pa-toe-body",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "PA_Mannequin has 0 bodies for ball_l",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-pa-toe-body",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "ball_l has a body with one radius-4 sphere on the bone and a constraint to foot_l",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-pa-toe-body",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "no constraint connects ball_l and foot_l",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-pa-toe-body",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "ball_l has a body with one radius-4 sphere on the bone and a constraint to foot_l",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-skm-backpack-socket",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "SKM_Quinn_Simple has no socket named Backpack",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-skm-backpack-socket",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "Backpack is on spine_05 at 0, 20, 5 with yaw 90 (socket on the mesh)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-skm-backpack-socket",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the Backpack socket is at X 0.00, Y 0.00, Z 0.00",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-skm-backpack-socket",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "Backpack is on spine_05 at 0, 20, 5 with yaw 90 (socket on the mesh)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-sm-ramp-collision",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "SM_Ramp's collision complexity is <CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-sm-ramp-collision",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "SM_Ramp uses its complex collision as simple",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-sm-ramp-collision",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "SM_Ramp's collision complexity is <CollisionTraceFlag.CTF_USE_SIMPLE_AS_COMPLEX: 2>",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t2-sm-ramp-collision",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "SM_Ramp uses its complex collision as simple",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-ramp-attach",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "SM_Ramp11 is not attached to anything",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-ramp-attach",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "SM_Ramp11 is attached to SM_Cube13 and neither moved",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-ramp-attach",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "SM_Ramp11 is not attached to anything",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-ramp-attach",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "SM_Ramp11 is attached to SM_Cube13 and neither moved",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-spawn-support",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "no answer was given",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-spawn-support",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer names SM_Cylinder",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-spawn-support",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer does not name SM_Cylinder",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-spawn-support",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer names SM_Cylinder",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-spinning-platform",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "SM_Cylinder is static, not movable",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-spinning-platform",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "SM_Cylinder is movable and turns 45 degrees per second about the vertical axis",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-spinning-platform",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "it turns at pitch 0, yaw 0, roll 45 degrees per second",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-spinning-platform",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "SM_Cylinder is movable and turns 45 degrees per second about the vertical axis",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-stage-spotlight",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "0 actors are labeled StageSpot",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-stage-spotlight",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "StageSpot is at 0, 0, 600 aiming down, intensity 50, outer cone 30, in Lighting, tagged Stage",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-stage-spotlight",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the light points along -0.000, 0.000, 1.000, not straight down",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t3-stage-spotlight",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "StageSpot is at 0, 0, 600 aiming down, intensity 50, outer cone 30, in Lighting, tagged Stage",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-bp-pickup",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "there is no asset at /Game/Pickups/BP_HealthPickup",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-bp-pickup",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "BP_HealthPickup is an Actor Blueprint with sphere PickupRadius of radius 120 and float HealAmount defaulting to 25",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-bp-pickup",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "HealAmount defaults to 0, expected 25",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-bp-pickup",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "BP_HealthPickup is an Actor Blueprint with sphere PickupRadius of radius 120 and float HealAmount defaulting to 25",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-curve-xp",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer does not give 340 XP: ''",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-curve-xp",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer gives 340 XP",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-curve-xp",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer does not give 340 XP: 'A level 10 enemy gives 120 XP.'",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-curve-xp",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer gives 340 XP",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-struct-table",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "there is no asset at /Game/Data/DT_EnemyStats",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-struct-table",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "DT_EnemyStats has exactly Grunt (100, 400) and Brute (350, 250) in float MaxHealth and MoveSpeed columns",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-struct-table",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "Grunt MoveSpeed is 0; expected 400",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-struct-table",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "DT_EnemyStats has exactly Grunt (100, 400) and Brute (350, 250) in float MaxHealth and MoveSpeed columns",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-tag-add",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "Status.Debuff.Burning is neither registered in the editor nor declared in a project tag ini",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-tag-add",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "Status.Debuff.Burning is registered in the editor",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-tag-add",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "Status.Debuff.Burning is neither registered in the editor nor declared in a project tag ini",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t4-tag-add",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "Status.Debuff.Burning is registered in the editor",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-chamfer-cube-roughness",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "expected Roughness 0.268; the answer states no number",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-chamfer-cube-roughness",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer states Roughness 0.268",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-chamfer-cube-roughness",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "expected Roughness 0.268; the answer states [1.0]",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-chamfer-cube-roughness",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer states Roughness 0.268",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-jump-context-controllers",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "missing BP_PlatformingPlayerController, BP_SideScrollingPlayerController, BP_ThirdPersonPlayerController (expected BP_PlatformingPlayerController, BP_SideScrollingPlayerController, BP_ThirdPersonPlayerController)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-jump-context-controllers",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "named BP_PlatformingPlayerController, BP_SideScrollingPlayerController, BP_ThirdPersonPlayerController and none of BP_CombatPlayerController",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-jump-context-controllers",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "wrongly includes BP_CombatPlayerController (expected BP_PlatformingPlayerController, BP_SideScrollingPlayerController, BP_ThirdPersonPlayerController)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-jump-context-controllers",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "named BP_PlatformingPlayerController, BP_SideScrollingPlayerController, BP_ThirdPersonPlayerController and none of BP_CombatPlayerController",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-lumen-tracing-mode",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer names no tracing mode (expected global tracing)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-lumen-tracing-mode",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "global tracing (r.Lumen.TraceMeshSDFs=0)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-lumen-tracing-mode",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer gives detail tracing; the project uses global tracing (r.Lumen.TraceMeshSDFs=0)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-lumen-tracing-mode",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "global tracing (r.Lumen.TraceMeshSDFs=0)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-rifle-anim-count",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "expected 38; the answer states no number",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-rifle-anim-count",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer states 38",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-rifle-anim-count",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "expected 38; the answer states [39]",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t5-rifle-anim-count",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer states 38",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-imc-stick-scale",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer holds no number",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-imc-stick-scale",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer gives the scale 50",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-imc-stick-scale",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the answer does not give the scale 50 (it gives 1, 0.2)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-imc-stick-scale",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "the answer gives the scale 50",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-niagara-spore-rate",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "the Spores spawn rate is 100",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-niagara-spore-rate",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "the Spores emitter spawns 40 particles per second (a plain value)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-niagara-spore-rate",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the Bands emitter's spawn rate changed (now 40.0); only Spores was to change",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-niagara-spore-rate",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "the Spores emitter spawns 40 particles per second (a plain value)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-seq-pillar-rise",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "no asset at /Game/Cinematics/LS_PillarRise",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-seq-pillar-rise",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "SM_Cylinder rises from 200 to 600 over 3 s (0 s: 200.0, 0.2 s: 205.1, 1.5 s: 400.0, 2.8 s: 594.9, 3 s: 600.0)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-seq-pillar-rise",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the rise does not span the first 3 seconds (0 s: 200.0, 0.2 s: 600.0, 1.5 s: 600.0, 2.8 s: 600.0, 3 s: 600.0)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-seq-pillar-rise",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "SM_Cylinder rises from 200 to 600 over 3 s (0 s: 200.0, 0.2 s: 205.1, 1.5 s: 400.0, 2.8 s: 594.9, 3 s: 600.0)",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-statetree-flank-wait",
+  "control": "noop",
+  "expected": false,
+  "passed": false,
+  "detail": "the Delay task in Wait After Flank waits 0.4 s with a random deviation of 0.2 s",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-statetree-flank-wait",
+  "control": "reference",
+  "expected": true,
+  "passed": true,
+  "detail": "Wait After Flank waits 1.5 s with a random deviation of 0.5 s",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-statetree-flank-wait",
+  "control": "wrong",
+  "expected": false,
+  "passed": false,
+  "detail": "the Delay task in Wait After Flank waits 1.5 s with a random deviation of 0.2 s",
+  "check_error": false,
+  "ok": true
+ },
+ {
+  "task": "t6-statetree-flank-wait",
+  "control": "replay",
+  "expected": true,
+  "passed": true,
+  "detail": "Wait After Flank waits 1.5 s with a random deviation of 0.5 s",
+  "check_error": false,
+  "ok": true
+ }
+]
