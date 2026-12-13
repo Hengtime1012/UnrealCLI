@@ -120,6 +120,13 @@ The evidence:
   session length. The first run is `evals/results/pilot_long_test.json`, and
   `docs/benchmarks.md` reports it under "Long sessions" (`evals/README.md`, "Long sessions",
   says how it was run).
+- Live Claude Code long-task case study (`evals/tasks/live_long/trial-beacon-stage/` and
+  `evals/results/live_long_task_ue59.json`): one 7-subsystem authoring task run live in
+  Claude Code against headless UE `5.9.0-61469031` (121 toolsets, 2,359 tools) with a
+  16-check reload grader validated at `0/16` (noop) and `16/16` (reference), comparing
+  direct HTTP MCP (`stock`), `ucli mcp` (`gateway`), and the default `ucli setup` stack
+  (`gateway + prompt hook`), `N = 1` per arm. `docs/benchmarks.md` reports the full table
+  and limits under "Live Claude Code long-task case study".
 - `ucli bench`: routing quality against baselines and ablations (`routing`), a modeled cost
   of discovery over sessions with prompt caching (`cost`), the catalog's size under each way
   of exposing it (`catalog`), a capture of the engine's discovery payload sizes (`capture`),

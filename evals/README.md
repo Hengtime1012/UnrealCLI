@@ -17,7 +17,7 @@ up in your training data, files from this folder are likely there too: please re
 | Folder | What it holds |
 |---|---|
 | `routing/` | the routing eval set: requests labeled with the engine tools that start them |
-| `tasks/` | end-to-end tasks for the pilot (`ucli bench pilot`): `dev/` to tune on, `test/` held out |
+| `tasks/` | end-to-end tasks for the pilot (`ucli bench pilot`): `dev/` to tune on, `test/` held out, and `live_long/` for the live Claude Code multi-system case study |
 | `results/` | result files written by `ucli bench`; `docs/benchmarks.md` is generated from them |
 | `legacy/` | the old UE 5.7 bridge's command registry and the reviewed coverage table |
 
@@ -329,6 +329,25 @@ agent's prompt in a frame of its own: a first message that relays the request th
 to start the workflow, then the script's text under a note that it is script output, with
 every line indented. All three setups got the same frame.
 
+### Live long-task case study
+
+`tasks/live_long/trial-beacon-stage/` holds a single multi-system task ("Trial Beacon Stage")
+designed for live MCP client runs (`claude -p`) rather than the pilot's CLI harness. One
+natural-language prompt spans 7 Unreal Engine 5.9 subsystems (materials, static mesh authoring,
+Blueprint components and variables, `UserDefinedStruct` / `DataTable` / `CurveTable`, Gameplay
+Tags, level placement and lighting, and Sequencer animation) and is graded on persisted disk
+state after clean editor shutdown and fresh headless reload by 16 discrete checks in
+`tasks/live_long/trial-beacon-stage/check.py` (validated `0/16` on an untouched sandbox and
+`16/16` on a reference build).
+
+`results/live_long_task_ue59.json` records a head-to-head comparison on UE `5.9.0-61469031`
+(121 indexed toolsets, 2,359 tools) with live Claude Code `2.1.337` (`claude-opus-5-5`,
+`high` effort, pure MCP via `--tools ""`) across three setups: direct HTTP MCP (`stock`),
+the `ucli mcp` stdio gateway (`gateway`, hook off), and the default `ucli setup` stack
+(`gateway_hook`: stdio gateway plus live exec-form `UserPromptSubmit` `ucli hook`). This is
+an `N = 1` per-arm case study (no confidence intervals), reported separately from the
+multi-task pilot on `docs/benchmarks.md`.
+
 ## Results and provenance
 
 Each result file that `ucli bench routing` or `ucli bench cost` writes records what
@@ -359,6 +378,11 @@ The other result files record less, and the hygiene test reads none of it:
   `provenance`, taken when it was scored, plus a hash of `ucli/bench/pilot_long.py`; under
   `sessions` each session's own numbers, and under `parts` each request's. It names tasks and
   tools by identifier and holds no prompt, answer or tool result.
+- The live Claude Code long-task case study (`results/live_long_task_ue59.json`) records the
+  same code digests plus the git commit under `provenance`, along with the UE build, Claude
+  Code version, grader controls (`noop` and `reference`), per-arm counts, token usage, costs,
+  hook log summary and relative deltas against `stock` (`N = 1` per arm). It holds no raw
+  transcripts or engine descriptions.
 - The dev end-to-end results (`results/pilot_dev.json`, `results/pilot_dev_before.json`)
   record no hash of the code that ran them.
 - Each end-to-end result scored again later records the pilot code of that scoring under

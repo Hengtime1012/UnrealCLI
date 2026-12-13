@@ -15,7 +15,8 @@ It also fills ``media/writeup/launch.template.md`` (the launch post and its repl
 
 Fact prefixes: ``C`` the catalog; ``R``, ``F`` and ``D`` retrieval on the test, fresh and dev
 splits with the current rules, ``R1`` and ``F1`` the same as first scored; ``T`` the held-out
-end-to-end run, ``L`` the long sessions on the same tasks, ``A`` and ``B`` the dev tasks after
+end-to-end run, ``L`` the long sessions on the same tasks, ``LL`` the live Claude Code
+long-horizon case study, ``A`` and ``B`` the dev tasks after
 and before the fixes; ``M`` and ``MW`` the cost model on the test split, with every session
 writing the harness prefix to the cache and with that prefix already cached. This script is not
 part of the ``ucli`` package.
@@ -436,6 +437,105 @@ def long_facts(result: dict) -> dict[str, str]:
     return facts
 
 
+def live_long_facts(result: dict) -> dict[str, str]:
+    """Facts of the live Claude Code long-horizon case study (``evals/results/live_long_task_ue59.json``)."""
+    facts: dict[str, str] = {}
+    arms = [arm for arm in result.get("arms_order") or [] if arm in (result.get("arms") or {})]
+    catalog = result.get("catalog") or {}
+    client = result.get("client") or {}
+    controls = result.get("controls") or {}
+    subsystems = result.get("subsystems") or []
+    model = str(result.get("model") or "")
+    facts.update({
+        "engine": str(result.get("engine_version") or ""),
+        "model": MODEL_NAMES.get(model, model),
+        "effort": str(result.get("effort") or ""),
+        "client": str(client.get("name") or ""),
+        "client_version": str(client.get("version") or ""),
+        "runs": str(result.get("n_runs") or 1),
+        "arms": str(len(arms)),
+        "arms_word": word(len(arms)),
+        "subsystems": str(len(subsystems)),
+        "subsystems_word": word(len(subsystems)),
+        "checks": str(result.get("checks_total") or 0),
+        "controls.noop": str((controls.get("noop") or {}).get("checks_passed", 0)),
+        "controls.reference": str((controls.get("reference") or {}).get("checks_passed", 0)),
+        "all_passed": "yes" if arms and all((result["arms"][arm].get("grade") or {}).get("passed_all") for arm in arms) else "no",
+    })
+    for key, out in (
+        ("indexed_toolsets", "toolsets"),
+        ("indexed_tools", "tools"),
+        ("stock_toolsets", "stock_toolsets"),
+        ("stock_tools", "stock_tools"),
+        ("assets", "assets"),
+        ("level_actors", "actors"),
+    ):
+        if isinstance(catalog.get(key), (int, float)):
+            facts[out] = n0(catalog[key])
+    for arm in arms:
+        data = result["arms"][arm]
+        grade = data.get("grade") or {}
+        timing = data.get("timing") or {}
+        turns = data.get("turns") or {}
+        calls = data.get("tool_calls") or {}
+        by_tool = calls.get("by_mcp_tool") or {}
+        chars = data.get("result_chars") or {}
+        tokens = data.get("tokens") or {}
+        cost = data.get("cost_usd") or {}
+        hook = data.get("hook") or {}
+        facts.update({
+            f"{arm}.passed": str(grade.get("checks_passed", 0)),
+            f"{arm}.checks": str(grade.get("checks_total", 0)),
+            f"{arm}.passed_all": "yes" if grade.get("passed_all") else "no",
+            f"{arm}.seconds": n0(timing.get("wall_seconds", 0)),
+            f"{arm}.seconds_1": n1(timing.get("wall_seconds", 0)),
+            f"{arm}.turns": str(turns.get("api_turns", 0)),
+            f"{arm}.claude_turns": str(turns.get("claude_num_turns", 0)),
+            f"{arm}.calls": str(calls.get("total", 0)),
+            f"{arm}.errors": str(calls.get("errors", 0)),
+            f"{arm}.listed": str(by_tool.get("list_toolsets", 0)),
+            f"{arm}.described_toolsets": str(by_tool.get("describe_toolsets", 0)),
+            f"{arm}.discovery_chars": n0(chars.get("total_discovery_chars", 0)),
+            f"{arm}.total_chars": n0(chars.get("total_result_chars", 0)),
+            f"{arm}.discovery_share": pct(chars.get("discovery_share", 0)),
+            f"{arm}.first_prompt": n0(tokens.get("first_prompt_tokens", 0)),
+            f"{arm}.peak_prompt": n0(tokens.get("peak_prompt_tokens", 0)),
+            f"{arm}.tokens": n0(tokens.get("task_context_added_tokens", 0)),
+            f"{arm}.processed_tokens": n0(tokens.get("prompt_tokens_processed", 0)),
+            f"{arm}.output_tokens": n0(tokens.get("output_tokens", 0)),
+            f"{arm}.cost": money(cost.get("claude_reported_usd", 0)),
+            f"{arm}.cost_5m": money(cost.get("list_price_5m_cache_usd", 0)),
+        })
+        if hook.get("fired"):
+            facts.update({
+                f"{arm}.hook_ms": n0(hook.get("elapsed_ms", 0)),
+                f"{arm}.hook_chars": n0(hook.get("additional_context_chars", 0)),
+                f"{arm}.hook_tools": str(hook.get("tools_injected", 0)),
+            })
+    rel_map = (
+        ("task_context_added_tokens_rel", "tokens"),
+        ("peak_prompt_tokens_rel", "peak"),
+        ("prompt_tokens_processed_rel", "processed"),
+        ("cost_reported_rel", "cost"),
+        ("cost_5m_list_rel", "cost_5m"),
+        ("wall_seconds_rel", "seconds"),
+        ("api_turns_rel", "turns"),
+        ("tool_calls_rel", "calls"),
+        ("total_discovery_chars_rel", "discovery"),
+        ("total_result_chars_rel", "chars"),
+        ("output_tokens_rel", "output"),
+    )
+    for arm, entry in (result.get("vs_stock") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        for field, short in rel_map:
+            value = entry.get(field)
+            if isinstance(value, (int, float)):
+                facts[f"{arm}.vs.{short}"] = signed_pct(value)
+                facts[f"{arm}.vs.{short}_cut"] = pct(value)
+    return facts
+
+
 def film_facts(assets: str, pilot: dict | None) -> dict[str, str]:
     """What the built film holds (``film.json``, written by ``media/make_film.py`` beside the
     film), as facts under ``V``. A film that opens with a rendered clip gets a paragraph for its
@@ -517,6 +617,9 @@ def build_facts(pilot_arm: str = "gateway") -> dict[str, str]:
     long = load("pilot_long_test.json")
     if long and long.get("kind") == "sessions":
         facts.update({f"L.{key}": value for key, value in long_facts(long).items()})
+    live_long = load("live_long_task_ue59.json")
+    if live_long and live_long.get("kind") == "live_long_case_study":
+        facts.update({f"LL.{key}": value for key, value in live_long_facts(live_long).items()})
     from ucli.gateway import DEFAULT_MAX_RESULT_CHARS
 
     facts["G.max_result_chars"] = n0(DEFAULT_MAX_RESULT_CHARS)
@@ -566,6 +669,18 @@ CLAIMS = (
     ("the hook's agents made fewer requests to the model than those under Unreal's tool search", lambda f: number(f["L.hook.turns"]) < number(f["L.stock.turns"])),
     ("a later request of a long session added less than a single-task session did, under Unreal's tool search and through the gateway, and the gateway's later requests added less than the tool search's", lambda f: number(f["L.stock.later_request"]) < number(f["T.stock.tokens"]) and number(f["L.gateway.later_request"]) < number(f["T.gateway.tokens"]) and number(f["L.gateway.later_request"]) < number(f["L.stock.later_request"])),
     ("the long-session saving was about a fifth in context through the gateway and about a quarter in dollars with the hook", lambda f: 17 <= number(f["L.gateway.vs.tokens_cut"]) <= 23 and 22 <= number(f["L.hook.vs.cost_cut"]) <= 28),
+    # The live Claude Code long-horizon case study.
+    (
+        "in the live Claude Code case study all three setups passed every check, neither UnrealCLI setup called list_toolsets, and both cut added context, cost and wall time",
+        lambda f: (
+            f["LL.all_passed"] == "yes"
+            and f["LL.stock.listed"] != "0"
+            and f["LL.gateway.listed"] == "0"
+            and f["LL.gateway.described_toolsets"] == "0"
+            and f["LL.gateway_hook.listed"] == "0"
+            and all(f[f"LL.{arm}.vs.{key}"].startswith("-") for arm in ("gateway", "gateway_hook") for key in ("tokens", "cost", "seconds"))
+        ),
+    ),
     # The film as built (media/out/film.json).
     ("the film opens with the Sequencer task as the engine renders it, described in words, and shows the long sessions before it closes", lambda f: f["V.shot"] == "yes" and f["V.shot.task"] == "t6-seq-pillar-rise" and f["V.shot.described"] == "yes" and f["V.shot.passed"] == f["V.shot.runs"] and f["V.long_sessions"] == "yes"),
 )

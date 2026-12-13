@@ -779,6 +779,21 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(report.update_readme(unchanged, inputs()), ([], list(report.README_BLOCKS)))
         self.assertEqual(self.read(unchanged), "no markers at all\n")
 
+    def test_live_long_is_auto_loaded_from_results_folder_when_present_and_skipped_when_absent(self) -> None:
+        self.run_report()
+        self.assertNotIn("### Live Claude Code long-task case study", self.read(self.page))
+        live_path = os.path.join(self.results, "live_long_task_ue59.json")
+        with open(live_path, "w", encoding="utf-8") as handle:
+            json.dump(live_long(0), handle)
+        readme = os.path.join(self.dir, "README.md")
+        with open(readme, "w", encoding="utf-8", newline="") as handle:
+            handle.write("<!-- HEADLINE:BEGIN -->\nold\n<!-- HEADLINE:END -->\n")
+        self.run_report("--readme", readme)
+        page = self.read(self.page)
+        self.assertIn("### Live Claude Code long-task case study", page)
+        self.assertIn("`9.5.0-71000`", page)
+        self.assertIn("**Live Claude Code case study**", self.read(readme))
+
 
 def argparse_namespace(results: str) -> Any:
     """The arguments the command builds, for the inputs in a results folder."""
@@ -821,6 +836,213 @@ def long_sessions(v: int = 0) -> dict[str, Any]:
                     "session_context_tokens": {"relative": -0.22 - 0.03 * v},
                     "cost_usd": {"relative": -0.12 - 0.05 * v},
                 },
+            },
+        },
+    }
+
+
+def live_long(v: int = 0) -> dict[str, Any]:
+    """Invented live Claude Code long-task case study shaped like ``live_long_task_ue59.json`` (v=0 and v=1 share no numbers)."""
+    checks = 14 + 3 * v
+    subsystems = [f"sub_{i}" for i in range(6 + v)]
+    floor = 5100 + 700 * v
+    return {
+        "benchmark": f"Invented Stage {v}",
+        "task_id": f"invented-stage-{v}",
+        "task_path": f"evals/tasks/live_long/invented-stage-{v}",
+        "kind": "live_long_case_study",
+        "date": f"2026-1{1 + v}-0{2 + v}",
+        "n_runs": 1 + v,
+        "subsystems": subsystems,
+        "checks_total": checks,
+        "engine_version": f"9.{5 + v}.0-7100{v}",
+        "engine_version_full": f"9.{5 + v}.0-7100{v}+++Invented+Release-9.{5 + v}",
+        "catalog": {
+            "stock_toolsets": 110 + 7 * v,
+            "stock_tools": 2100 + 131 * v,
+            "indexed_toolsets": 111 + 7 * v,
+            "indexed_tools": 2102 + 131 * v,
+            "assets": 211 + 19 * v,
+            "level_actors": 53 + 11 * v,
+            "skills": 71 + 9 * v,
+        },
+        "client": {
+            "name": "Claude Code",
+            "version": f"2.{1 + v}.{301 + 17 * v}",
+            "invocation": f'claude -p --model claude-opus-5-5 --effort {"high" if v == 0 else "max"} --tools ""',
+        },
+        "model": "claude-opus-5-5",
+        "effort": "high" if v == 0 else "max",
+        "price_source": f"Invented list prices, cached 202{6 + v}-0{1 + v}-01",
+        "arms_order": ["stock", "gateway", "gateway_hook"],
+        "baseline": "stock",
+        "shared_start_floor_tokens": floor,
+        "controls": {
+            "noop": {"passed_all": False, "checks_passed": v, "checks_total": checks},
+            "reference": {"passed_all": True, "checks_passed": checks, "checks_total": checks},
+        },
+        "provenance": {
+            "ucli_version": f"0.{3 + v}.{v}",
+            "lexicon_version": 3 + v,
+            "lexicon_sha256_16": f"aaaa0000bbbb000{v}",
+            "git_commit": f"abc123{v}",
+            "ucli_wheel_version": f"0.{3 + v}.{v}",
+        },
+        "arms": {
+            "stock": {
+                "arm": "stock",
+                "label": "Unreal tool search (stock)",
+                "transport": "http",
+                "mcp_server_name": "unreal-mcp",
+                "exposed_tool_count": 4 + v,
+                "hook_enabled": False,
+                "grade": {"passed_all": True, "checks_passed": checks, "checks_total": checks, "failed_checks": []},
+                "timing": {"wall_seconds": 172.4 + 21.3 * v, "claude_duration_ms": 171000 + 21000 * v, "claude_api_ms": 168000 + 20000 * v, "ue_boot_seconds": 12.1 + v},
+                "turns": {"api_turns": 38 + 5 * v, "claude_num_turns": 41 + 6 * v, "context_drops": v},
+                "tool_calls": {
+                    "total": 42 + 7 * v,
+                    "errors": 9 + 3 * v,
+                    "by_mcp_tool": {"list_toolsets": 1 + v, "describe_toolsets": 4 + v, "describe_tools": 2 + v, "route": 0, "find_tools": 0, "where_used": 0, "depends_on": 0, "more": 0, "call_tool": 35 + 4 * v},
+                    "call_tool_python_calls": 28 + 3 * v,
+                    "call_tool_native_calls": 7 + v,
+                    "call_tool_ucli_plugin_calls": 0,
+                },
+                "result_chars": {
+                    "engine_discovery_chars": 115200 + 13400 * v,
+                    "ucli_discovery_chars": 0,
+                    "total_discovery_chars": 115200 + 13400 * v,
+                    "non_discovery_chars": 48100 + 4200 * v,
+                    "total_result_chars": 163300 + 17600 * v,
+                    "discovery_share": 0.7054 + 0.011 * v,
+                    "gateway_budget_cuts": 0,
+                    "gateway_budget_omitted_chars": 0,
+                },
+                "tokens": {
+                    "prompt_tokens_processed": 2210000 + 310000 * v,
+                    "output_tokens": 20400 + 3100 * v,
+                    "first_prompt_tokens": floor,
+                    "peak_prompt_tokens": 92500 + 11000 * v,
+                    "last_prompt_tokens": 92500 + 11000 * v,
+                    "shared_start_floor_tokens": floor,
+                    "setup_upfront_tokens": 0,
+                    "task_context_added_tokens": 87400 + 10300 * v,
+                },
+                "cost_usd": {"claude_reported_usd": 1.64 + 0.31 * v, "list_price_5m_cache_usd": 1.37 + 0.27 * v, "list_price_1h_cache_usd": 1.64 + 0.31 * v},
+                "hook": {"fired": False, "elapsed_ms": None, "additional_context_chars": 0, "stdout_chars": 0, "tools_injected": 0, "new_tools_injected": 0, "exit_code": None, "outcome": None},
+            },
+            "gateway": {
+                "arm": "gateway",
+                "label": "UnrealCLI gateway",
+                "transport": "stdio",
+                "mcp_server_name": "unrealcli",
+                "exposed_tool_count": 9 + v,
+                "hook_enabled": False,
+                "grade": {"passed_all": True, "checks_passed": checks, "checks_total": checks, "failed_checks": []},
+                "timing": {"wall_seconds": 124.2 + 15.1 * v, "claude_duration_ms": 123000 + 15000 * v, "claude_api_ms": 120000 + 14000 * v, "ue_boot_seconds": 10.4 + v},
+                "turns": {"api_turns": 24 + 4 * v, "claude_num_turns": 26 + 4 * v, "context_drops": 0},
+                "tool_calls": {
+                    "total": 25 + 4 * v,
+                    "errors": 2 + v,
+                    "by_mcp_tool": {"list_toolsets": 0, "describe_toolsets": 0, "describe_tools": 2 + v, "route": 1 + v, "find_tools": 3 + v, "where_used": 0, "depends_on": 0, "more": 0, "call_tool": 19 + v},
+                    "call_tool_python_calls": 17 + v,
+                    "call_tool_native_calls": 2,
+                    "call_tool_ucli_plugin_calls": 0,
+                },
+                "result_chars": {
+                    "engine_discovery_chars": 2610 + 410 * v,
+                    "ucli_discovery_chars": 16200 + 2100 * v,
+                    "total_discovery_chars": 18810 + 2510 * v,
+                    "non_discovery_chars": 14900 + 1700 * v,
+                    "total_result_chars": 33710 + 4210 * v,
+                    "discovery_share": 0.558 + 0.013 * v,
+                    "gateway_budget_cuts": v,
+                    "gateway_budget_omitted_chars": 500 * v,
+                },
+                "tokens": {
+                    "prompt_tokens_processed": 541000 + 82000 * v,
+                    "output_tokens": 14700 + 1900 * v,
+                    "first_prompt_tokens": floor + 1310 + 220 * v,
+                    "peak_prompt_tokens": 37900 + 4900 * v,
+                    "last_prompt_tokens": 37900 + 4900 * v,
+                    "shared_start_floor_tokens": floor,
+                    "setup_upfront_tokens": 1310 + 220 * v,
+                    "task_context_added_tokens": 32800 + 4200 * v,
+                },
+                "cost_usd": {"claude_reported_usd": 0.71 + 0.14 * v, "list_price_5m_cache_usd": 0.59 + 0.12 * v, "list_price_1h_cache_usd": 0.71 + 0.14 * v},
+                "hook": {"fired": False, "elapsed_ms": None, "additional_context_chars": 0, "stdout_chars": 0, "tools_injected": 0, "new_tools_injected": 0, "exit_code": None, "outcome": None},
+            },
+            "gateway_hook": {
+                "arm": "gateway_hook",
+                "label": "UnrealCLI gateway + prompt hook",
+                "transport": "stdio",
+                "mcp_server_name": "unrealcli",
+                "exposed_tool_count": 9 + v,
+                "hook_enabled": True,
+                "grade": {"passed_all": True, "checks_passed": checks, "checks_total": checks, "failed_checks": []},
+                "timing": {"wall_seconds": 116.8 + 14.7 * v, "claude_duration_ms": 116000 + 14000 * v, "claude_api_ms": 113000 + 13000 * v, "ue_boot_seconds": 10.9 + v},
+                "turns": {"api_turns": 21 + 5 * v, "claude_num_turns": 22 + 5 * v, "context_drops": 0},
+                "tool_calls": {
+                    "total": 20 + 5 * v,
+                    "errors": 3 + 2 * v,
+                    "by_mcp_tool": {"list_toolsets": 0, "describe_toolsets": 1 + v, "describe_tools": 1 + v, "route": 0, "find_tools": 2 + v, "where_used": 0, "depends_on": 0, "more": 0, "call_tool": 16 + 2 * v},
+                    "call_tool_python_calls": 15 + v,
+                    "call_tool_native_calls": 1 + v,
+                    "call_tool_ucli_plugin_calls": 0,
+                },
+                "result_chars": {
+                    "engine_discovery_chars": 4910 + 730 * v,
+                    "ucli_discovery_chars": 8410 + 1320 * v,
+                    "total_discovery_chars": 13320 + 2050 * v,
+                    "non_discovery_chars": 15900 + 2100 * v,
+                    "total_result_chars": 29220 + 4150 * v,
+                    "discovery_share": 0.4559 + 0.015 * v,
+                    "gateway_budget_cuts": 0,
+                    "gateway_budget_omitted_chars": 0,
+                },
+                "tokens": {
+                    "prompt_tokens_processed": 512000 + 71000 * v,
+                    "output_tokens": 13900 + 2300 * v,
+                    "first_prompt_tokens": floor + 3720 + 510 * v,
+                    "peak_prompt_tokens": 35800 + 4300 * v,
+                    "last_prompt_tokens": 35800 + 4300 * v,
+                    "shared_start_floor_tokens": floor,
+                    "setup_upfront_tokens": 3720 + 510 * v,
+                    "task_context_added_tokens": 30700 + 3600 * v,
+                },
+                "cost_usd": {"claude_reported_usd": 0.65 + 0.13 * v, "list_price_5m_cache_usd": 0.55 + 0.11 * v, "list_price_1h_cache_usd": 0.65 + 0.13 * v},
+                "hook": {"fired": True, "elapsed_ms": 341.0 + 52.0 * v, "additional_context_chars": 5810 + 610 * v, "stdout_chars": 5990 + 610 * v, "tools_injected": 15 + 3 * v, "new_tools_injected": 15 + 2 * v, "exit_code": 0, "outcome": "success"},
+            },
+        },
+        "vs_stock": {
+            "gateway": {
+                "checks_delta": 0,
+                "wall_seconds_rel": -0.2796 - 0.03 * v,
+                "api_turns_rel": -0.3684 - 0.03 * v,
+                "claude_num_turns_rel": -0.3659 - 0.03 * v,
+                "tool_calls_rel": -0.4048 - 0.03 * v,
+                "total_discovery_chars_rel": -0.8367 - 0.02 * v,
+                "total_result_chars_rel": -0.7936 - 0.02 * v,
+                "peak_prompt_tokens_rel": -0.5903 - 0.02 * v,
+                "task_context_added_tokens_rel": -0.6247 - 0.03 * v,
+                "prompt_tokens_processed_rel": -0.7552 - 0.02 * v,
+                "output_tokens_rel": -0.2794 - 0.03 * v,
+                "cost_reported_rel": -0.5671 - 0.03 * v,
+                "cost_5m_list_rel": -0.5693 - 0.03 * v,
+            },
+            "gateway_hook": {
+                "checks_delta": 0,
+                "wall_seconds_rel": -0.3225 - 0.03 * v,
+                "api_turns_rel": -0.4474 - 0.03 * v,
+                "claude_num_turns_rel": -0.4634 - 0.03 * v,
+                "tool_calls_rel": -0.5238 - 0.03 * v,
+                "total_discovery_chars_rel": -0.8844 - 0.02 * v,
+                "total_result_chars_rel": -0.8211 - 0.02 * v,
+                "peak_prompt_tokens_rel": -0.6130 - 0.02 * v,
+                "task_context_added_tokens_rel": -0.6487 - 0.03 * v,
+                "prompt_tokens_processed_rel": -0.7683 - 0.02 * v,
+                "output_tokens_rel": -0.3186 - 0.03 * v,
+                "cost_reported_rel": -0.6037 - 0.03 * v,
+                "cost_5m_list_rel": -0.5985 - 0.03 * v,
             },
         },
     }
@@ -927,6 +1149,125 @@ class ReadmeBlockTests(unittest.TestCase):
         self.assertTrue(block.startswith("| Setup | Tasks passed (95% interval) |"))
         self.assertIn("[benchmarks.md](docs/benchmarks.md#end-to-end)", block)
         self.assertEqual(report.readme_blocks(inputs(pilot_test=True))["PILOT"].count("\n"), 0)
+
+
+class LiveLongCaseStudyTests(unittest.TestCase):
+    def test_absent_live_long_renders_cleanly_without_the_subsection_or_headline_line(self) -> None:
+        made = inputs()
+        self.assertIsNone(made.live_long)
+        self.assertEqual(report.live_long_section(None), [])
+        self.assertEqual(report.live_long_section({}), [])
+        self.assertNotIn("### Live Claude Code long-task case study", report.render(made))
+        self.assertNotIn("Live Claude Code case study", report.readme_blocks(made)["HEADLINE"])
+
+    def test_present_live_long_renders_subsection_in_order_with_all_metrics_and_limits(self) -> None:
+        made = inputs()
+        made.pilot_long_test = long_sessions(0)
+        made.live_long = live_long(0)
+        page = report.render(made)
+        self.assertEqual(page.count("### Live Claude Code long-task case study"), 1)
+        self.assertLess(page.index("### Held-out tasks"), page.index("### Live Claude Code long-task case study"))
+        self.assertLess(page.index("### Live Claude Code long-task case study"), page.index("### Dev tasks"))
+        self.assertNotIn("—", page)
+
+        section = page.split("### Live Claude Code long-task case study", 1)[1].split("\n### ", 1)[0]
+        for expected in (
+            "`9.5.0-71000`",
+            "111 toolsets / 2,102 tools indexed",
+            "Claude Code `2.1.301`",
+            "`claude-opus-5-5`",
+            "`--effort high`",
+            '`--tools ""`',
+            "6 subsystems",
+            "14-check headless reload script validated at 0/14 (noop) and 14/14 (reference)",
+            "`N = 1`",
+            "| Metric | Unreal tool search (stock) | **UnrealCLI gateway** | **UnrealCLI gateway + prompt hook** |",
+            "| Grade (checks passed) | 14/14 | 14/14 | 14/14 |",
+            "| Wall time | 172.4 s | 124.2 s (-28%) | 116.8 s (-32%) |",
+            "| API turns | 38 | 24 (-37%) | 21 (-45%) |",
+            "| MCP calls (errors) | 42 (9) | 25 (2; -40%) | 20 (3; -52%) |",
+            "| Discovery chars | 115,200 | 18,810 (-84%) | 13,320 (-88%) |",
+            "| Total result chars | 163,300 | 33,710 (-79%) | 29,220 (-82%) |",
+            "| Peak prompt tokens | 92,500 | 37,900 (-59%) | 35,800 (-61%) |",
+            "| Context added (tokens) | 87,400 | 32,800 (-62%) | 30,700 (-65%) |",
+            "| Total processed prompt tokens | 2,210,000 | 541,000 (-76%) | 512,000 (-77%) |",
+            "| Output tokens | 20,400 | 14,700 (-28%) | 13,900 (-32%) |",
+            "| Claude reported cost (1h cache) | $1.64 | $0.71 (-57%) | $0.65 (-60%) |",
+            "| List-price cost (5m cache) | $1.37 | $0.59 (-57%) | $0.55 (-60%) |",
+            "| **UnrealCLI gateway + prompt hook** | 0 | 1 | 1 | 0 | 2 | 16 (15 / 1) | 4,910 | 8,410 | 45.6% |",
+            "Live `UserPromptSubmit` hook (`UCLI_HOOK_LOG`) under UnrealCLI gateway + prompt hook: fired once (exit `0`, `success`) in 341 ms, injecting 5,810 characters of `additionalContext` (5,990 stdout characters) covering 15 tools (15 new)",
+            "**Limits of this case study**",
+            "**Single run per setup (`N = 1`).**",
+            "Unreal tool search (stock) hit 9 tool errors",
+            "whereas the catalog and pilot runs above used Unreal Engine `9.1.0-42420+++Invented+Release-9.1`",
+            "5,100 tokens here vs ",
+            "`invented-stage-0` is a single AI-written task",
+            "Provenance: ucli 0.3.0, vocabulary version 3 (sha256 `aaaa0000bbbb0000`), commit `abc1230`.",
+        ):
+            self.assertIn(expected, section)
+
+        # Headline block gets one crisp N=1 line below the table footnote.
+        headline = report.readme_blocks(made)["HEADLINE"]
+        self.assertIn("**Live Claude Code case study** (6-subsystem task, N = 1 per setup, UE `9.5.0-71000`, pure MCP):", headline)
+        self.assertIn("all 3 setups passed 14/14 checks", headline)
+        self.assertIn("-65% context added, -60% cost ($1.64 -> $0.65), -32% wall time", headline)
+        self.assertIn("[details](docs/benchmarks.md#live-claude-code-long-task-case-study)", headline)
+        self.assertLess(headline.index("*Paired change against"), headline.index("**Live Claude Code case study**"))
+        self.assertLess(headline.index("**Live Claude Code case study**"), headline.index("**Offline retrieval**"))
+        self.assertNotIn("—", headline)
+
+        # Page top summary includes the live case study bullet without dropping retrieval.
+        points = report.headline_points(made)
+        self.assertTrue(any(p.startswith("**Live Claude Code case study**") for p in points))
+        self.assertTrue(any(p.startswith("**Retrieval, second scoring") for p in points))
+
+    def test_no_number_in_live_long_page_or_headline_is_typed_by_hand(self) -> None:
+        first_in = inputs(0)
+        first_in.live_long = live_long(0)
+        with mock.patch("ucli.bench.pilot.PAGE_CHARS", 31337), mock.patch("ucli.gateway.DEFAULT_MAX_RESULT_CHARS", 23456):
+            second_in = inputs(1)
+            second_in.live_long = live_long(1)
+            other_page = set(report.render(second_in).splitlines())
+        first_page = report.render(first_in)
+        fixed = re.compile(r"(?i:bm25)|95%|95th percentile|1M-token|Opus 5\.5|^#### Run \d+:|\bTask \d+\b|at least \d+ requests")
+        typed_page, in_code = [], False
+        for line in first_page.splitlines():
+            if line.startswith("```"):
+                in_code = not in_code
+                continue
+            if in_code or line.startswith("| Setup | 1 |"):
+                continue
+            rest = fixed.sub("", re.sub(r"`[^`]*`", "", line))
+            if re.search(r"\d", rest) and line in other_page:
+                typed_page.append(line)
+        self.assertEqual(typed_page, [])
+
+        first_in.pilot_long_test = long_sessions(0)
+        second_in.pilot_long_test = long_sessions(1)
+        first_head = report.readme_blocks(first_in)["HEADLINE"]
+        other_head = set(report.readme_blocks(second_in)["HEADLINE"].splitlines())
+        head_fixed = re.compile(r"(?i:bm25)|95%|Opus 5\.5")
+        typed_head = [line for line in first_head.splitlines() if re.search(r"\d", head_fixed.sub("", re.sub(r"`[^`]*`", "", line))) and line in other_head]
+        self.assertEqual(typed_head, [])
+
+    def test_live_long_handles_partial_failures_missing_pilots_and_check_inputs(self) -> None:
+        # Live long as the only end-to-end result, with one failing arm and no hook/controls/provenance.
+        made = report.ReportInputs(live_long=live_long(0))
+        made.live_long["arms"]["gateway"]["grade"].update(passed_all=False, checks_passed=12)
+        made.live_long["vs_stock"]["gateway"]["checks_delta"] = -2
+        made.live_long["arms"]["gateway_hook"]["hook"]["fired"] = False
+        made.live_long.pop("controls")
+        made.live_long.pop("provenance")
+        page = report.render(made)
+        self.assertIn("No multi-task pilot run has been scored yet", page)
+        self.assertIn("### Live Claude Code long-task case study", page)
+        self.assertIn("| Grade (checks passed) | 14/14 | 12/14 (-2) | 14/14 |", page)
+        self.assertNotIn("all 3 setups passed", page)
+        self.assertNotIn("Provenance:", page)
+        # Missing baseline is caught by check_inputs.
+        broken = report.ReportInputs(live_long=live_long(0))
+        broken.live_long["baseline"] = "nonexistent"
+        self.assertTrue(any("live_long: the baseline 'nonexistent'" in msg for msg in report.check_inputs(broken)))
 
 
 if __name__ == "__main__":

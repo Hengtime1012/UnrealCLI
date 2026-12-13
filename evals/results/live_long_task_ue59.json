@@ -1,0 +1,663 @@
+{
+  "benchmark": "Trial Beacon Stage",
+  "task_id": "trial-beacon-stage",
+  "task_path": "evals/tasks/live_long/trial-beacon-stage",
+  "kind": "live_long_case_study",
+  "date": "2026-12-13",
+  "n_runs": 1,
+  "subsystems": [
+    "materials",
+    "static_mesh",
+    "blueprint",
+    "data_and_curves",
+    "gameplay_tags",
+    "level_and_lighting",
+    "sequencer"
+  ],
+  "checks_total": 16,
+  "engine_version": "5.9.0-61469031",
+  "engine_version_full": "5.9.0-61469031+++UE5+Release-5.9",
+  "catalog": {
+    "stock_toolsets": 120,
+    "stock_tools": 2357,
+    "indexed_toolsets": 121,
+    "indexed_tools": 2359,
+    "assets": 252,
+    "level_actors": 67,
+    "skills": 86
+  },
+  "client": {
+    "name": "Claude Code",
+    "version": "2.1.337",
+    "invocation": "claude -p --model claude-opus-5-5 --effort high --mcp-config .mcp.json --strict-mcp-config --setting-sources project,local --disable-slash-commands --tools \"\" --permission-mode bypassPermissions --no-session-persistence --output-format stream-json --verbose --include-hook-events"
+  },
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "price_source": "Anthropic list prices as published in the Claude API reference, cached 2026-11-03",
+  "arms_order": [
+    "stock",
+    "gateway",
+    "gateway_hook"
+  ],
+  "baseline": "stock",
+  "shared_start_floor_tokens": 6573,
+  "controls": {
+    "noop": {
+      "passed_all": false,
+      "checks_passed": 0,
+      "checks_total": 16
+    },
+    "reference": {
+      "passed_all": true,
+      "checks_passed": 16,
+      "checks_total": 16
+    }
+  },
+  "provenance": {
+    "ucli_version": "0.3.0",
+    "lexicon_version": 3,
+    "lexicon_sha256_16": "b0fe5d626b80f57f",
+    "rules_sha256_16": {
+      "decision.py": "633901b7f628b494",
+      "router.py": "5fe00a4571ec3543",
+      "pack.py": "65210327be534709",
+      "answers.py": "f46bf1e7f14f454a"
+    },
+    "measurement_sha256_16": {
+      "bench/routing.py": "917c3f978fff3678",
+      "bench/costmodel.py": "046f68da9f94d7d5",
+      "bench/evalset.py": "df303d1320fdf382",
+      "graph/build.py": "0b1359643c37eb41",
+      "graph/query.py": "2c944cc68c2117b8",
+      "hook.py": "9899f9dc979de20f",
+      "cost.py": "83c9a3378d9b0778"
+    },
+    "pilot_sha256_16": {
+      "bench/pilot.py": "6a82364889a00339",
+      "bench/pilot_run.py": "2c21171b2fcb5056",
+      "bench/pilot_score.py": "a68a688b5f4a95fa",
+      "gateway.py": "4e41b4007bbb130a",
+      "project_instructions.py": "69ea3de12e3cb9b1",
+      "data/lexicon.json": "b0fe5d626b80f57f"
+    },
+    "editor_plugin_sha256_16": {
+      "unrealcli.py": "b2633864d197b74a",
+      "unrealcli_editor/__init__.py": "810e48bfeef5e3d2",
+      "unrealcli_editor/export.py": "6e45bb4164c7718b",
+      "unrealcli_editor/live.py": "7712b3f797b3ecb9",
+      "unrealcli_editor/state.py": "eae2d9730922917d"
+    },
+    "git_commit": "20ef20b",
+    "ucli_wheel_version": "0.3.0"
+  },
+  "arms": {
+    "stock": {
+      "arm": "stock",
+      "label": "Unreal tool search (stock)",
+      "transport": "http",
+      "mcp_server_name": "unreal-mcp",
+      "exposed_tool_count": 4,
+      "hook_enabled": false,
+      "grade": {
+        "passed_all": true,
+        "checks_passed": 16,
+        "checks_total": 16,
+        "failed_checks": [],
+        "checks": [
+          {
+            "name": "mi_beacon_exists_and_parent",
+            "passed": true,
+            "detail": "parent=/Game/LevelPrototyping/Materials/M_FlatCol"
+          },
+          {
+            "name": "mi_beacon_params",
+            "passed": true,
+            "detail": "BaseColor=(0.100,0.850,0.950,1.000) Met=0.850 Rgh=0.200 overrides=['Base Color', 'Metallic', 'Roughness']"
+          },
+          {
+            "name": "sm_pedestal_mesh",
+            "passed": true,
+            "detail": "mat0=/Game/TrialChamber/MI_TrialBeacon nanite=True collision=<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+          },
+          {
+            "name": "bp_beacon_exists_compiled",
+            "passed": true,
+            "detail": "parent=Actor is_actor=True status=<BlueprintStatus.BS_UP_TO_DATE: 3>"
+          },
+          {
+            "name": "bp_beacon_components",
+            "passed": true,
+            "detail": "ok"
+          },
+          {
+            "name": "bp_beacon_variables",
+            "passed": true,
+            "detail": "custom_vars=['ActivationSeconds', 'bBeaconActive']"
+          },
+          {
+            "name": "struct_trial_stage",
+            "passed": true,
+            "detail": "fields=['StageName', 'DurationSeconds', 'RewardPoints']"
+          },
+          {
+            "name": "datatable_trial_stages",
+            "passed": true,
+            "detail": "rows=['Stage_Ascend', 'Stage_Ignite', 'Stage_Overcharge']"
+          },
+          {
+            "name": "curvetable_beacon_power",
+            "passed": true,
+            "detail": "eval(0,1.5,3.0)=(0.000,0.750,1.000) nkeys=3"
+          },
+          {
+            "name": "gameplay_tags_registered",
+            "passed": true,
+            "detail": "files=['DefaultGameplayTags.ini'] Active=True Overcharged=True"
+          },
+          {
+            "name": "level_beacon_placed",
+            "passed": true,
+            "detail": "class=/Game/TrialChamber/BP_TrialBeacon loc=(800.0,0.0,100.0) tags=['TrialBeacon']"
+          },
+          {
+            "name": "level_platform_placed",
+            "passed": true,
+            "detail": "class=StaticMeshActor mesh=/Game/LevelPrototyping/Meshes/SM_ChamferCube loc=(800.0,0.0,0.0) scale=(3.00,3.00,1.00)"
+          },
+          {
+            "name": "level_spotlight_placed",
+            "passed": true,
+            "detail": "loc=(800.0,0.0,650.0) fwd=(0.00,0.00,-1.00) int=12000.0 cones=(20.0,42.0)"
+          },
+          {
+            "name": "level_folder_organized",
+            "passed": true,
+            "detail": "folders={'TrialBeacon_Main': 'TrialStage', 'TrialPlatform_Base': 'TrialStage', 'TrialStage_Spot': 'TrialStage'}"
+          },
+          {
+            "name": "sequence_config_and_binding",
+            "passed": true,
+            "detail": "fps=30.0 range=[0,120] bindings=['TrialBeacon_Main'] matched=True"
+          },
+          {
+            "name": "sequence_transform_animation",
+            "passed": true,
+            "detail": "tracks=1 z_keys={0: 100.0, 90: 400.0} x_keys={0: 800.0, 90: 800.0} y_keys={0: 0.0, 90: 0.0}"
+          }
+        ]
+      },
+      "timing": {
+        "wall_seconds": 188.43,
+        "claude_duration_ms": 187557,
+        "claude_api_ms": 185298,
+        "ue_boot_seconds": 13.63
+      },
+      "turns": {
+        "api_turns": 40,
+        "claude_num_turns": 45,
+        "context_drops": 0
+      },
+      "tool_calls": {
+        "total": 44,
+        "errors": 10,
+        "by_mcp_tool": {
+          "list_toolsets": 1,
+          "describe_toolsets": 4,
+          "describe_tools": 2,
+          "route": 0,
+          "find_tools": 0,
+          "where_used": 0,
+          "depends_on": 0,
+          "more": 0,
+          "call_tool": 37
+        },
+        "call_tool_python_calls": 30,
+        "call_tool_native_calls": 7,
+        "call_tool_ucli_plugin_calls": 0,
+        "call_tool_targets": {
+          "python:execute_python": 26,
+          "AgentPluginToolset.AgentPluginToolset.ListCapabilities": 2,
+          "GameplayTagsToolset.GameplayTagsToolset.AddTag": 2,
+          "python:read_me": 2,
+          "GameplayTagsToolset.GameplayTagsToolset.ListTagSources": 1,
+          "GameplayTagsToolset.GameplayTagsToolset.ListTags": 1,
+          "ToolsetRegistry.AgentSkillToolset.ListSkills": 1,
+          "python:get_symbol": 1,
+          "python:search_symbols": 1
+        }
+      },
+      "result_chars": {
+        "engine_discovery_chars": 128584,
+        "ucli_discovery_chars": 0,
+        "total_discovery_chars": 128584,
+        "non_discovery_chars": 51908,
+        "python_exec_chars": 26822,
+        "native_tool_chars": 25086,
+        "total_result_chars": 180492,
+        "discovery_share": 0.7124,
+        "gateway_budget_cuts": 0,
+        "gateway_budget_omitted_chars": 0
+      },
+      "tokens": {
+        "input_tokens": 80,
+        "cache_creation_input_tokens": 97280,
+        "cache_creation_5m_tokens": 0,
+        "cache_creation_1h_tokens": 97280,
+        "cache_read_input_tokens": 2436245,
+        "output_tokens": 22561,
+        "thinking_tokens": 3279,
+        "prompt_tokens_processed": 2533605,
+        "first_prompt_tokens": 6573,
+        "peak_prompt_tokens": 101034,
+        "last_prompt_tokens": 101034,
+        "shared_start_floor_tokens": 6573,
+        "setup_upfront_tokens": 0,
+        "context_growth_tokens": 94461,
+        "task_context_added_tokens": 94461,
+        "peak_context_added_tokens": 94461
+      },
+      "cost_usd": {
+        "claude_reported_usd": 1.717029,
+        "list_price_5m_cache_usd": 1.425189,
+        "list_price_1h_cache_usd": 1.717029
+      },
+      "hook": {
+        "fired": false,
+        "elapsed_ms": null,
+        "additional_context_chars": 0,
+        "stdout_chars": 0,
+        "tools_injected": 0,
+        "new_tools_injected": 0,
+        "exit_code": null,
+        "outcome": null,
+        "log_entry": null
+      }
+    },
+    "gateway": {
+      "arm": "gateway",
+      "label": "UnrealCLI gateway",
+      "transport": "stdio",
+      "mcp_server_name": "unrealcli",
+      "exposed_tool_count": 9,
+      "hook_enabled": false,
+      "grade": {
+        "passed_all": true,
+        "checks_passed": 16,
+        "checks_total": 16,
+        "failed_checks": [],
+        "checks": [
+          {
+            "name": "mi_beacon_exists_and_parent",
+            "passed": true,
+            "detail": "parent=/Game/LevelPrototyping/Materials/M_FlatCol"
+          },
+          {
+            "name": "mi_beacon_params",
+            "passed": true,
+            "detail": "BaseColor=(0.100,0.850,0.950,1.000) Met=0.850 Rgh=0.200 overrides=['Base Color', 'Metallic', 'Roughness']"
+          },
+          {
+            "name": "sm_pedestal_mesh",
+            "passed": true,
+            "detail": "mat0=/Game/TrialChamber/MI_TrialBeacon nanite=True collision=<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+          },
+          {
+            "name": "bp_beacon_exists_compiled",
+            "passed": true,
+            "detail": "parent=Actor is_actor=True status=<BlueprintStatus.BS_UP_TO_DATE: 3>"
+          },
+          {
+            "name": "bp_beacon_components",
+            "passed": true,
+            "detail": "ok"
+          },
+          {
+            "name": "bp_beacon_variables",
+            "passed": true,
+            "detail": "custom_vars=['ActivationSeconds', 'bBeaconActive']"
+          },
+          {
+            "name": "struct_trial_stage",
+            "passed": true,
+            "detail": "fields=['StageName', 'DurationSeconds', 'RewardPoints']"
+          },
+          {
+            "name": "datatable_trial_stages",
+            "passed": true,
+            "detail": "rows=['Stage_Ascend', 'Stage_Ignite', 'Stage_Overcharge']"
+          },
+          {
+            "name": "curvetable_beacon_power",
+            "passed": true,
+            "detail": "eval(0,1.5,3.0)=(0.000,0.750,1.000) nkeys=3"
+          },
+          {
+            "name": "gameplay_tags_registered",
+            "passed": true,
+            "detail": "files=['DefaultGameplayTags.ini'] Active=True Overcharged=True"
+          },
+          {
+            "name": "level_beacon_placed",
+            "passed": true,
+            "detail": "class=/Game/TrialChamber/BP_TrialBeacon loc=(800.0,0.0,100.0) tags=['TrialBeacon']"
+          },
+          {
+            "name": "level_platform_placed",
+            "passed": true,
+            "detail": "class=StaticMeshActor mesh=/Game/LevelPrototyping/Meshes/SM_ChamferCube loc=(800.0,0.0,0.0) scale=(3.00,3.00,1.00)"
+          },
+          {
+            "name": "level_spotlight_placed",
+            "passed": true,
+            "detail": "loc=(800.0,0.0,650.0) fwd=(0.00,0.00,-1.00) int=12000.0 cones=(20.0,42.0)"
+          },
+          {
+            "name": "level_folder_organized",
+            "passed": true,
+            "detail": "folders={'TrialBeacon_Main': 'TrialStage', 'TrialPlatform_Base': 'TrialStage', 'TrialStage_Spot': 'TrialStage'}"
+          },
+          {
+            "name": "sequence_config_and_binding",
+            "passed": true,
+            "detail": "fps=30.0 range=[0,120] bindings=['TrialBeacon_Main'] matched=True"
+          },
+          {
+            "name": "sequence_transform_animation",
+            "passed": true,
+            "detail": "tracks=1 z_keys={0: 100.0, 90: 400.0} x_keys={0: 800.0, 90: 800.0} y_keys={0: 0.0, 90: 0.0}"
+          }
+        ]
+      },
+      "timing": {
+        "wall_seconds": 131.95,
+        "claude_duration_ms": 130875,
+        "claude_api_ms": 128786,
+        "ue_boot_seconds": 11.24
+      },
+      "turns": {
+        "api_turns": 25,
+        "claude_num_turns": 27,
+        "context_drops": 0
+      },
+      "tool_calls": {
+        "total": 26,
+        "errors": 2,
+        "by_mcp_tool": {
+          "list_toolsets": 0,
+          "describe_toolsets": 0,
+          "describe_tools": 2,
+          "route": 1,
+          "find_tools": 3,
+          "where_used": 0,
+          "depends_on": 0,
+          "more": 0,
+          "call_tool": 20
+        },
+        "call_tool_python_calls": 18,
+        "call_tool_native_calls": 2,
+        "call_tool_ucli_plugin_calls": 0,
+        "call_tool_targets": {
+          "python:execute_python": 17,
+          "GameplayTagsToolset.GameplayTagsToolset.ListTagSources": 1,
+          "GameplayTagsToolset.GameplayTagsToolset.ListTags": 1,
+          "python:read_me": 1
+        }
+      },
+      "result_chars": {
+        "engine_discovery_chars": 2807,
+        "ucli_discovery_chars": 17936,
+        "total_discovery_chars": 20743,
+        "non_discovery_chars": 16103,
+        "python_exec_chars": 15570,
+        "native_tool_chars": 533,
+        "total_result_chars": 36846,
+        "discovery_share": 0.563,
+        "gateway_budget_cuts": 0,
+        "gateway_budget_omitted_chars": 0
+      },
+      "tokens": {
+        "input_tokens": 50,
+        "cache_creation_input_tokens": 37608,
+        "cache_creation_5m_tokens": 0,
+        "cache_creation_1h_tokens": 37608,
+        "cache_read_input_tokens": 564793,
+        "output_tokens": 15862,
+        "thinking_tokens": 2280,
+        "prompt_tokens_processed": 602451,
+        "first_prompt_tokens": 7981,
+        "peak_prompt_tokens": 40548,
+        "last_prompt_tokens": 40548,
+        "shared_start_floor_tokens": 6573,
+        "setup_upfront_tokens": 1408,
+        "context_growth_tokens": 32567,
+        "task_context_added_tokens": 33975,
+        "peak_context_added_tokens": 33975
+      },
+      "cost_usd": {
+        "claude_reported_usd": 0.731263,
+        "list_price_5m_cache_usd": 0.618439,
+        "list_price_1h_cache_usd": 0.731263
+      },
+      "hook": {
+        "fired": false,
+        "elapsed_ms": null,
+        "additional_context_chars": 0,
+        "stdout_chars": 0,
+        "tools_injected": 0,
+        "new_tools_injected": 0,
+        "exit_code": null,
+        "outcome": null,
+        "log_entry": null
+      }
+    },
+    "gateway_hook": {
+      "arm": "gateway_hook",
+      "label": "UnrealCLI gateway + prompt hook",
+      "transport": "stdio",
+      "mcp_server_name": "unrealcli",
+      "exposed_tool_count": 9,
+      "hook_enabled": true,
+      "grade": {
+        "passed_all": true,
+        "checks_passed": 16,
+        "checks_total": 16,
+        "failed_checks": [],
+        "checks": [
+          {
+            "name": "mi_beacon_exists_and_parent",
+            "passed": true,
+            "detail": "parent=/Game/LevelPrototyping/Materials/M_FlatCol"
+          },
+          {
+            "name": "mi_beacon_params",
+            "passed": true,
+            "detail": "BaseColor=(0.100,0.850,0.950,1.000) Met=0.850 Rgh=0.200 overrides=['Base Color', 'Metallic', 'Roughness']"
+          },
+          {
+            "name": "sm_pedestal_mesh",
+            "passed": true,
+            "detail": "mat0=/Game/TrialChamber/MI_TrialBeacon nanite=True collision=<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+          },
+          {
+            "name": "bp_beacon_exists_compiled",
+            "passed": true,
+            "detail": "parent=Actor is_actor=True status=<BlueprintStatus.BS_UP_TO_DATE: 3>"
+          },
+          {
+            "name": "bp_beacon_components",
+            "passed": true,
+            "detail": "ok"
+          },
+          {
+            "name": "bp_beacon_variables",
+            "passed": true,
+            "detail": "custom_vars=['ActivationSeconds', 'bBeaconActive']"
+          },
+          {
+            "name": "struct_trial_stage",
+            "passed": true,
+            "detail": "fields=['StageName', 'DurationSeconds', 'RewardPoints']"
+          },
+          {
+            "name": "datatable_trial_stages",
+            "passed": true,
+            "detail": "rows=['Stage_Ascend', 'Stage_Ignite', 'Stage_Overcharge']"
+          },
+          {
+            "name": "curvetable_beacon_power",
+            "passed": true,
+            "detail": "eval(0,1.5,3.0)=(0.000,0.750,1.000) nkeys=3"
+          },
+          {
+            "name": "gameplay_tags_registered",
+            "passed": true,
+            "detail": "files=['DefaultGameplayTags.ini'] Active=True Overcharged=True"
+          },
+          {
+            "name": "level_beacon_placed",
+            "passed": true,
+            "detail": "class=/Game/TrialChamber/BP_TrialBeacon loc=(800.0,0.0,100.0) tags=['TrialBeacon']"
+          },
+          {
+            "name": "level_platform_placed",
+            "passed": true,
+            "detail": "class=StaticMeshActor mesh=/Game/LevelPrototyping/Meshes/SM_ChamferCube loc=(800.0,0.0,0.0) scale=(3.00,3.00,1.00)"
+          },
+          {
+            "name": "level_spotlight_placed",
+            "passed": true,
+            "detail": "loc=(800.0,0.0,650.0) fwd=(0.00,0.00,-1.00) int=12000.0 cones=(20.0,42.0)"
+          },
+          {
+            "name": "level_folder_organized",
+            "passed": true,
+            "detail": "folders={'TrialBeacon_Main': 'TrialStage', 'TrialPlatform_Base': 'TrialStage', 'TrialStage_Spot': 'TrialStage'}"
+          },
+          {
+            "name": "sequence_config_and_binding",
+            "passed": true,
+            "detail": "fps=30.0 range=[0,120] bindings=['TrialBeacon_Main'] matched=True"
+          },
+          {
+            "name": "sequence_transform_animation",
+            "passed": true,
+            "detail": "tracks=1 z_keys={0: 100.0, 90: 400.0} x_keys={0: 800.0, 90: 800.0} y_keys={0: 0.0, 90: 0.0}"
+          }
+        ]
+      },
+      "timing": {
+        "wall_seconds": 125.89,
+        "claude_duration_ms": 125006,
+        "claude_api_ms": 122109,
+        "ue_boot_seconds": 11.64
+      },
+      "turns": {
+        "api_turns": 23,
+        "claude_num_turns": 23,
+        "context_drops": 0
+      },
+      "tool_calls": {
+        "total": 22,
+        "errors": 4,
+        "by_mcp_tool": {
+          "list_toolsets": 0,
+          "describe_toolsets": 1,
+          "describe_tools": 1,
+          "route": 0,
+          "find_tools": 3,
+          "where_used": 0,
+          "depends_on": 0,
+          "more": 0,
+          "call_tool": 17
+        },
+        "call_tool_python_calls": 16,
+        "call_tool_native_calls": 1,
+        "call_tool_ucli_plugin_calls": 0,
+        "call_tool_targets": {
+          "python:execute_python": 14,
+          "GameplayTagsToolset.GameplayTagsToolset.ListTagSources": 1,
+          "python:read_me": 1,
+          "python:search_symbols": 1
+        }
+      },
+      "result_chars": {
+        "engine_discovery_chars": 5336,
+        "ucli_discovery_chars": 9298,
+        "total_discovery_chars": 14634,
+        "non_discovery_chars": 17130,
+        "python_exec_chars": 16610,
+        "native_tool_chars": 520,
+        "total_result_chars": 31764,
+        "discovery_share": 0.4607,
+        "gateway_budget_cuts": 0,
+        "gateway_budget_omitted_chars": 0
+      },
+      "tokens": {
+        "input_tokens": 46,
+        "cache_creation_input_tokens": 34296,
+        "cache_creation_5m_tokens": 0,
+        "cache_creation_1h_tokens": 34296,
+        "cache_read_input_tokens": 542582,
+        "output_tokens": 15264,
+        "thinking_tokens": 1834,
+        "prompt_tokens_processed": 576924,
+        "first_prompt_tokens": 10610,
+        "peak_prompt_tokens": 39123,
+        "last_prompt_tokens": 39123,
+        "shared_start_floor_tokens": 6573,
+        "setup_upfront_tokens": 4037,
+        "context_growth_tokens": 28513,
+        "task_context_added_tokens": 32550,
+        "peak_context_added_tokens": 32550
+      },
+      "cost_usd": {
+        "claude_reported_usd": 0.688348,
+        "list_price_5m_cache_usd": 0.58546,
+        "list_price_1h_cache_usd": 0.688348
+      },
+      "hook": {
+        "fired": true,
+        "elapsed_ms": 362.0,
+        "additional_context_chars": 6109,
+        "stdout_chars": 6292,
+        "tools_injected": 16,
+        "new_tools_injected": 16,
+        "exit_code": 0,
+        "outcome": "success",
+        "log_entry": "2026-12-13T11:22:27 sent: a pack of 6,109 characters, 16 tools (16 new), with the header and legend (graph.db)"
+      }
+    }
+  },
+  "vs_stock": {
+    "gateway": {
+      "checks_delta": 0,
+      "wall_seconds_rel": -0.2997,
+      "api_turns_rel": -0.375,
+      "claude_num_turns_rel": -0.4,
+      "tool_calls_rel": -0.4091,
+      "total_discovery_chars_rel": -0.8387,
+      "total_result_chars_rel": -0.7959,
+      "peak_prompt_tokens_rel": -0.5987,
+      "task_context_added_tokens_rel": -0.6403,
+      "prompt_tokens_processed_rel": -0.7622,
+      "output_tokens_rel": -0.2969,
+      "cost_reported_rel": -0.5741,
+      "cost_5m_list_rel": -0.5661
+    },
+    "gateway_hook": {
+      "checks_delta": 0,
+      "wall_seconds_rel": -0.3319,
+      "api_turns_rel": -0.425,
+      "claude_num_turns_rel": -0.4889,
+      "tool_calls_rel": -0.5,
+      "total_discovery_chars_rel": -0.8862,
+      "total_result_chars_rel": -0.824,
+      "peak_prompt_tokens_rel": -0.6128,
+      "task_context_added_tokens_rel": -0.6554,
+      "prompt_tokens_processed_rel": -0.7723,
+      "output_tokens_rel": -0.3234,
+      "cost_reported_rel": -0.5991,
+      "cost_5m_list_rel": -0.5892
+    }
+  }
+}

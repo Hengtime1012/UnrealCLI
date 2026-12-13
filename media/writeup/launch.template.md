@@ -44,7 +44,13 @@ prompt hook {{L.hook.vs.tokens}} context, {{L.hook.vs.cost}} cost
 
 Two single-task surprises: a pinned {{C.tools}}-tool name map ({{T.map.vs.tokens}} context, noise) and instructed Python scripts ({{T.python.vs.cost}} cost).
 
-## Reply 5 (limits & what would make it redundant)
+## Reply 5 (live Claude Code case study)
+
+Live {{LL.client}} case study: a {{LL.subsystems}}-subsystem task in UE {{LL.engine}} ({{LL.tools}} tools, all {{LL.stock.passed}}/{{LL.checks}} passed, N={{LL.runs}}, no interval) vs HTTP MCP:
+gateway + hook: {{LL.gateway_hook.vs.tokens}} context, {{LL.gateway_hook.vs.cost}} cost ({{LL.stock.cost}} -> {{LL.gateway_hook.cost}}), {{LL.gateway_hook.vs.seconds}} time
+gateway alone: {{LL.gateway.vs.tokens}} context, {{LL.gateway.vs.cost}} cost ({{LL.gateway.cost}}), {{LL.gateway.vs.seconds}} time
+
+## Reply 6 (limits & what would make it redundant)
 
 Limits: 1 model, 1 small project, 1 run each, AI-written tasks, list prices, find_tools hint not isolated. UE 5.9 is a Preview; Experimental Semantic Search was not compared.
 

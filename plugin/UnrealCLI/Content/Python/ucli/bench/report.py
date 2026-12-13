@@ -66,6 +66,7 @@ class ReportInputs:
     pilot_dev: dict[str, Any] | None = None
     pilot_dev_before: dict[str, Any] | None = None
     pilot_long_test: dict[str, Any] | None = None  # long sessions on the test tasks (ucli bench pilot score-sessions)
+    live_long: dict[str, Any] | None = None  # live Claude Code long-horizon case study (live_long_task_ue59.json)
     name_held_out_tasks: bool = False  # name the test tasks of a pilot on the test split instead of numbering them
     sources: dict[str, str] = field(default_factory=dict)  # input name -> the path it was read from
 
@@ -91,6 +92,10 @@ def _has_router(result: dict[str, Any] | None) -> bool:
 
 def _has_arms(result: dict[str, Any] | None) -> bool:
     return bool(result) and bool(pilot_report.present_arms(result or {}))
+
+
+def _has_live_long(result: dict[str, Any] | None) -> bool:
+    return isinstance(result, dict) and isinstance(result.get("arms"), dict) and bool(result["arms"])
 
 
 def _load(path: str | None) -> dict[str, Any] | None:
@@ -270,6 +275,11 @@ def check_inputs(inputs: ReportInputs) -> list[str]:
     for name, result in (("pilot_test", inputs.pilot_test), ("pilot_dev", inputs.pilot_dev), ("pilot_dev_before", inputs.pilot_dev_before)):
         if result and result.get("baseline") and result.get("baseline") not in pilot_report.present_arms(result):
             problems.append(f"{name}: the baseline {result.get('baseline')!r} has no scored trial")
+    if _has_live_long(inputs.live_long):
+        assert inputs.live_long is not None
+        base = inputs.live_long.get("baseline")
+        if base and base not in (inputs.live_long.get("arms") or {}):
+            problems.append(f"live_long: the baseline {base!r} is missing from arms")
     return problems
 
 
@@ -401,6 +411,7 @@ def headline_points(inputs: ReportInputs) -> list[str]:
     untuned = inputs.untuned()
     first = dict(inputs.first_scoring())
     points: list[str] = []
+    live_point = _live_long_summary_point(inputs.live_long)
     if _has_arms(inputs.pilot_test):
         points += pilot_report.summary_points(inputs.pilot_test or {})
         # Long sessions come right after the single-task context number they qualify: a reader
@@ -408,14 +419,18 @@ def headline_points(inputs: ReportInputs) -> list[str]:
         long_point = pilot_long_report.summary_point(inputs.pilot_long_test or {})
         if long_point:
             points.insert(min(2, len(points)), long_point)
+        if live_point:
+            points.insert(min(3 if long_point else 2, len(points)), live_point)
         if untuned:
             split, result = untuned[0]
             points.append(_retrieval_point(split, result, lead=True, first=first.get(split)))
-        return points[: 5 if long_point else 4]
+        return points[: 4 + int(bool(long_point)) + int(bool(live_point))]
     points += [_retrieval_point(split, result, lead=index == 0, first=first.get(split)) for index, (split, result) in enumerate(untuned)]
+    if live_point:
+        points.append(live_point)
     if inputs.catalog:
         points.append(_catalog_point(inputs.catalog))
-    return points[:4]
+    return points[: 4 + int(bool(live_point))]
 
 
 def _measured_sentence(inputs: ReportInputs) -> str:
@@ -562,6 +577,363 @@ def _dev_pilot(inputs: ReportInputs, figures: dict[str, dict[str, Any]]) -> list
     return ["### Dev tasks", "", f"No run on dev tasks has been scored yet (`{after_path}`).", ""]
 
 
+def _heading_anchor(title: str) -> str:
+    """GitHub-style Markdown anchor for a heading."""
+    cleaned = "".join(ch.lower() if ch.isalnum() or ch in (" ", "-") else "" for ch in title)
+    return "-".join(cleaned.split())
+
+
+def _live_long_arms(result: dict[str, Any]) -> list[str]:
+    arms = result.get("arms") or {}
+    order = list(result.get("arms_order") or arms)
+    return [arm for arm in order if isinstance(arms.get(arm), dict)]
+
+
+def _live_long_label(result: dict[str, Any], arm: str, *, bold_ours: bool = True) -> str:
+    arms = result.get("arms") or {}
+    baseline = str(result.get("baseline") or "")
+    text = str((arms.get(arm) or {}).get("label") or arm)
+    return f"**{text}**" if bold_ours and arm != baseline else text
+
+
+def _live_long_rel(result: dict[str, Any], arm: str, rel_key: str, arm_val: float, base_val: float) -> float | None:
+    entry = ((result.get("vs_stock") or {}).get(arm)) or {}
+    if rel_key in entry and entry[rel_key] is not None:
+        return float(entry[rel_key])
+    if base_val:
+        return (arm_val - base_val) / base_val
+    return None
+
+
+def _live_long_pct_change(rel: float | None) -> str:
+    return "-" if rel is None else pilot_report._signed(100 * rel, 0, "%")
+
+
+def _live_long_heading(result: dict[str, Any]) -> str:
+    client_name = str((result.get("client") or {}).get("name") or "Claude Code")
+    return f"Live {client_name} long-task case study"
+
+
+def _live_long_summary_core(result: dict[str, Any], *, include_no_interval: bool = False) -> tuple[str, str, str]:
+    """Return ``(title_prefix, summary_body, anchor)`` for the live long-task case study."""
+    arms_order = _live_long_arms(result)
+    arms = result["arms"]
+    baseline = str(result.get("baseline") or arms_order[0])
+    client = result.get("client") or {}
+    client_name = str(client.get("name") or "Claude Code")
+    subsystems = list(result.get("subsystems") or [])
+    n_runs = int(result.get("n_runs") or 1)
+    engine_ver = str(result.get("engine_version") or "")
+    checks_total = int(result.get("checks_total") or 0)
+    invocation = str(client.get("invocation") or "")
+    pure_mcp = ", pure MCP" if '--tools ""' in invocation else ""
+
+    scope_parts = []
+    if subsystems:
+        scope_parts.append(f"{len(subsystems)}-subsystem task")
+    scope_parts.append(f"N = {n_runs} per setup")
+    if engine_ver:
+        scope_parts.append(f"UE `{engine_ver}`")
+    if pure_mcp:
+        scope_parts.append("pure MCP")
+    if include_no_interval:
+        scope_parts.append("no statistical interval")
+    title = f"**Live {client_name} case study** ({', '.join(scope_parts)}):"
+
+    all_passed = bool(arms_order) and all((arms[arm].get("grade") or {}).get("passed_all") for arm in arms_order)
+    if all_passed and checks_total:
+        grade_text = f"all {len(arms_order)} setups passed {checks_total}/{checks_total} checks"
+    else:
+        grade_text = "; ".join(
+            f"{_live_long_label(result, arm, bold_ours=False)} "
+            f"{int((arms[arm].get('grade') or {}).get('checks_passed') or 0)}/"
+            f"{int((arms[arm].get('grade') or {}).get('checks_total') or checks_total)}"
+            for arm in arms_order
+        )
+
+    anchor = _heading_anchor(_live_long_heading(result))
+    if baseline not in arms:
+        return title, grade_text, anchor
+
+    base_arm = arms[baseline]
+    base_label = _live_long_label(result, baseline, bold_ours=False)
+    base_cost = float((base_arm.get("cost_usd") or {}).get("claude_reported_usd") or 0.0)
+    base_ctx = float((base_arm.get("tokens") or {}).get("task_context_added_tokens") or 0.0)
+    base_wall = float((base_arm.get("timing") or {}).get("wall_seconds") or 0.0)
+
+    def arm_metrics(arm: str, *, with_dollars: bool) -> str:
+        data = arms[arm]
+        ctx_rel = _live_long_rel(result, arm, "task_context_added_tokens_rel", float((data.get("tokens") or {}).get("task_context_added_tokens") or 0.0), base_ctx)
+        cost_val = float((data.get("cost_usd") or {}).get("claude_reported_usd") or 0.0)
+        cost_rel = _live_long_rel(result, arm, "cost_reported_rel", cost_val, base_cost)
+        wall_rel = _live_long_rel(result, arm, "wall_seconds_rel", float((data.get("timing") or {}).get("wall_seconds") or 0.0), base_wall)
+        cost_str = f"{_live_long_pct_change(cost_rel)} cost"
+        if with_dollars and base_cost:
+            cost_str += f" ({pilot_report._usd(base_cost)} -> {pilot_report._usd(cost_val)})"
+        return f"{_live_long_pct_change(ctx_rel)} context added, {cost_str}, {_live_long_pct_change(wall_rel)} wall time"
+
+    non_base = [arm for arm in arms_order if arm != baseline]
+    if not non_base:
+        return title, grade_text, anchor
+
+    primary = "gateway_hook" if "gateway_hook" in non_base else non_base[-1]
+    others = [arm for arm in non_base if arm != primary]
+    primary_label = (
+        f"default `ucli setup` ({_live_long_label(result, primary, bold_ours=False)})"
+        if primary == "gateway_hook"
+        else _live_long_label(result, primary, bold_ours=False)
+    )
+    body = f"{grade_text}; {primary_label} vs {base_label}: {arm_metrics(primary, with_dollars=True)}"
+    if others:
+        other_text = "; ".join(f"{_live_long_label(result, arm, bold_ours=False)}: {arm_metrics(arm, with_dollars=False)}" for arm in others)
+        body += f" ({other_text})"
+    return title, body, anchor
+
+
+def _live_long_summary_point(result: dict[str, Any] | None) -> str:
+    if not _has_live_long(result):
+        return ""
+    assert result is not None
+    title, body, anchor = _live_long_summary_core(result, include_no_interval=True)
+    return f"{title} {body}; see [{_live_long_heading(result)}](#{anchor})."
+
+
+def live_long_section(
+    result: dict[str, Any] | None,
+    *,
+    catalog: dict[str, Any] | None = None,
+    pilot_test: dict[str, Any] | None = None,
+    source: str = "",
+) -> list[str]:
+    """The live Claude Code long-horizon case study subsection under End to end; empty when absent."""
+    if not _has_live_long(result):
+        return []
+    assert result is not None
+    arms_order = _live_long_arms(result)
+    arms = result["arms"]
+    baseline = str(result.get("baseline") or arms_order[0])
+    client = result.get("client") or {}
+    client_name = str(client.get("name") or "Claude Code")
+    client_ver = str(client.get("version") or "")
+    invocation = str(client.get("invocation") or "")
+    cat = result.get("catalog") or {}
+    controls = result.get("controls") or {}
+    subsystems = list(result.get("subsystems") or [])
+    n_runs = int(result.get("n_runs") or 1)
+    checks_total = int(result.get("checks_total") or 0)
+    engine_ver = str(result.get("engine_version") or "unknown")
+    model_id = str(result.get("model") or "")
+    model_label = pilot_report.model_name(result)
+    effort = str(result.get("effort") or "")
+    task_path = str(result.get("task_path") or "").rstrip("/")
+    task_id = str(result.get("task_id") or "")
+    benchmark_name = str(result.get("benchmark") or task_id)
+    floor_tokens = int(result.get("shared_start_floor_tokens") or 0)
+    price_source = str(result.get("price_source") or "")
+
+    cat_clause = ""
+    if cat.get("indexed_toolsets") and cat.get("indexed_tools"):
+        stock_part = (
+            f"{cat['stock_toolsets']} stock toolsets / {cat['stock_tools']:,} tools; "
+            if cat.get("stock_toolsets") and cat.get("stock_tools")
+            else ""
+        )
+        cat_clause = f" ({stock_part}{cat['indexed_toolsets']} toolsets / {cat['indexed_tools']:,} tools indexed)"
+    mode_bits = [f"{model_label}" + (f" (`{model_id}`)" if model_id else "")]
+    if effort:
+        mode_bits.append(f"`--effort {effort}`")
+    if '--tools ""' in invocation:
+        mode_bits.append('pure MCP (`--tools ""`)')
+    controls_clause = ""
+    noop, ref = controls.get("noop") or {}, controls.get("reference") or {}
+    if noop.get("checks_total") and ref.get("checks_total"):
+        controls_clause = (
+            f" validated at {int(noop.get('checks_passed') or 0)}/{int(noop['checks_total'])} (noop) "
+            f"and {int(ref.get('checks_passed') or 0)}/{int(ref['checks_total'])} (reference)"
+        )
+    task_ref = f" (`{task_path}/`)" if task_path else (f" (`{task_id}`)" if task_id else "")
+    sub_clause = f" spanning {len(subsystems)} subsystems and" if subsystems else ""
+
+    lines = [
+        f"### {_live_long_heading(result)}",
+        "",
+        f"The multi-task pilots above drove editors through a command-line lane client and ran the gateway and prompt hook separately. "
+        f"This case study runs live {client_name}" + (f" `{client_ver}`" if client_ver else "")
+        + f" directly against a headless Unreal Engine `{engine_ver}` editor over native MCP{cat_clause}, comparing Unreal's HTTP tool search "
+        f"against the stdio gateway (`ucli mcp`) and the default `ucli setup` stack (`ucli mcp` plus the exec-form `UserPromptSubmit` hook `ucli hook`). "
+        f"Model: {', '.join(mode_bits)}. "
+        f"Task: {benchmark_name}{task_ref},{sub_clause} graded by a {checks_total}-check headless reload script{controls_clause}, "
+        f"with `N = {n_runs}` run per setup." + (f" The result file is `{source}`." if source else ""),
+        "",
+    ]
+
+    def fmt_cell(arm: str, text: str, rel_key: str, arm_val: float, base_val: float) -> str:
+        if arm == baseline or baseline not in arms:
+            return text
+        rel = _live_long_rel(result, arm, rel_key, arm_val, base_val)
+        return f"{text} ({_live_long_pct_change(rel)})"
+
+    def arm_num(arm: str, section: str, key: str) -> float:
+        return float(((arms[arm].get(section) or {}).get(key)) or 0.0)
+
+    def arm_int(arm: str, section: str, key: str) -> int:
+        return int(((arms[arm].get(section) or {}).get(key)) or 0)
+
+    lines += [
+        "| Metric | " + " | ".join(_live_long_label(result, arm) for arm in arms_order) + " |",
+        "|---|" + "---:|" * len(arms_order),
+    ]
+
+    grade_cells = []
+    for arm in arms_order:
+        grade = arms[arm].get("grade") or {}
+        cell = f"{int(grade.get('checks_passed') or 0)}/{int(grade.get('checks_total') or checks_total)}"
+        delta = ((result.get("vs_stock") or {}).get(arm) or {}).get("checks_delta")
+        if arm != baseline and delta:
+            cell += f" ({int(delta):+d})"
+        grade_cells.append(cell)
+    lines.append("| Grade (checks passed) | " + " | ".join(grade_cells) + " |")
+
+    metric_rows = [
+        ("Wall time", "timing", "wall_seconds", "wall_seconds_rel", lambda v: f"{pilot_report._one(v)} s"),
+        ("API turns", "turns", "api_turns", "api_turns_rel", lambda v: f"{int(v):,}"),
+    ]
+    for label_text, sec, key, rel_key, formatter in metric_rows:
+        base_val = arm_num(baseline, sec, key) if baseline in arms else 0.0
+        cells = [fmt_cell(arm, formatter(arm_num(arm, sec, key)), rel_key, arm_num(arm, sec, key), base_val) for arm in arms_order]
+        lines.append(f"| {label_text} | " + " | ".join(cells) + " |")
+
+    base_calls = arm_num(baseline, "tool_calls", "total") if baseline in arms else 0.0
+    call_cells = []
+    for arm in arms_order:
+        total_calls = arm_int(arm, "tool_calls", "total")
+        errs = arm_int(arm, "tool_calls", "errors")
+        if arm == baseline or baseline not in arms:
+            call_cells.append(f"{total_calls:,} ({errs:,})")
+        else:
+            rel = _live_long_rel(result, arm, "tool_calls_rel", float(total_calls), base_calls)
+            call_cells.append(f"{total_calls:,} ({errs:,}; {_live_long_pct_change(rel)})")
+    lines.append("| MCP calls (errors) | " + " | ".join(call_cells) + " |")
+
+    more_rows = [
+        ("Discovery chars", "result_chars", "total_discovery_chars", "total_discovery_chars_rel", lambda v: f"{int(v):,}"),
+        ("Total result chars", "result_chars", "total_result_chars", "total_result_chars_rel", lambda v: f"{int(v):,}"),
+        ("Peak prompt tokens", "tokens", "peak_prompt_tokens", "peak_prompt_tokens_rel", lambda v: f"{int(v):,}"),
+        ("Context added (tokens)", "tokens", "task_context_added_tokens", "task_context_added_tokens_rel", lambda v: f"{int(v):,}"),
+        ("Total processed prompt tokens", "tokens", "prompt_tokens_processed", "prompt_tokens_processed_rel", lambda v: f"{int(v):,}"),
+        ("Output tokens", "tokens", "output_tokens", "output_tokens_rel", lambda v: f"{int(v):,}"),
+        ("Claude reported cost (1h cache)", "cost_usd", "claude_reported_usd", "cost_reported_rel", pilot_report._usd),
+        ("List-price cost (5m cache)", "cost_usd", "list_price_5m_cache_usd", "cost_5m_list_rel", pilot_report._usd),
+    ]
+    for label_text, sec, key, rel_key, formatter in more_rows:
+        base_val = arm_num(baseline, sec, key) if baseline in arms else 0.0
+        cells = [fmt_cell(arm, formatter(arm_num(arm, sec, key)), rel_key, arm_num(arm, sec, key), base_val) for arm in arms_order]
+        lines.append(f"| {label_text} | " + " | ".join(cells) + " |")
+
+    upfront_bits = [
+        f"{_live_long_label(result, arm, bold_ours=False)} +{arm_int(arm, 'tokens', 'setup_upfront_tokens'):,}"
+        for arm in arms_order
+        if arm != baseline and arm_int(arm, "tokens", "setup_upfront_tokens")
+    ]
+    upfront_clause = f" ({'; '.join(upfront_bits)} up-front tokens)" if upfront_bits else ""
+    price_clause = f" List-price cost uses {price_source} (five-minute cache writes, matching the pilot tables above)." if price_source else ""
+    lines += [
+        "",
+        f"Context added is each setup's last prompt minus the run's shared starting floor ({floor_tokens:,} tokens), "
+        f"so setup overhead counts against each arm{upfront_clause}.{price_clause}",
+        "",
+        "**MCP tool calls and live prompt hook.** Breakdown of MCP calls and discovery reply characters by setup:",
+        "",
+        "| Setup | `list_toolsets` | `describe_toolsets` | `describe_tools` | `route` | `find_tools` | `call_tool` (Python / native) | Engine discovery chars | UnrealCLI discovery chars | Discovery share |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for arm in arms_order:
+        tc = arms[arm].get("tool_calls") or {}
+        by = tc.get("by_mcp_tool") or {}
+        rc = arms[arm].get("result_chars") or {}
+        py_calls = int(tc.get("call_tool_python_calls") or 0)
+        native_calls = int(tc.get("call_tool_native_calls") or 0)
+        lines.append(
+            f"| {_live_long_label(result, arm)} | {int(by.get('list_toolsets') or 0)} | {int(by.get('describe_toolsets') or 0)} | "
+            f"{int(by.get('describe_tools') or 0)} | {int(by.get('route') or 0)} | {int(by.get('find_tools') or 0)} | "
+            f"{int(by.get('call_tool') or 0)} ({py_calls} / {native_calls}) | {int(rc.get('engine_discovery_chars') or 0):,} | "
+            f"{int(rc.get('ucli_discovery_chars') or 0):,} | {_pct(rc.get('discovery_share'))} |"
+        )
+
+    hook_notes = []
+    for arm in arms_order:
+        hook = arms[arm].get("hook") or {}
+        if not hook.get("fired"):
+            continue
+        by = (arms[arm].get("tool_calls") or {}).get("by_mcp_tool") or {}
+        elapsed = hook.get("elapsed_ms")
+        elapsed_text = f" in {float(elapsed):.0f} ms" if elapsed is not None else ""
+        route_count = int(by.get("route") or 0)
+        list_count = int(by.get("list_toolsets") or 0)
+        route_note = (
+            f"; with that pack already in the prompt, the agent made {route_count} `route` calls and {list_count} `list_toolsets` calls"
+            if route_count == 0
+            else f"; the agent still made {route_count} `route` call{'' if route_count == 1 else 's'} and {list_count} `list_toolsets` calls"
+        )
+        hook_notes.append(
+            f"Live `UserPromptSubmit` hook (`UCLI_HOOK_LOG`) under {_live_long_label(result, arm, bold_ours=False)}: "
+            f"fired once (exit `{hook.get('exit_code')}`, `{hook.get('outcome')}`){elapsed_text}, injecting "
+            f"{int(hook.get('additional_context_chars') or 0):,} characters of `additionalContext` "
+            f"({int(hook.get('stdout_chars') or 0):,} stdout characters) covering {int(hook.get('tools_injected') or 0)} tools "
+            f"({int(hook.get('new_tools_injected') or 0)} new){route_note}."
+        )
+    cuts = sum(int((arms[arm].get("result_chars") or {}).get("gateway_budget_cuts") or 0) for arm in arms_order)
+    drops = sum(int((arms[arm].get("turns") or {}).get("context_drops") or 0) for arm in arms_order)
+    if hook_notes:
+        lines += ["", " ".join(hook_notes) + f" Gateway result budget cuts: {cuts}; context drops across all setups: {drops}."]
+    else:
+        lines += ["", f"Gateway result budget cuts: {cuts}; context drops across all setups: {drops}."]
+
+    # Explicit, honest limits of this case study.
+    error_bits = [f"{_live_long_label(result, arm, bold_ours=False)} hit {arm_int(arm, 'tool_calls', 'errors')} tool errors" for arm in arms_order]
+    cat_diff = ""
+    if catalog and _engine(catalog) != engine_ver:
+        cat_diff = f", whereas the catalog and pilot runs above used Unreal Engine `{_engine(catalog)}` ({catalog['toolsets']} toolsets / {catalog['tools']:,} tools)"
+    pilot_floor = pilot_report.smallest_first_request([pilot_test]) if _has_arms(pilot_test) else 0
+    pilot_floor_clause = f" vs {pilot_floor:,} tokens in the multi-task pilot" if pilot_floor else ""
+    assets_clause = (
+        f" ({int(cat['assets']):,} assets, {int(cat['level_actors']):,} level actors)"
+        if cat.get("assets") and cat.get("level_actors")
+        else ""
+    )
+    effort_clause = f" at {effort} effort" if effort else ""
+
+    lines += [
+        "",
+        "**Limits of this case study**",
+        "",
+        f"- **Single run per setup (`N = {n_runs}`).** There is no statistical interval. Multi-step agent trajectories are stochastic, "
+        f"and debugging retries contributed to the turn and call-count differences ({'; '.join(error_bits)}). "
+        "Treat this as a concrete live-client case study, not a replacement for the multi-task intervals above.",
+        f"- **Newer engine build and larger catalog.** Measured on Unreal Engine `{engine_ver}`{cat_clause}{cat_diff}. "
+        "Absolute payload sizes are therefore not directly comparable across builds.",
+        f'- **Pure MCP (`--tools ""`) and smaller starting prefix.** {client_name} ran with built-in coding tools disabled so only the MCP server\'s tools were exposed. '
+        f"That leaves a much smaller shared starting prefix ({floor_tokens:,} tokens here{pilot_floor_clause}), which makes relative context and cost reductions larger "
+        "than in a full coding session carrying built-in tools, repo instructions, and other context.",
+        f"- **Single AI-written task, one model, one small project.** `{task_id}` is a single AI-written task on the sandbox project{assets_clause}, "
+        f"run with {model_label}{effort_clause}. It verifies live stdio gateway and exec-form `UserPromptSubmit` hook wiring in {client_name}"
+        + (f" `{client_ver}`" if client_ver else "")
+        + ", not generalization across projects, models, or other MCP clients.",
+    ]
+
+    prov = result.get("provenance") or {}
+    if prov.get("ucli_version"):
+        prov_bits = [f"ucli {prov['ucli_version']}"]
+        if prov.get("lexicon_version") is not None:
+            prov_bits.append(f"vocabulary version {prov['lexicon_version']}" + (f" (sha256 `{prov['lexicon_sha256_16']}`)" if prov.get("lexicon_sha256_16") else ""))
+        if prov.get("git_commit"):
+            prov_bits.append(f"commit `{prov['git_commit']}`")
+        lines += ["", f"Provenance: {', '.join(prov_bits)}."]
+
+    lines.append("")
+    return lines
+
+
 def end_to_end_section(inputs: ReportInputs, figures: dict[str, dict[str, Any]] | None = None) -> list[str]:
     figures = figures or {}
     test_name = pilot_report.task_noun(inputs.pilot_test) if pilot_report.held_out(inputs.pilot_test) else "test tasks"
@@ -570,6 +942,15 @@ def end_to_end_section(inputs: ReportInputs, figures: dict[str, dict[str, Any]] 
     test_path = inputs.source("pilot_test", "evals/results/pilot_test.json")
     lines = ["## End to end", ""]
     if not runs:
+        if _has_live_long(inputs.live_long):
+            lines += [f"No multi-task pilot run has been scored yet (`{test_path}` and the dev runs are missing).", ""]
+            lines += live_long_section(
+                inputs.live_long,
+                catalog=inputs.catalog,
+                pilot_test=inputs.pilot_test,
+                source=inputs.source("live_long", DEFAULT_PILOT_FILES["live_long"]),
+            )
+            return lines
         return lines + [f"No end-to-end run has been scored yet (`{test_path}` and the dev runs are missing).", ""]
     arms: list[str] = []
     for _name, result in runs:
@@ -589,6 +970,12 @@ def end_to_end_section(inputs: ReportInputs, figures: dict[str, dict[str, Any]] 
         inputs.pilot_test,
         figure=_figure(figures, "pilot_long_context"),
         source=inputs.source("pilot_long_test", DEFAULT_PILOT_FILES["pilot_long_test"]),
+    )
+    lines += live_long_section(
+        inputs.live_long,
+        catalog=inputs.catalog,
+        pilot_test=inputs.pilot_test,
+        source=inputs.source("live_long", DEFAULT_PILOT_FILES["live_long"]),
     )
     lines += _dev_pilot(inputs, figures)
     controls, page_chars = _pilot_harness()
@@ -1361,6 +1748,13 @@ def _reproduce_section(inputs: ReportInputs) -> list[str]:
         "# long sessions: the same serve, workflow and stop steps, with a plan of several tasks per agent",
         f"ucli bench pilot sessions --root C:/ucli_pilot --name <run> --tasks evals/tasks/test --size {long_size} --arms {long_arms}",
         "ucli bench pilot score-sessions --root C:/ucli_pilot --name <run> --transcripts <folder> --split test --out evals/results/pilot_long_test.json",
+    ]
+    if _has_live_long(inputs.live_long):
+        assert inputs.live_long is not None
+        live_task = str(inputs.live_long.get("task_path") or "").rstrip("/")
+        if live_task:
+            lines.append(f"# live long-task case study: see {live_task}/README.md")
+    lines += [
         "ucli bench report --out docs/benchmarks.md --readme README.md    # --figures docs/figures embeds figures; --name-held-out-tasks names the test tasks",
         "```",
         "",
@@ -1549,6 +1943,20 @@ def _headline_retrieval_line(inputs: ReportInputs) -> str:
     return f"{lead}{body}."
 
 
+def _headline_live_long_line(inputs: ReportInputs) -> str:
+    """One crisp, clearly N = 1-labeled line for the live Claude Code long-task case study."""
+    if not _has_live_long(inputs.live_long):
+        return ""
+    assert inputs.live_long is not None
+    title, body, anchor = _live_long_summary_core(inputs.live_long, include_no_interval=False)
+    detail_link = f"[details]({PAGE}#{anchor})"
+    if body.endswith(")"):
+        body = f"{body[:-1]}; {detail_link})"
+    else:
+        body = f"{body} ({detail_link})"
+    return f"{title} {body}."
+
+
 def readme_headline_block(inputs: ReportInputs) -> str:
     """The README's top HEADLINE block: a compact scannable table when the held-out pilot exists,
     else the retrieval bullets and an honest note that the pilot has not been run yet."""
@@ -1646,6 +2054,10 @@ def readme_headline_block(inputs: ReportInputs) -> str:
         notes.append(f"Long-session figures are means over {long_each} session{'' if long_each == 1 else 's'} per setup (no interval).")
     lines += ["", "*" + " ".join(notes) + "*"]
 
+    live_line = _headline_live_long_line(inputs)
+    if live_line:
+        lines += ["", live_line]
+
     retrieval = _headline_retrieval_line(inputs)
     link_sentence = f"Every 95% interval, table and limit: {page_link}."
     if retrieval:
@@ -1723,6 +2135,7 @@ DEFAULT_PILOT_FILES = {
     "pilot_dev": "evals/results/pilot_dev.json",
     "pilot_dev_before": "evals/results/pilot_dev_before.json",
     "pilot_long_test": "evals/results/pilot_long_test.json",
+    "live_long": "evals/results/live_long_task_ue59.json",
 }
 DEFAULT_FIRST_SCORING_FILES = {
     "routing_test_first": "evals/results/first/routing_test.json",
@@ -1741,6 +2154,12 @@ def load_inputs(args: argparse.Namespace) -> ReportInputs:
         sources[name] = path or ""
         return _load(path)
 
+    live_long_default = DEFAULT_PILOT_FILES["live_long"]
+    if not hasattr(args, "live_long"):
+        pilot_dir = os.path.dirname(getattr(args, "pilot_test", "") or "")
+        if pilot_dir:
+            live_long_default = os.path.join(pilot_dir, os.path.basename(DEFAULT_PILOT_FILES["live_long"])).replace("\\", "/")
+
     inputs = ReportInputs(
         catalog=read("catalog"),
         routing_test=read("routing_test"),
@@ -1754,6 +2173,7 @@ def load_inputs(args: argparse.Namespace) -> ReportInputs:
         pilot_dev=read("pilot_dev", DEFAULT_PILOT_FILES["pilot_dev"]),
         pilot_dev_before=read("pilot_dev_before", DEFAULT_PILOT_FILES["pilot_dev_before"]),
         pilot_long_test=read("pilot_long_test", DEFAULT_PILOT_FILES["pilot_long_test"]),
+        live_long=read("live_long", live_long_default),
         name_held_out_tasks=bool(getattr(args, "name_held_out_tasks", False)),
     )
     inputs.costs = [data for data in (_load(path) for path in getattr(args, "cost", None) or DEFAULT_COST_FILES) if data]

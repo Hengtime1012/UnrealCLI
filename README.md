@@ -23,6 +23,8 @@ film is at [keoheng.com/projects/unrealcli](https://keoheng.com/projects/unrealc
 
 *Paired change against Unreal tool search. Context added excludes the shared fixed start; "total" is the full last request including it (vs 116,613 tokens). (n.s.) = 95% bootstrap interval includes zero. Long-session figures are means over 2 sessions per setup (no interval).*
 
+**Live Claude Code case study** (7-subsystem task, N = 1 per setup, UE `5.9.0-61469031`, pure MCP): all 3 setups passed 16/16 checks; default `ucli setup` (UnrealCLI gateway + prompt hook) vs Unreal tool search (stock): -66% context added, -60% cost ($1.72 -> $0.69), -33% wall time (UnrealCLI gateway: -64% context added, -57% cost, -30% wall time; [details](docs/benchmarks.md#live-claude-code-long-task-case-study)).
+
 **Offline retrieval** (120 untuned test requests, second scoring): tied BM25 + generic tools on pack hit (63.3% vs 60.0%, paired +3.3 pts, 95% CI -5.8 to +12.5) at 34% of the pack size (54% as first scored). Every 95% interval, table and limit: [benchmarks.md](docs/benchmarks.md).
 <!-- HEADLINE:END -->
 
@@ -270,14 +272,15 @@ this. [docs/related-work.md](docs/related-work.md) places it among other work.
 ## Limits
 
 - **Small end-to-end evidence:** one model, one small project, one run of each task under each
-  setup, agents that reached the editor through a command-line client, and tasks and eval
-  requests written by language-model agents. The single-task headline numbers are from one task
-  per fresh session. In a longer session an agent reads the engine's listing once, so the saving is
-  smaller; the long sessions measure by how much, on too few sessions for an interval, with all
-  of a session's requests in one first message and the route call setup left out. The route
-  call and gateway setups were also told to try `find_tools` before
-  `list_toolsets`, and Unreal's tool search got no instruction; no setup isolates that
-  instruction. The benchmark page lists the rest.
+  setup, multi-task pilot agents that reached the editor through a command-line client, and tasks
+  and eval requests written by language-model agents. The single-task headline numbers are from
+  one task per fresh session. In a longer session an agent reads the engine's listing once, so the
+  saving is smaller; the long sessions measure by how much, on too few sessions for an interval,
+  with all of a session's requests in one first message and the route call setup left out. The
+  live Claude Code 7-subsystem case study is `N = 1` per setup in pure MCP mode (`--tools ""`,
+  no statistical interval); all multi-task intervals come from the CLI harness. The route call and
+  gateway setups were also told to try `find_tools` before `list_toolsets`, and Unreal's tool
+  search got no instruction; no setup isolates that instruction. The benchmark page lists the rest.
 - **Lexical retrieval:** text search, a hand-written vocabulary and graph grounding, no embeddings;
   a request in words neither the catalog nor the vocabulary knows gets a weak pack or none.
   `ucli/learned.py`, a client for an optional locally served router model, is experimental and
@@ -288,12 +291,15 @@ this. [docs/related-work.md](docs/related-work.md) places it among other work.
   `ucli index` built. Inside the editor, printed asset paths, actor names and relationship
   questions are checked live, but ranking uses the cached index until `refresh`.
 - **Partly checked in a real editor:** unit tests run the editor code against stand-ins;
-  [docs/unreal-plugin.md](docs/unreal-plugin.md) lists what ran in a real editor. In the pilot
-  benchmarks, the gateway's code ran inside the lane server and the prompt hook was measured by
-  appending its pack to the request, not inside Claude Code. The stdio gateway (`ucli mcp`,
-  negotiating MCP `2026-07-28`) and the exec-form `UserPromptSubmit` hook (`ucli hook`) have
-  since been smoke-tested live in Claude Code (`2.1.337`) against a headless UE `5.9.0-61469031`
-  editor (smoke-tested, not benchmarked); Codex CLI, Cursor, Gemini CLI, Claude Desktop and
+  [docs/unreal-plugin.md](docs/unreal-plugin.md) lists what ran in a real editor. In the
+  multi-task pilot benchmarks (the source of all statistical intervals), the gateway's code ran
+  inside the lane server and the prompt hook was measured by appending its pack to the request,
+  not inside Claude Code. Live in Claude Code (`2.1.337`) against a headless UE `5.9.0-61469031`
+  editor, both the stdio gateway (`ucli mcp`, negotiating MCP `2026-07-28`) and the default
+  `ucli setup` stack (gateway plus the exec-form `UserPromptSubmit` hook `ucli hook`) have been
+  smoke-tested and measured in an `N = 1` per-setup 7-subsystem case study
+  ([benchmarks.md](docs/benchmarks.md#live-claude-code-long-task-case-study); pure MCP
+  `--tools ""`, no statistical interval). Codex CLI, Cursor, Gemini CLI, Claude Desktop and
   `ucli guard` have not been tested live.
 - **Discovery only:** apart from the gateway's result budget, nothing here shortens long tool
   results. The model tier `ucli route --explain` prints is unvalidated, and nothing acts on it.

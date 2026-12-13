@@ -350,25 +350,33 @@ to a child process; setup followed by uninstall leaving every file and folder by
 as it was, across all five clients, user-level files included; the hook commands setup
 writes, run exactly as written; and the guard's answers and exit status.
 
-Measured: the end-to-end pilot has a gateway setup, in which the gateway's own code (the
-`Gateway` class, called in-process by the pilot's lane server) sits between agents and real
-headless editors, and the agents' prompt carries the gateway's instructions and tool list as
-a client would hold them. How often those agents called `route`, and what the result budget
-did to what came back, is on [the benchmark page](benchmarks.md#end-to-end).
+Measured (CLI harness): the multi-task end-to-end pilot has a gateway setup, in which the
+gateway's own code (the `Gateway` class, called in-process by the pilot's lane server) sits
+between agents and real headless editors, and the agents' prompt carries the gateway's
+instructions and tool list as a client would hold them. All multi-task statistical intervals,
+how often those agents called `route`, and what the result budget did to what came back are
+on [the benchmark page](benchmarks.md#end-to-end).
 
-Smoke-tested live: the `ucli setup`, `ucli index`, `ucli doctor` and `ucli uninstall` cycle
-ran from a wheel install on a UE `5.9.0-61469031` sandbox project. Against a headless
-`5.9.0-61469031` editor, `ucli mcp` was checked over real stdio pipes in both protocol eras
-(`2025-11-25` handshake and `2026-07-28` per-request, including the 20,000-character result
-budget and `more` cursor on `list_toolsets` and forwarded `call_tool`), and both `ucli mcp`
-(negotiating `2026-07-28`) and the exec-form `UserPromptSubmit` hook (`ucli hook`) written by
-`ucli setup` were smoke-tested live in Claude Code `2.1.337`
-(`claude -p --mcp-config .mcp.json`, alongside Epic's `unreal-engine-skills-for-claude-code`
-`SessionStart` hook). The hook injected a pack on an Unreal prompt and stayed silent on
-`"git status"`; the gateway forwarded `call_tool` to the editor and served `route` and
-`find_tools`.
+Smoke-tested and measured live (`N = 1` case study): the `ucli setup`, `ucli index`,
+`ucli doctor` and `ucli uninstall` cycle ran from a wheel install on a UE `5.9.0-61469031`
+sandbox project. Against a headless `5.9.0-61469031` editor, `ucli mcp` was checked over real
+stdio pipes in both protocol eras (`2025-11-25` handshake and `2026-07-28` per-request,
+including the 20,000-character result budget and `more` cursor on `list_toolsets` and
+forwarded `call_tool`), and both `ucli mcp` (negotiating `2026-07-28`) and the exec-form
+`UserPromptSubmit` hook (`ucli hook`) written by `ucli setup` were smoke-tested live in
+Claude Code `2.1.337` (`claude -p --mcp-config .mcp.json`, alongside Epic's
+`unreal-engine-skills-for-claude-code` `SessionStart` hook). The hook injected a pack on an
+Unreal prompt and stayed silent on `"git status"`; the gateway forwarded `call_tool` to the
+editor and served `route` and `find_tools`. Both the stdio gateway alone and the default
+`ucli setup` stack (gateway plus the live `UserPromptSubmit` prompt hook) were then
+benchmarked live in Claude Code `2.1.337` (`claude-opus-5-5`, `--effort high`, pure MCP
+`--tools ""`) against Unreal's HTTP tool search on a 7-subsystem, 16-check UE
+`5.9.0-61469031` task (`evals/tasks/live_long/trial-beacon-stage/`); `N = 1` per setup gives
+no statistical interval, and full numbers and limits are in
+[Live Claude Code long-task case study](benchmarks.md#live-claude-code-long-task-case-study).
 
 Not done: Codex CLI, Cursor, Gemini CLI and Claude Desktop have not been run live (only their
 documentation was checked). Inside Claude Code, `ucli guard` (`PreToolUse`) and interactive
-`.mcp.json` server approval were not tested live. How often a model inside Claude Code or any
-other client calls `route` first because the instructions say so is not benchmarked.
+`.mcp.json` server approval were not tested live. Multi-task live benchmarks (with statistical
+intervals, with Claude Code's built-in coding tools enabled rather than `--tools ""`, or in
+any other MCP client) have not been run.
