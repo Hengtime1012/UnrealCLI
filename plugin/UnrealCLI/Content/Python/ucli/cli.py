@@ -6,6 +6,7 @@
   ucli index --mcp                        ... or from a running editor (tool catalog only)
   ucli route "tint MI_Rock red"           decision + context pack for a request
   ucli graph refs BP_Door --depth 3       ask the project graph directly
+  ucli vectors search "see-through mesh"  match tools by meaning (optional extra; see docs/vector-search.md)
   ucli map                                a static name-only tool map (for CLAUDE.md or a skill)
   ucli trim                               suggest toolsets this project could hide
   ucli hook                               Claude Code UserPromptSubmit hook (reads stdin)
@@ -28,6 +29,7 @@ shows the traceback.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import shutil
@@ -49,7 +51,7 @@ REBUILD = "rebuild it with ucli index --project <Game.uproject> (or --mcp, or --
 # How `ucli --help` groups the commands. A command in none of these (one another module
 # adds) is listed under "More commands".
 START_COMMANDS = ("demo", "setup", "doctor")
-EVERYDAY_COMMANDS = ("index", "route", "graph", "map", "trim", "hook", "call", "py", "sandbox")
+EVERYDAY_COMMANDS = ("index", "route", "graph", "vectors", "map", "trim", "hook", "call", "py", "sandbox")
 MAINTAINER_COMMANDS = ("bench", "cards", "legacy-coverage")
 
 
@@ -298,8 +300,14 @@ def cmd_route(args: argparse.Namespace) -> int:
     from .router import Router
     from .tokens import make_counter
 
-    with _open_graph(args) as graph:
-        router = Router(graph, counter=make_counter(args.tokenizer))
+    with _open_graph(args) as graph, contextlib.ExitStack() as opened:
+        counter = make_counter(args.tokenizer)
+        if args.vectors:
+            from .vectors import open_router
+
+            router: Router = opened.enter_context(open_router(graph, counter))
+        else:
+            router = Router(graph, counter=counter)
         router.schema_mode = "json" if args.json_schemas else "signature"
         request = " ".join(args.request)
         # Asking the router by hand is asking about Unreal. --as-hook shows what the prompt
@@ -323,6 +331,39 @@ def cmd_route(args: argparse.Namespace) -> int:
     elif not args.explain:
         why = result.decision.reasons[-1] if result.decision.reasons else ""
         print(f"(nothing to add: no editor tool is needed, or nothing matched well enough. {why})".replace(". )", ".)"), file=sys.stderr)
+    return 0
+
+
+def cmd_vectors(args: argparse.Namespace) -> int:
+    from . import vectors
+    from .router import Router, RouterConfig
+
+    request = " ".join(args.request)
+    if args.what == "search" and not request:
+        raise SystemExit('ucli vectors search needs some words, for example: ucli vectors search "make the mesh see-through"')
+    if args.what == "build" and request:
+        raise SystemExit("ucli vectors build takes no words: it embeds every tool of the graph")
+    with _open_graph(args) as graph:
+        path = vectors.default_index_path(graph.path)
+        if args.what == "build":
+            _check_writable(path)
+            if not vectors.model_present():
+                print(f"downloading the embedding model (83 MB, once) from {vectors.MODEL_URL}\n  to {vectors.model_dir()}", file=sys.stderr)
+                vectors.download_model()
+            with vectors.VectorIndex.build(graph, vectors.MiniLMEmbedder(), path) as index:
+                print(f"embedded {index.meta['tools']:,} tools with {index.meta['model']} ({index.meta['dimensions']} dimensions) -> {path} ({os.path.getsize(path):,} bytes)")
+            return 0
+        with contextlib.ExitStack() as opened:
+            if args.mode == "bm25":
+                router = Router(graph, config=RouterConfig.lexical_only())
+            else:
+                router = opened.enter_context(vectors.open_router(graph, text_only=True, mode=args.mode))
+            found = router.rank(router.engine.decide(request), limit=args.k)
+    if args.json:
+        print(json.dumps([{"name": tool.name, "score": round(tool.score, 4)} for tool in found], indent=1))
+        return 0
+    for tool in found:
+        print(f"{tool.score:6.3f}  {tool.name}")
     return 0
 
 
@@ -970,6 +1011,24 @@ def build_parser() -> argparse.ArgumentParser:
     route.add_argument("--as-hook", action="store_true", help="route the way the prompt hook does: silent unless something ties the request to Unreal")
     route.add_argument("--json-schemas", action="store_true", help="exact input schemas instead of compact signatures")
     route.add_argument("--tokenizer", default="ratio", choices=["ratio", "structural", "anthropic"], help="how pack tokens are counted (anthropic calls the API)")
+
+    route.add_argument("--vectors", action="store_true", help="blend vector search into the text match (optional extra; run ucli vectors build first)")
+
+    vectors = _command(
+        sub, "vectors", cmd_vectors, "match tools by meaning: build the vector index, search it (optional extra)",
+        "Vector search over the tool catalog, off unless asked for. build embeds every tool of the graph with a small "
+        "local model (all-MiniLM-L6-v2, on the CPU; the first build downloads it, 83 MB) into a sqlite-vec index "
+        "next to the graph. search ranks tools for some words by vectors alone, by BM25 alone, or by both blended. "
+        "ucli route --vectors uses the blend inside the full router. Needs the vectors extra; the index is derived "
+        "from engine text, so keep it out of version control like the graph.",
+        ["ucli vectors build", 'ucli vectors search "make the mesh see-through"', 'ucli vectors search --mode bm25 "make the mesh see-through"', 'ucli route --vectors "make SM_Door see-through"'],
+    )
+    vectors.add_argument("what", choices=["build", "search"], help="what to do")
+    vectors.add_argument("request", nargs="*", help="for search: what to look for, in plain words")
+    vectors.add_argument("--mode", choices=["hybrid", "vector", "bm25"], default="hybrid", help="how to match (default: hybrid)")
+    vectors.add_argument("-k", type=positive_int, default=10, help="tools to list (default: 10)")
+    vectors.add_argument("--json", action="store_true", help="print the tools as JSON")
+    vectors.add_argument("--db", help="the graph to read (default: UCLI_DB, else the project's graph)")
 
     graph = _command(
         sub, "graph", cmd_graph, "ask the project graph: refs, deps, tools, find, stats",

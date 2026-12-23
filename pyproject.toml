@@ -32,6 +32,9 @@ dependencies = []
 [project.optional-dependencies]
 # Exact token counts through the Messages count_tokens endpoint (needs credentials).
 anthropic = ["anthropic"]
+# Vector search (ucli vectors, ucli route --vectors): a vector index inside SQLite, and a
+# small embedding model on the CPU.
+vectors = ["sqlite-vec>=0.1.9", "onnxruntime>=1.24", "tokenizers>=1.0,<2", "numpy>=2"]
 
 [project.urls]
 Homepage = "https://github.com/Hengtime1012/UnrealCLI"

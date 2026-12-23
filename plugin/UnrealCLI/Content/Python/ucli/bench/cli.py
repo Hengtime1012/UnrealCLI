@@ -11,6 +11,12 @@ def _routing(args: argparse.Namespace) -> int:
     return run_routing_command(args)
 
 
+def _vectors(args: argparse.Namespace) -> int:
+    from .vectors import run_vectors_command
+
+    return run_vectors_command(args)
+
+
 def _cost(args: argparse.Namespace) -> int:
     from .costmodel import run_cost_command
 
@@ -94,6 +100,17 @@ def add_bench_parser(sub: argparse._SubParsersAction) -> None:
     routing.add_argument("--learned-url", action="append", default=None, metavar="URL", help="learned router HTTP endpoint (repeatable; supports LABEL=URL or URL; env: UCLI_LEARNED_URL)")
     routing.add_argument("--learned-label", action="append", default=None, metavar="LABEL", help="optional display label paired with --learned-url (repeatable)")
     routing.set_defaults(run=_routing)
+
+    vectors = kinds.add_parser("vectors", help="vector search against BM25 on the labeled requests (needs the vectors extra)")
+    vectors.add_argument("--eval", help="eval set (JSON Lines)")
+    vectors.add_argument("--split", default="dev", choices=["dev", "test", "fresh", "all"])
+    vectors.add_argument("--db", help="a graph with the engine's descriptions; without it the catalog is tool names only, and no engine is needed")
+    vectors.add_argument("--names", default="evals/results/payload_sizes_ue59.json", help="the payload capture the names-only catalog is read from")
+    vectors.add_argument("--out", help="write the results as JSON")
+    vectors.add_argument("--bootstrap", type=int, default=2000)
+    vectors.add_argument("--doc", metavar="PAGE", help="instead of measuring: rewrite the result tables of docs/vector-search.md from --result files")
+    vectors.add_argument("--result", action="append", metavar="FILE", help="a result file for --doc (repeatable, in page order)")
+    vectors.set_defaults(run=_vectors)
 
     cost = kinds.add_parser("cost", help="modeled discovery cost per arm over simulated sessions")
     cost.add_argument("--eval", required=True)
