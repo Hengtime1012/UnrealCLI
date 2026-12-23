@@ -89,7 +89,7 @@ assets to work with here. Packs are not scored.
 | Mean reciprocal rank | 0.295 | 0.351 | +5.5 (+0.9 to +10.3) |
 | All needed tools in the first 10 | 25.0% | 25.8% | +0.8 (-4.2 to +5.8) |
 
-Median milliseconds to rank one request in a warm process: BM25 3.1, Vectors 7.6, BM25 + vectors 9.5. Of a vector ranking, embedding the request takes 2.7 and the index search 1.9. The index holds 1,872 vectors of 384 dimensions in 3.5 MB, next to a graph of 1.7 MB; building it took 2 s and loading the model 239 ms.
+Median milliseconds to rank one request in a warm process: BM25 3.1, Vectors 7.8, BM25 + vectors 9.6. Of a vector ranking, embedding the request takes 2.7 and the index search 2.0. The index holds 1,872 vectors of 384 dimensions in 3.5 MB, next to a graph of 1.7 MB; building it took 2 s and loading the model 214 ms.
 
 ### Fresh: 66 requests, names-only catalog
 
@@ -109,7 +109,7 @@ Median milliseconds to rank one request in a warm process: BM25 3.1, Vectors 7.6
 | Mean reciprocal rank | 0.280 | 0.306 | +2.6 (-3.8 to +8.7) |
 | All needed tools in the first 10 | 27.3% | 24.2% | -3.0 (-7.6 to +0.0) |
 
-Median milliseconds to rank one request in a warm process: BM25 1.8, Vectors 6.8, BM25 + vectors 8.1. Of a vector ranking, embedding the request takes 2.8 and the index search 1.6. The index holds 1,872 vectors of 384 dimensions in 3.5 MB, next to a graph of 1.7 MB; building it took 2 s and loading the model 210 ms.
+Median milliseconds to rank one request in a warm process: BM25 1.7, Vectors 6.7, BM25 + vectors 8.2. Of a vector ranking, embedding the request takes 3.0 and the index search 1.8. The index holds 1,872 vectors of 384 dimensions in 3.5 MB, next to a graph of 1.7 MB; building it took 2 s and loading the model 233 ms.
 
 ### Dev: 120 requests, names-only catalog
 
@@ -129,7 +129,7 @@ Median milliseconds to rank one request in a warm process: BM25 1.8, Vectors 6.8
 | Mean reciprocal rank | 0.368 | 0.341 | -2.7 (-6.8 to +1.1) |
 | All needed tools in the first 10 | 30.8% | 30.8% | +0.0 (-5.8 to +5.0) |
 
-Median milliseconds to rank one request in a warm process: BM25 2.8, Vectors 8.1, BM25 + vectors 9.5. Of a vector ranking, embedding the request takes 2.9 and the index search 2.0. The index holds 1,872 vectors of 384 dimensions in 3.5 MB, next to a graph of 1.7 MB; building it took 2 s and loading the model 235 ms.
+Median milliseconds to rank one request in a warm process: BM25 2.9, Vectors 7.5, BM25 + vectors 8.6. Of a vector ranking, embedding the request takes 2.6 and the index search 1.9. The index holds 1,872 vectors of 384 dimensions in 3.5 MB, next to a graph of 1.7 MB; building it took 2 s and loading the model 235 ms.
 <!-- VECTORS:END -->
 
 Differences are in percentage points (for the mean reciprocal rank, in hundredths), paired by

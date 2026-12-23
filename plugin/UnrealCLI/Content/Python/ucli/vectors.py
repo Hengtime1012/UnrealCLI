@@ -33,6 +33,7 @@ from array import array
 from typing import Any, Iterator, Protocol, Sequence
 
 from .decision import Decision
+from .graph.build import replace_file
 from .graph.store import Graph, Node, readonly_uri
 from .lexicon import Lexicon
 from .paths import cache_dir
@@ -261,7 +262,12 @@ class VectorIndex:
         if target == ":memory:":
             return cls(db)
         db.close()
-        os.replace(target, path)
+        try:
+            replace_file(target, path)
+        except PermissionError as error:  # Windows, while another process has the index open
+            with contextlib.suppress(OSError):
+                os.remove(target)
+            raise VectorsUnavailable(f"could not replace {path}: another program has it open. Close it and run the build again; the old index is unchanged") from error
         return cls.open(path)
 
     @classmethod

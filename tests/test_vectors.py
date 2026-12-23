@@ -211,7 +211,9 @@ class IndexTests(unittest.TestCase):
         return index
 
     def router(self, mode: str = MODE_HYBRID, config: RouterConfig | None = None) -> VectorRouter:
-        return VectorRouter(self.graph, self.build(), self.embedder, config=config, mode=mode)
+        index = VectorIndex.build(self.graph, self.embedder)  # in memory: Windows does not replace a file that is open
+        self.addCleanup(index.close)
+        return VectorRouter(self.graph, index, self.embedder, config=config, mode=mode)
 
     def test_every_tool_is_stored_once_and_found_nearest_to_itself(self):
         index = self.build()
@@ -248,6 +250,14 @@ class IndexTests(unittest.TestCase):
         broken.dimensions = 3  # not what it returns
         with self.assertRaises(sqlite3.Error):
             VectorIndex.build(self.graph, broken, self.path)
+        self.assertEqual(Path(self.path).read_bytes(), before)
+        self.assertFalse(os.path.exists(self.path + ".tmp"))
+
+    def test_an_index_another_program_holds_open_is_left_alone(self):
+        self.build().close()
+        before = Path(self.path).read_bytes()
+        with mock.patch.object(vectors, "replace_file", side_effect=PermissionError("in use")), self.assertRaisesRegex(VectorsUnavailable, "has it open"):
+            VectorIndex.build(self.graph, self.embedder, self.path)
         self.assertEqual(Path(self.path).read_bytes(), before)
         self.assertFalse(os.path.exists(self.path + ".tmp"))
 
