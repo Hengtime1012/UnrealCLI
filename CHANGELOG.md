@@ -17,7 +17,7 @@ anything may change between minor versions.
 - `ucli bench vectors` compares the text matches on the labeled requests, on a catalog of tool
   names that needs no engine, or on a real graph with `--db`. `docs/vector-search.md` has the
   tables: on names alone, vectors did not beat BM25 by themselves, and the blend put the right
-  tool first more often on the test split.
+  tool first more often on the test split without getting it into the first ten more often.
 
 ## [0.3.0] - 2026-12-13
 

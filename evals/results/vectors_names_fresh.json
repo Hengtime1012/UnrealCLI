@@ -31,6 +31,26 @@
    "recall@15": 0.3636,
    "mrr": 0.2463,
    "complete@10": 0.1818
+  },
+  "Router": {
+   "recall@1": 0.1667,
+   "recall@3": 0.3636,
+   "recall@5": 0.4091,
+   "recall@8": 0.4545,
+   "recall@10": 0.5,
+   "recall@15": 0.5606,
+   "mrr": 0.2798,
+   "complete@10": 0.2727
+  },
+  "Router + vectors": {
+   "recall@1": 0.2273,
+   "recall@3": 0.3636,
+   "recall@5": 0.3939,
+   "recall@8": 0.3939,
+   "recall@10": 0.4394,
+   "recall@15": 0.4848,
+   "mrr": 0.3058,
+   "complete@10": 0.2424
   }
  },
  "paired": {
@@ -191,29 +211,108 @@
     "lost": 4,
     "mcnemar_p": 1.0
    }
+  },
+  "Router + vectors - Router": {
+   "recall@1": {
+    "difference": 0.0606,
+    "ci95": [
+     -0.0303,
+     0.1515
+    ],
+    "gained": 6,
+    "lost": 2,
+    "mcnemar_p": 0.2891
+   },
+   "recall@3": {
+    "difference": 0.0,
+    "ci95": [
+     -0.0909,
+     0.0758
+    ],
+    "gained": 4,
+    "lost": 4,
+    "mcnemar_p": 1.0
+   },
+   "recall@5": {
+    "difference": -0.0152,
+    "ci95": [
+     -0.0758,
+     0.0303
+    ],
+    "gained": 1,
+    "lost": 2,
+    "mcnemar_p": 1.0
+   },
+   "recall@8": {
+    "difference": -0.0606,
+    "ci95": [
+     -0.1212,
+     -0.0152
+    ],
+    "gained": 0,
+    "lost": 4,
+    "mcnemar_p": 0.125
+   },
+   "recall@10": {
+    "difference": -0.0606,
+    "ci95": [
+     -0.1515,
+     0.0152
+    ],
+    "gained": 2,
+    "lost": 6,
+    "mcnemar_p": 0.2891
+   },
+   "recall@15": {
+    "difference": -0.0758,
+    "ci95": [
+     -0.1515,
+     -0.0152
+    ],
+    "gained": 0,
+    "lost": 5,
+    "mcnemar_p": 0.0625
+   },
+   "mrr": {
+    "difference": 0.026,
+    "ci95": [
+     -0.0377,
+     0.0874
+    ]
+   },
+   "complete@10": {
+    "difference": -0.0303,
+    "ci95": [
+     -0.0758,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 2,
+    "mcnemar_p": 0.5
+   }
   }
  },
  "latency_ms": {
   "requests": 80,
   "embed_request": {
-   "p50": 2.89,
-   "p95": 4.38
+   "p50": 2.77,
+   "p95": 4.25
   },
   "search_index": {
-   "p50": 1.92,
-   "p95": 1.95
+   "p50": 1.63,
+   "p95": 1.75
   },
   "BM25": {
-   "p50": 2.21,
-   "p95": 4.17
+   "p50": 1.77,
+   "p95": 3.61
   },
   "Vectors": {
-   "p50": 8.0,
-   "p95": 9.73
+   "p50": 6.85,
+   "p95": 8.39
   },
   "BM25 + vectors": {
-   "p50": 9.34,
-   "p95": 13.21
+   "p50": 8.06,
+   "p95": 11.37
   }
  },
  "index": {
@@ -222,11 +321,11 @@
   "vector_index_bytes": 3502080,
   "graph_bytes": 1675264,
   "build_seconds": 1.8,
-  "model_load_ms": 228,
+  "model_load_ms": 210,
   "mean_document_chars": 38
  },
  "meta": {
-  "generated_at": "2026-12-23T16:30:04+00:00",
+  "generated_at": "2026-12-23T16:34:08+00:00",
   "catalog": "names only",
   "engine_version": null,
   "names_file": {
@@ -274,7 +373,7 @@
    },
    "measurement_sha256_16": {
     "vectors.py": "86d72fb041445c50",
-    "bench/vectors.py": "c3cfec87bb9835c3",
+    "bench/vectors.py": "65972c9f4367ec1e",
     "bench/evalset.py": "df303d1320fdf382",
     "graph/build.py": "0b1359643c37eb41",
     "graph/query.py": "2c944cc68c2117b8"

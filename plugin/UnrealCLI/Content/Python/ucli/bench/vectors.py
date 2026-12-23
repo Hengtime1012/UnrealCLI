@@ -9,8 +9,8 @@ published, so without ``--db`` the catalog is *names only*: the 1,872 tool names
 published payload capture and nothing else, no descriptions, parameters or classes. That
 run needs no engine and anyone can repeat it, but it is a different and poorer catalog:
 its numbers belong next to each other, not next to those of ``ucli bench routing``. The
-router's graph grounding has nothing to work with there, so only the text matches are
-compared and only rankings are scored.
+full router is ranked there too, but without its graph grounding, which has nothing to work
+with, and packs are not scored.
 
 **Paired.** Every arm ranks the same requests. Differences come with a percentile bootstrap
 interval over requests and, for hits, an exact McNemar test.
@@ -129,19 +129,20 @@ def evaluate(graph: Graph, items: list[EvalItem], index: VectorIndex, embedder: 
             invalid += 1
             continue
         scored.append(item)
+    if not scored:
+        raise SystemExit("no request can be scored: none of the labels names a tool of this catalog")
     shared = _Remembered(embedder)
     text_only = RouterConfig.lexical_only
     arms: dict[str, Router] = {
         BM25: Router(graph, scorer.lexicon, text_only()),
         VECTOR: VectorRouter(graph, index, shared, scorer.lexicon, text_only(), mode=MODE_VECTOR),
         HYBRID: VectorRouter(graph, index, shared, scorer.lexicon, text_only(), mode=MODE_HYBRID),
+        ROUTER: Router(graph, scorer.lexicon),
+        ROUTER_VECTORS: VectorRouter(graph, index, shared, scorer.lexicon, mode=MODE_HYBRID),
     }
-    if packs:
-        arms[ROUTER] = Router(graph, scorer.lexicon)
-        arms[ROUTER_VECTORS] = VectorRouter(graph, index, shared, scorer.lexicon, mode=MODE_HYBRID)
     rows = {name: [_rank_scores(router, scorer, item) for item in scored] for name, router in arms.items()}
     results: dict[str, Any] = {"scored": len(scored), "invalid_labels": invalid}
-    comparisons = [(VECTOR, BM25), (HYBRID, BM25)]
+    comparisons = [(VECTOR, BM25), (HYBRID, BM25), (ROUTER_VECTORS, ROUTER)]
     if packs:
         generic = {str(node.data.get("clone_of") or node.key) for node in scorer.generic_tools()}
         sizes: dict[str, list[int]] = {}
@@ -157,12 +158,12 @@ def evaluate(graph: Graph, items: list[EvalItem], index: VectorIndex, embedder: 
             if name in (BM25, VECTOR, HYBRID):
                 rows[name + GENERIC] = [{key: value for key, value in row.items() if key.startswith("pack_")} for row in with_generic]
         results["pack_chars_mean"] = {name: round(_mean([size for size in values if size])) for name, values in sizes.items()}
-        comparisons += [(ROUTER_VECTORS, ROUTER), (VECTOR + GENERIC, BM25 + GENERIC), (HYBRID + GENERIC, BM25 + GENERIC), (ROUTER_VECTORS, HYBRID + GENERIC)]
-    results["arms"] = {name: {key: round(_mean([row[key] for row in table]), 4) for key in table[0]} for name, table in rows.items()} if scored else {}
+        comparisons += [(VECTOR + GENERIC, BM25 + GENERIC), (HYBRID + GENERIC, BM25 + GENERIC), (ROUTER_VECTORS, HYBRID + GENERIC)]
+    results["arms"] = {name: {key: round(_mean([row[key] for row in table]), 4) for key in table[0]} for name, table in rows.items()}
     results["paired"] = {
         f"{first} - {second}": {key: paired([row[key] for row in rows[first]], [row[key] for row in rows[second]], samples) for key in rows[first][0] if key in rows[second][0]}
         for first, second in comparisons
-    } if scored else {}
+    }
     return results
 
 
@@ -294,10 +295,12 @@ def render_result(results: dict[str, Any]) -> str:
     where = "names-only catalog" if names_only else f"engine catalog, `{meta['engine_version']}`"
     lines = [f"### {meta['split'].capitalize()}: {results['scored']} requests, {where}", ""]
     metrics = [("recall@1", "Right tool first"), ("recall@5", "Right tool in the first 5"), ("recall@10", "Right tool in the first 10"), ("mrr", "Mean reciprocal rank"), ("complete@10", "All needed tools in the first 10")]
-    lines += _table(results, metrics, [BM25, VECTOR, HYBRID, ROUTER, ROUTER_VECTORS], [(VECTOR, BM25), (HYBRID, BM25), (ROUTER_VECTORS, ROUTER)])
+    lines += _table(results, metrics, [BM25, VECTOR, HYBRID], [(VECTOR, BM25), (HYBRID, BM25)])
+    lines += [""] + _table(results, metrics, [ROUTER, ROUTER_VECTORS], [(ROUTER_VECTORS, ROUTER)])
     if not names_only:
         packs = [("pack_hit", "Pack hit"), ("pack_complete", "Pack complete")]
-        lines += [""] + _table(results, packs, [BM25 + GENERIC, VECTOR + GENERIC, HYBRID + GENERIC, ROUTER, ROUTER_VECTORS], [(HYBRID + GENERIC, BM25 + GENERIC), (ROUTER_VECTORS, ROUTER)])
+        lines += [""] + _table(results, packs, [BM25 + GENERIC, VECTOR + GENERIC, HYBRID + GENERIC], [(VECTOR + GENERIC, BM25 + GENERIC), (HYBRID + GENERIC, BM25 + GENERIC)])
+        lines += [""] + _table(results, packs, [ROUTER, ROUTER_VECTORS], [(ROUTER_VECTORS, ROUTER)])
         lines += ["", "Mean pack characters: " + ", ".join(f"{name} {size:,}" for name, size in results["pack_chars_mean"].items()) + "."]
     timing = ", ".join(f"{name} {latency[name]['p50']:.1f}" for name in (BM25, VECTOR, HYBRID))
     lines += [
