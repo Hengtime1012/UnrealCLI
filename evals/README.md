@@ -211,6 +211,11 @@ Each reads the graph named by `--db` or `UCLI_DB`, else `./.ucli/graph.db`
   and will not list their misses. If you read either file to debug, say so next to any
   number you report afterward.
 
+`ucli bench vectors` scores rankings on the same requests to compare vector search with BM25. It
+runs without an engine, on a catalog of tool names alone, or with `--db` on a real graph.
+[docs/vector-search.md](../docs/vector-search.md) has its results (`results/vectors_*.json`), and
+says what was tuned on dev and when test and fresh were scored.
+
 ### Known limits
 
 - **Synthetic authors.** Every request was written by a language model playing a

@@ -338,11 +338,6 @@ def cmd_vectors(args: argparse.Namespace) -> int:
     from . import vectors
     from .router import Router, RouterConfig
 
-    request = " ".join(args.request)
-    if args.what == "search" and not request:
-        raise SystemExit('ucli vectors search needs some words, for example: ucli vectors search "make the mesh see-through"')
-    if args.what == "build" and request:
-        raise SystemExit("ucli vectors build takes no words: it embeds every tool of the graph")
     with _open_graph(args) as graph:
         path = vectors.default_index_path(graph.path)
         if args.what == "build":
@@ -358,7 +353,7 @@ def cmd_vectors(args: argparse.Namespace) -> int:
                 router = Router(graph, config=RouterConfig.lexical_only())
             else:
                 router = opened.enter_context(vectors.open_router(graph, text_only=True, mode=args.mode))
-            found = router.rank(router.engine.decide(request), limit=args.k)
+            found = router.rank(router.engine.decide(" ".join(args.request)), limit=args.k)
     if args.json:
         print(json.dumps([{"name": tool.name, "score": round(tool.score, 4)} for tool in found], indent=1))
         return 0
@@ -1023,12 +1018,15 @@ def build_parser() -> argparse.ArgumentParser:
         "from engine text, so keep it out of version control like the graph.",
         ["ucli vectors build", 'ucli vectors search "make the mesh see-through"', 'ucli vectors search --mode bm25 "make the mesh see-through"', 'ucli route --vectors "make SM_Door see-through"'],
     )
-    vectors.add_argument("what", choices=["build", "search"], help="what to do")
-    vectors.add_argument("request", nargs="*", help="for search: what to look for, in plain words")
-    vectors.add_argument("--mode", choices=["hybrid", "vector", "bm25"], default="hybrid", help="how to match (default: hybrid)")
-    vectors.add_argument("-k", type=positive_int, default=10, help="tools to list (default: 10)")
-    vectors.add_argument("--json", action="store_true", help="print the tools as JSON")
-    vectors.add_argument("--db", help="the graph to read (default: UCLI_DB, else the project's graph)")
+    kinds = vectors.add_subparsers(dest="what", metavar="build|search", required=True)
+    build = kinds.add_parser("build", help="embed every tool of the graph (downloads the model the first time)")
+    search = kinds.add_parser("search", help="rank the tools for some words")
+    search.add_argument("request", nargs="+", help="what to look for, in plain words")
+    search.add_argument("--mode", choices=["hybrid", "vector", "bm25"], default="hybrid", help="how to match (default: hybrid)")
+    search.add_argument("-k", type=positive_int, default=10, help="tools to list (default: 10)")
+    search.add_argument("--json", action="store_true", help="print the tools as JSON")
+    for parser_ in (build, search):
+        parser_.add_argument("--db", help="the graph to read (default: UCLI_DB, else the project's graph)")
 
     graph = _command(
         sub, "graph", cmd_graph, "ask the project graph: refs, deps, tools, find, stats",

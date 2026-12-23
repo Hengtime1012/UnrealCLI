@@ -130,6 +130,10 @@ in the editor would: do not index a project you do not trust.
 
 **Optional network use, only when you ask for it.**
 
+- `ucli vectors build` downloads an embedding model once, from Chroma's public storage, and
+  unpacks nothing unless the file matches the SHA-256 in `ucli/vectors.py`. The model then runs
+  on this machine; no request or tool text is sent anywhere. The index it writes
+  (`graph.vectors.db`) is derived from engine text: do not share it.
 - `--tokenizer anthropic` sends the text being measured to Anthropic's `count_tokens`
   endpoint with your own API credentials (needs the `anthropic` extra).
 - `ucli bench routing --learned-url URL` (or `UCLI_LEARNED_URL`) sends each evaluation

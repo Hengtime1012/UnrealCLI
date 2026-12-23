@@ -12,6 +12,7 @@ picks a short list of candidate editor tools for each request and hands the mode
   - `graph/` SQLite knowledge graph: `store.py`, `build.py`, `query.py`
   - `router.py` ranking and task kits; `pack.py` and `signature.py` the context pack
   - `answers.py` lookups answered from the graph
+  - `vectors.py` optional vector search (`ucli vectors`, `ucli route --vectors`; needs the `vectors` extra); `docs/vector-search.md`
   - `hook.py` Claude Code prompt hook; `guard.py` the `call_tool` guard
   - `gateway.py` the MCP gateway (`ucli mcp`); `mcp/stdio.py` its stdio server; `mcp/client.py` the MCP client
   - `setup.py` `ucli setup` and `uninstall`; `doctor.py` `ucli doctor`; `demo.py` `ucli demo`
@@ -36,6 +37,7 @@ ucli index --project <Game.uproject> --db .ucli/graph.db   # build the graph (he
 ucli doctor --project <Game.uproject>                # check the plugin, engine, graph, hook and editor; changes nothing
 ucli route --explain "set the roughness on MI_Rock to 0.4"   # see a decision and its pack
 ucli bench routing --eval evals/routing/dev.jsonl    # retrieval quality with baselines and ablations
+ucli bench vectors --eval evals/routing/dev.jsonl    # vector search against BM25; no engine needed (names-only catalog)
 ucli bench pilot validate --root <pilot root> --tasks evals/tasks/dev   # prove each end-to-end task's check
 ucli bench pilot sessions --root <pilot root> --name <run> --tasks evals/tasks/dev --size 3   # plan long sessions: several tasks per agent, one after another
 ucli bench report --out docs/benchmarks.md --readme README.md --figures docs/figures --name-held-out-tasks   # regenerate the page, the README's numbers and the figures from evals/results
@@ -46,6 +48,7 @@ Without an install, run `python -m ucli` with `PYTHONPATH=plugin/UnrealCLI/Conte
 ## Rules
 
 - `ucli/` must run on Python 3.11 with no third-party imports and no `import unreal`.
+  `vectors.py` is the exception: it imports the `vectors` extra inside the functions that need it.
 - Never commit engine text: snapshots, `*.db`, catalog cards, tool descriptions, template
   assets. Fixtures are invented; the eval and docs name tools by identifier only.
 - Do not open `evals/routing/test.jsonl` or `fresh.jsonl`, and do not print their requests.

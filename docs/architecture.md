@@ -340,5 +340,7 @@ records.
 - Not a learned router. Routing is rules, text search and the graph. `ucli/learned.py` is an
   experimental client for an optional locally served router model, reached only through
   `ucli bench routing --learned-url`; it is unmeasured and no result from it is published.
+- Not a vector database with a router on top. Embeddings are an optional second text match
+  ([vector-search.md](vector-search.md)); the default path uses none.
 - Not a second way to drive the editor. `ucli call` and `ucli py` forward one call to the
   engine's own tools; every change goes through Epic's toolsets.

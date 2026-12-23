@@ -146,11 +146,17 @@ class WithoutTheExtraTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(out)[0]["name"], "demo.PaintTools.SetFinish")
 
+    def test_the_words_may_follow_the_options(self):
+        # Python 3.11's argparse gives up on optional words after an option, so they are required.
+        code, out, _err = self.run_cli("vectors", "search", "--mode", "bm25", "-k", "1", "--db", self.db, "set", "the", "gloss", "finish")
+        self.assertEqual(code, 0)
+        self.assertIn("demo.PaintTools.SetFinish", out)
+
     def test_the_command_checks_its_words(self):
-        for argv in (("search",), ("build", "stray")):
-            code, _out, err = self.run_cli("vectors", argv[0], "--db", self.db, *argv[1:])
-            self.assertEqual(code, 1)
-            self.assertIn("ucli vectors", err)
+        for argv in (("search",), ("build", "stray"), ()):
+            code, _out, err = self.run_cli("vectors", *argv)
+            self.assertEqual(code, 2)
+            self.assertIn("ucli", err)
 
 
 class DownloadTests(unittest.TestCase):

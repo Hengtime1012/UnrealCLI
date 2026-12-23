@@ -112,7 +112,7 @@ works through scripts, so whether a pack helps on that path is not known.
   to 85% per request on a 114-tool setup.
 
 The UnrealCLI gateway (`ucli mcp`) has the same shape for one server: `route` and `find_tools`
-next to the editor's four meta-tools, forwarded unchanged. It has no semantic search and
+next to the editor's four meta-tools, forwarded unchanged. It has no semantic search (vector search is a command-line extra) and
 serves one editor; what it adds is the project index.
 
 ## Other Unreal MCP servers
@@ -191,7 +191,7 @@ from the API's own token counts.
 
 ## Where this project is weaker, or redundant
 
-- **Retrieval.** Lexical, with no embeddings. The benchmark page compares the router with the
+- **Retrieval.** Lexical by default, with optional [vector search](vector-search.md). The benchmark page compares the router with the
   strongest simple baseline on requests it was not tuned on; read that comparison before
   assuming the router adds retrieval quality.
 - **Against provider tool search.** Not measured: neither Anthropic's tool search tool nor

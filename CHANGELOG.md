@@ -8,6 +8,17 @@ anything may change between minor versions.
 
 ## [Unreleased]
 
+### Added
+
+- Optional vector search over the tool catalog, in the `vectors` extra: `ucli vectors build`
+  embeds every tool with a small local model into a sqlite-vec index next to the graph, `ucli
+  vectors search` ranks tools by vectors, by BM25 or by both blended, and `ucli route --vectors`
+  uses the blend inside the full router. Off by default; the core still has no dependencies.
+- `ucli bench vectors` compares the text matches on the labeled requests, on a catalog of tool
+  names that needs no engine, or on a real graph with `--db`. `docs/vector-search.md` has the
+  tables: on names alone, vectors did not beat BM25 by themselves, and the blend put the right
+  tool first more often on the test split.
+
 ## [0.3.0] - 2026-12-13
 
 The project changes direction. Unreal Engine 5.9 ships its own MCP server and toolsets, so

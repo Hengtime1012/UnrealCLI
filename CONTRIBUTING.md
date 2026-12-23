@@ -18,7 +18,10 @@ python -m unittest discover -s tests -t .
 
 That is the whole test suite; it needs no Unreal Engine install. Python 3.11 is the
 version inside Unreal Engine 5.9, so code has to run there as well as on a current
-Python. Use only the standard library in `ucli/`.
+Python. Use only the standard library in `ucli/`; `vectors.py` imports its optional packages
+inside the functions that need them. The tests of the vector index skip themselves without
+them: `pip install -e ".[vectors]"` runs those too, and `ucli vectors build` fetches the model
+that two of them need.
 
 To use the `ucli` command from a checkout, `pip install -e .` once, or run
 `python -m ucli` with `PYTHONPATH=plugin/UnrealCLI/Content/Python`. `ucli demo` runs the
@@ -34,6 +37,8 @@ Every push to `main` (and manual `workflow_dispatch`) runs `.github/workflows/ci
 
 - the unit tests and doctests on Ubuntu and Windows, with Python 3.11, 3.12, 3.13 and 3.14;
 - `ruff check .`, with the settings in `pyproject.toml`;
+- the vector search tests with the `vectors` extra installed, and an index built and searched
+  with the real model on the invented catalog;
 - a wheel build, then, from the installed copy: `ucli --version`, a smoke test without an
   engine that builds a graph from the invented catalog and routes one request through it,
   `ucli demo`, a `ucli setup --dry-run` that must write nothing, then a real setup, `ucli
@@ -63,6 +68,7 @@ numbers, run it with `UCLI_STRICT_RESULTS=1`, which turns that skip into a failu
 | `UCLI_HOOK_LOG` | `ucli hook` | A file to append one line per prompt to: what the hook sent or why it stayed silent, never the prompt. |
 | `UCLI_GUARD` | `ucli guard` | `off` turns the `call_tool` guard off. |
 | `UCLI_CACHE_DIR` | a regular install | Where the plugin files are put back together. Default: `%LOCALAPPDATA%\UnrealCLI`, `~/Library/Caches/UnrealCLI` or `$XDG_CACHE_HOME/unrealcli`. |
+| `UCLI_VECTOR_MODEL` | `ucli vectors`, `ucli route --vectors`, `ucli bench vectors` | A folder that holds the embedding model (`model.onnx` and `tokenizer.json`). Default: `models/all-MiniLM-L6-v2` in the cache folder, where `ucli vectors build` puts it. |
 | `UCLI_DEBUG` | every command | `1` shows full tracebacks instead of one-line errors. |
 | `UCLI_PILOT_ROOT` | `ucli bench pilot` | The pilot's working folder when `--root` is not given. Default: `ucli_pilot` in the temp folder. A short path with no space; keep it outside the checkout, since it holds engine text. |
 | `UCLI_LEARNED_URL` | `ucli bench routing` | Experimental: learned-router endpoints to score when `--learned-url` is not given, comma-separated, each `URL` or `LABEL=URL`. |
@@ -82,6 +88,7 @@ plugin/UnrealCLI/                   the Unreal Engine 5.9 plugin (content only)
     gateway.py, mcp/                the MCP gateway (stdio server in mcp/stdio.py) and MCP client
     setup.py, doctor.py, demo.py    ucli setup and uninstall, ucli doctor, ucli demo
     cli.py, extras_cli.py           the ucli command
+    vectors.py                      optional vector search: embedder, sqlite-vec index, blend, VectorRouter
     learned.py                      experimental, unmeasured client for a locally served router model
     ue/                             finding the engine, headless runs, the sandbox project
     bench/                          routing eval, cost model, pilot, report and figures

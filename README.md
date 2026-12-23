@@ -159,6 +159,10 @@ UnrealCLI does a first round of that discovery beforehand, with no model call, i
 | **Gateway** (any MCP client) | `ucli mcp`, a stdio MCP server: `route`, `find_tools`, `where_used` and `depends_on` from the project index, next to the editor's four tool-search tools, forwarded unchanged. | [clients.md](docs/clients.md) |
 | **By hand** | `ucli route "<request>"` and `ucli graph refs <asset>` in a terminal; `ucli call` and `ucli py` run one editor tool or a Python snippet in a running editor. | `ucli <command> --help` |
 
+**Matching by meaning** is an optional extra: `ucli vectors build` embeds the tools with a small
+local model into a sqlite-vec index, and `ucli route --vectors` blends that with the text search.
+[docs/vector-search.md](docs/vector-search.md) says how it works and how it compares with BM25.
+
 ## What the measurements say
 
 Every number below comes from [`evals/results`](evals/results) through `ucli bench report`.
@@ -256,7 +260,7 @@ UnrealCLI adds no editor operations. It works with these parts of the 5.9 Previe
 |---|---|
 | [Unreal MCP](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor) (Experimental): tool search with four meta-tools, on by default; a Toolset Registry that controls which toolsets agents may use | Leaves both as they are and registers one more toolset, `unrealcli.Router`. The meta-tools stay the way out when a pack does not fit. `ucli trim` lists toolsets a project could hide. |
 | [A Python scripting toolset](https://dev.epicgames.com/documentation/unreal-engine/using-python-with-ai-agents-in-unreal-engine): `execute_python`, with `search_symbols`, `get_symbol` and `grep_stubs` to look up the Python API; a script can `await call_tool(...)` | When a pack offers several steps, one line says they can run in one `execute_python` call. The pilot runs the Python path as a setup of its own. |
-| [Semantic Search](https://dev.epicgames.com/documentation/unreal-engine/semantic-search-in-unreal-engine) (Experimental), AI search over assets; a Knowledge Base agents can query ([release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes)) | Not used and not compared. UnrealCLI matches the words of a request against its own index, with no embeddings. |
+| [Semantic Search](https://dev.epicgames.com/documentation/unreal-engine/semantic-search-in-unreal-engine) (Experimental), AI search over assets; a Knowledge Base agents can query ([release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes)) | Not used and not compared. UnrealCLI matches the words of a request against its own index, with no embeddings unless you turn on [vector search](docs/vector-search.md), which covers tools and not assets. |
 | The [Unreal Assistant panel](https://dev.epicgames.com/documentation/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine), which runs Claude Code, Codex, Cursor, OpenCode or a custom agent; [Epic's Claude Code plugin](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin), three skills and a session-start hook | Not checked in the panel. The prompt hook was smoke-tested alongside Epic's plugin's session-start hook in Claude Code; the two were not benchmarked together. |
 | Project instructions sent to MCP clients, and Markdown agent skills | `ucli setup` adds a short instruction that says to call `route` first; the plugin ships a skill that says the same. |
 | `AssetToolset.GetReferencers` and `GetDependencies`, one hop per call | `where_used` and `depends_on` follow several hops in one call. |
@@ -281,8 +285,10 @@ this. [docs/related-work.md](docs/related-work.md) places it among other work.
   no statistical interval); all multi-task intervals come from the CLI harness. The route call and
   gateway setups were also told to try `find_tools` before `list_toolsets`, and Unreal's tool
   search got no instruction; no setup isolates that instruction. The benchmark page lists the rest.
-- **Lexical retrieval:** text search, a hand-written vocabulary and graph grounding, no embeddings;
+- **Lexical retrieval:** text search, a hand-written vocabulary and graph grounding;
   a request in words neither the catalog nor the vocabulary knows gets a weak pack or none.
+  [Vector search](docs/vector-search.md) is an optional extra, off by default; it has been
+  measured on tool names only, and not with agents.
   `ucli/learned.py`, a client for an optional locally served router model, is experimental and
   unmeasured; only `ucli bench routing --learned-url` reaches it.
 - **English only:** a request mostly in another script, or one that reads as Spanish, French,
@@ -315,14 +321,14 @@ plugin/UnrealCLI/                   UE 5.9 plugin, content only: nothing to comp
   Skills/                           the agent skill
 tests/                              unit tests on an invented catalog; no engine needed
 evals/                              routing eval set, end-to-end tasks, result files, legacy tables
-docs/                               architecture, benchmarks, guides, related work
+docs/                               architecture, benchmarks, vector search, guides, related work
 media/                              scripts that draw the film, the cards and the write-up from result files
 ```
 
 The project began as a C++ bridge for UE 5.7; that code is at the git tag `v0.2.0`, and
 [docs/legacy-coverage.md](docs/legacy-coverage.md) compares its commands with the engine's own
 tools. More: [architecture](docs/architecture.md), [benchmarks](docs/benchmarks.md),
-[evals](evals/README.md), [related work](docs/related-work.md), [development notes](CONTRIBUTING.md),
+[vector search](docs/vector-search.md), [evals](evals/README.md), [related work](docs/related-work.md), [development notes](CONTRIBUTING.md),
 [security](SECURITY.md).
 
 ## License

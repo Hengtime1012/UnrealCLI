@@ -1,0 +1,285 @@
+{
+ "scored": 66,
+ "invalid_labels": 0,
+ "arms": {
+  "BM25": {
+   "recall@1": 0.1515,
+   "recall@3": 0.2121,
+   "recall@5": 0.2576,
+   "recall@8": 0.3182,
+   "recall@10": 0.3333,
+   "recall@15": 0.4091,
+   "mrr": 0.2127,
+   "complete@10": 0.1667
+  },
+  "Vectors": {
+   "recall@1": 0.1364,
+   "recall@3": 0.197,
+   "recall@5": 0.2576,
+   "recall@8": 0.2727,
+   "recall@10": 0.2879,
+   "recall@15": 0.3182,
+   "mrr": 0.1856,
+   "complete@10": 0.1364
+  },
+  "BM25 + vectors": {
+   "recall@1": 0.1818,
+   "recall@3": 0.2879,
+   "recall@5": 0.3182,
+   "recall@8": 0.3182,
+   "recall@10": 0.3485,
+   "recall@15": 0.3636,
+   "mrr": 0.2463,
+   "complete@10": 0.1818
+  }
+ },
+ "paired": {
+  "Vectors - BM25": {
+   "recall@1": {
+    "difference": -0.0152,
+    "ci95": [
+     -0.0909,
+     0.0606
+    ],
+    "gained": 3,
+    "lost": 4,
+    "mcnemar_p": 1.0
+   },
+   "recall@3": {
+    "difference": -0.0152,
+    "ci95": [
+     -0.1061,
+     0.0758
+    ],
+    "gained": 5,
+    "lost": 6,
+    "mcnemar_p": 1.0
+   },
+   "recall@5": {
+    "difference": 0.0,
+    "ci95": [
+     -0.1061,
+     0.0909
+    ],
+    "gained": 6,
+    "lost": 6,
+    "mcnemar_p": 1.0
+   },
+   "recall@8": {
+    "difference": -0.0455,
+    "ci95": [
+     -0.1515,
+     0.0606
+    ],
+    "gained": 6,
+    "lost": 9,
+    "mcnemar_p": 0.6072
+   },
+   "recall@10": {
+    "difference": -0.0455,
+    "ci95": [
+     -0.1515,
+     0.0606
+    ],
+    "gained": 6,
+    "lost": 9,
+    "mcnemar_p": 0.6072
+   },
+   "recall@15": {
+    "difference": -0.0909,
+    "ci95": [
+     -0.197,
+     0.0
+    ],
+    "gained": 3,
+    "lost": 9,
+    "mcnemar_p": 0.146
+   },
+   "mrr": {
+    "difference": -0.0271,
+    "ci95": [
+     -0.0974,
+     0.0453
+    ]
+   },
+   "complete@10": {
+    "difference": -0.0303,
+    "ci95": [
+     -0.1212,
+     0.0606
+    ],
+    "gained": 4,
+    "lost": 6,
+    "mcnemar_p": 0.7539
+   }
+  },
+  "BM25 + vectors - BM25": {
+   "recall@1": {
+    "difference": 0.0303,
+    "ci95": [
+     -0.0606,
+     0.1212
+    ],
+    "gained": 5,
+    "lost": 3,
+    "mcnemar_p": 0.7266
+   },
+   "recall@3": {
+    "difference": 0.0758,
+    "ci95": [
+     -0.0152,
+     0.1667
+    ],
+    "gained": 8,
+    "lost": 3,
+    "mcnemar_p": 0.2266
+   },
+   "recall@5": {
+    "difference": 0.0606,
+    "ci95": [
+     -0.0303,
+     0.1515
+    ],
+    "gained": 7,
+    "lost": 3,
+    "mcnemar_p": 0.3438
+   },
+   "recall@8": {
+    "difference": 0.0,
+    "ci95": [
+     -0.1061,
+     0.0909
+    ],
+    "gained": 6,
+    "lost": 6,
+    "mcnemar_p": 1.0
+   },
+   "recall@10": {
+    "difference": 0.0152,
+    "ci95": [
+     -0.0758,
+     0.1061
+    ],
+    "gained": 6,
+    "lost": 5,
+    "mcnemar_p": 1.0
+   },
+   "recall@15": {
+    "difference": -0.0455,
+    "ci95": [
+     -0.1212,
+     0.0303
+    ],
+    "gained": 2,
+    "lost": 5,
+    "mcnemar_p": 0.4531
+   },
+   "mrr": {
+    "difference": 0.0337,
+    "ci95": [
+     -0.0437,
+     0.1069
+    ]
+   },
+   "complete@10": {
+    "difference": 0.0152,
+    "ci95": [
+     -0.0758,
+     0.0909
+    ],
+    "gained": 5,
+    "lost": 4,
+    "mcnemar_p": 1.0
+   }
+  }
+ },
+ "latency_ms": {
+  "requests": 80,
+  "embed_request": {
+   "p50": 2.89,
+   "p95": 4.38
+  },
+  "search_index": {
+   "p50": 1.92,
+   "p95": 1.95
+  },
+  "BM25": {
+   "p50": 2.21,
+   "p95": 4.17
+  },
+  "Vectors": {
+   "p50": 8.0,
+   "p95": 9.73
+  },
+  "BM25 + vectors": {
+   "p50": 9.34,
+   "p95": 13.21
+  }
+ },
+ "index": {
+  "tools": 1872,
+  "dimensions": 384,
+  "vector_index_bytes": 3502080,
+  "graph_bytes": 1675264,
+  "build_seconds": 1.8,
+  "model_load_ms": 228,
+  "mean_document_chars": 38
+ },
+ "meta": {
+  "generated_at": "2026-12-23T16:30:04+00:00",
+  "catalog": "names only",
+  "engine_version": null,
+  "names_file": {
+   "name": "payload_sizes_ue59.json",
+   "sha256_16": "31d810182641e195"
+  },
+  "eval_file": "fresh.jsonl",
+  "eval_hash": "e308b72c03ab2c55",
+  "split": "fresh",
+  "eval": {
+   "items": 80,
+   "scored_for_retrieval": 66,
+   "exposed": 0,
+   "no_native_tool": 14,
+   "slices": {
+    "conceptual": 6,
+    "debug": 4,
+    "inspect": 6,
+    "lookup": 8,
+    "multi": 10,
+    "negation": 4,
+    "non_english": 2,
+    "off_topic": 2,
+    "single": 38
+   },
+   "expected_routes": {
+    "graph": 8,
+    "none": 8,
+    "tools": 64
+   }
+  },
+  "model": "all-MiniLM-L6-v2",
+  "vector_weight": 0.5,
+  "pool": 200,
+  "bootstrap_samples": 2000,
+  "produced_by": {
+   "ucli_version": "0.3.0",
+   "lexicon_version": 3,
+   "lexicon_sha256_16": "b0fe5d626b80f57f",
+   "rules_sha256_16": {
+    "decision.py": "633901b7f628b494",
+    "router.py": "5fe00a4571ec3543",
+    "pack.py": "65210327be534709",
+    "answers.py": "f46bf1e7f14f454a"
+   },
+   "measurement_sha256_16": {
+    "vectors.py": "86d72fb041445c50",
+    "bench/vectors.py": "c3cfec87bb9835c3",
+    "bench/evalset.py": "df303d1320fdf382",
+    "graph/build.py": "0b1359643c37eb41",
+    "graph/query.py": "2c944cc68c2117b8"
+   }
+  },
+  "note": "Retrieval only. No language model was called; task success was not measured."
+ }
+}
