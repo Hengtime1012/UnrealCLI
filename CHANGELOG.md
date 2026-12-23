@@ -16,8 +16,9 @@ anything may change between minor versions.
   uses the blend inside the full router. Off by default; the core still has no dependencies.
 - `ucli bench vectors` compares the text matches on the labeled requests, on a catalog of tool
   names that needs no engine, or on a real graph with `--db`. `docs/vector-search.md` has the
-  tables: on names alone, vectors did not beat BM25 by themselves, and the blend put the right
-  tool first more often on the test split without getting it into the first ten more often.
+  tables. The result is mixed: vectors did not clearly beat BM25 by themselves; blended with it
+  they put the right tool first more often on some splits, but the router's pack held a right
+  tool no more often on any, so vector search stays off by default.
 
 ## [0.3.0] - 2026-12-13
 

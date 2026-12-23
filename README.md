@@ -287,8 +287,9 @@ this. [docs/related-work.md](docs/related-work.md) places it among other work.
   search got no instruction; no setup isolates that instruction. The benchmark page lists the rest.
 - **Lexical retrieval:** text search, a hand-written vocabulary and graph grounding;
   a request in words neither the catalog nor the vocabulary knows gets a weak pack or none.
-  [Vector search](docs/vector-search.md) is an optional extra, off by default; it has been
-  measured on tool names only, and not with agents.
+  [Vector search](docs/vector-search.md) is an optional extra, off by default because the results
+  were mixed: with it the router put the right tool first clearly more often on one split of three,
+  and its pack held a right tool no more often on any. It was not tested with agents.
   `ucli/learned.py`, a client for an optional locally served router model, is experimental and
   unmeasured; only `ucli bench routing --learned-url` reaches it.
 - **English only:** a request mostly in another script, or one that reads as Spanish, French,
